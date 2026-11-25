@@ -4,6 +4,7 @@ import { computed } from 'vue';
 
 import Banner from '@/components/Banner.vue';
 import ReachContactsSummary from '@/components/ReachContactsSummary.vue';
+import StoreSyncStatus from '@/components/StoreSyncStatus.vue';
 import WooCommerceEntriesTable from '@/components/WooCommerceEntriesTable.vue';
 import { useModal } from '@/composables';
 import { WOOCOMMERCE_ID } from '@/data/pluginData';
@@ -25,10 +26,12 @@ const emit = defineEmits({
 const { openModal } = useModal();
 const integrationsStore = useIntegrationsStore();
 
+const isWooCommerceActive = computed(
+	() => !!integrationsStore?.activeIntegrations.find((i) => i.id === WOOCOMMERCE_ID)
+);
+
 const shouldShowTable = computed(
-	() =>
-		!!integrationsStore?.activeIntegrations.find((i) => i.id === WOOCOMMERCE_ID) ||
-		integrationsStore.hasAnyForms(TABS_KEYS.OVERVIEW_TAB_ECOMMERCE)
+	() => isWooCommerceActive.value || integrationsStore.hasAnyForms(TABS_KEYS.OVERVIEW_TAB_ECOMMERCE)
 );
 
 const isBannerVisible = computed(() => !integrationsStore.isLoading && !shouldShowTable.value);
@@ -64,6 +67,8 @@ const connectAndInstallWooCommerce = async () => {
 		/>
 
 		<ReachContactsSummary v-if="isTableVisible" />
+
+		<StoreSyncStatus v-if="isWooCommerceActive" />
 
 		<WooCommerceEntriesTable
 			v-if="isTableVisible"

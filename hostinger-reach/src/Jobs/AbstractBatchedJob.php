@@ -45,7 +45,8 @@ abstract class AbstractBatchedJob extends AbstractJob {
 
     protected function schedule_create_batch_action( int $batch_number, array $args ): void {
         if ( $this->can_schedule( array( $batch_number ) ) ) {
-            $this->action_scheduler->schedule_immediate(
+            $this->action_scheduler->schedule_single(
+                $this->get_next_batch_timestamp(),
                 $this->get_create_batch_hook(),
                 array(
                     $batch_number,
@@ -53,6 +54,10 @@ abstract class AbstractBatchedJob extends AbstractJob {
                 )
             );
         }
+    }
+
+    protected function get_next_batch_timestamp(): int {
+        return time();
     }
 
     protected function schedule_process_action( array $items = array(), array $args = array() ): void {

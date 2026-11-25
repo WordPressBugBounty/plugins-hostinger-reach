@@ -3,11 +3,12 @@
 namespace Hostinger\Reach\Jobs;
 
 use Hostinger\Reach\Api\Handlers\ReachApiHandler;
+use Hostinger\Reach\Api\RateLimitManager;
 use Hostinger\Reach\Api\Webhooks\Handlers\CartAbandoned;
 use Hostinger\Reach\Models\Cart;
 use Hostinger\Reach\Repositories\CartRepository;
 
-class AbandonedCartsJob extends AbstractBatchedJob implements RecurringJobInterface {
+class AbandonedCartsJob extends AbstractRateLimitedBatchedJob implements RecurringJobInterface {
 
     public const JOB_NAME             = 'abandoned_carts';
     public const JOB_INTERVAL_SECONDS = MINUTE_IN_SECONDS * 15;
@@ -15,8 +16,8 @@ class AbandonedCartsJob extends AbstractBatchedJob implements RecurringJobInterf
     protected CartAbandoned $cart_abandoned_webhook;
     protected CartRepository $cart_repository;
 
-    public function __construct( ActionScheduler $action_scheduler, ReachApiHandler $reach_api_handler, CartRepository $cart_repository, CartAbandoned $cart_abandoned_webhook ) {
-        parent::__construct( $action_scheduler, $reach_api_handler );
+    public function __construct( ActionScheduler $action_scheduler, ReachApiHandler $reach_api_handler, RateLimitManager $rate_limit_manager, CartRepository $cart_repository, CartAbandoned $cart_abandoned_webhook ) {
+        parent::__construct( $action_scheduler, $reach_api_handler, $rate_limit_manager );
         $this->cart_repository        = $cart_repository;
         $this->cart_abandoned_webhook = $cart_abandoned_webhook;
     }

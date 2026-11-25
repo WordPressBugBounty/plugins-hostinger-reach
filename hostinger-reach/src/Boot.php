@@ -18,6 +18,7 @@ use Hostinger\Reach\Providers\JobsProvider;
 use Hostinger\Reach\Providers\MenusProvider;
 use Hostinger\Reach\Providers\NoticesProvider;
 use Hostinger\Reach\Providers\ProviderInterface;
+use Hostinger\Reach\Providers\RateLimitProvider;
 use Hostinger\Reach\Providers\RedirectsProvider;
 use Hostinger\Reach\Providers\RoutesProvider;
 use Hostinger\Reach\Providers\SurveysProvider;
@@ -36,6 +37,7 @@ class Boot {
         DatabaseProvider::class,
         AssetsProvider::class,
         MenusProvider::class,
+        RateLimitProvider::class,
         RoutesProvider::class,
         BlocksProvider::class,
         IntegrationsProvider::class,

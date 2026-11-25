@@ -25,6 +25,7 @@ export const useGeneralDataStore = defineStore(
 		const isUpdateAvailable = computed(() => data.value.isUpdateAvailable);
 		const latestVersion = computed(() => data.value.latestVersion);
 		const pluginsPageUrl = computed(() => data.value.pluginsPageUrl);
+		const locale = computed(() => data.value.locale);
 
 		return {
 			data,
@@ -43,7 +44,8 @@ export const useGeneralDataStore = defineStore(
 			rawDomain,
 			isUpdateAvailable,
 			latestVersion,
-			pluginsPageUrl
+			pluginsPageUrl,
+			locale
 		};
 	},
 	{

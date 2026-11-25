@@ -17,6 +17,7 @@ class ReachStoreApiHandler extends ApiHandler {
     public const PLATFORM_TYPE     = 'wordpress';
     public const RESOURCE_PRODUCTS = 'products';
     public const RESOURCE_COUPONS  = 'coupons';
+    public const BATCH_MAX_ITEMS   = 100;
 
     private const REQUEST_TIMEOUT = 30;
 
@@ -36,6 +37,10 @@ class ReachStoreApiHandler extends ApiHandler {
         return $this->create_entity( self::RESOURCE_PRODUCTS, $product->to_array() );
     }
 
+    public function create_products_batch( array $items ): WP_Error|array {
+        return $this->create_entities_batch( self::RESOURCE_PRODUCTS, $items );
+    }
+
     public function update_product( ReachProduct $product ): WP_Error|array {
         return $this->update_entity( self::RESOURCE_PRODUCTS, $product->get_product_id(), $product->to_array() );
     }
@@ -46,6 +51,10 @@ class ReachStoreApiHandler extends ApiHandler {
 
     public function create_coupon( ReachCoupon $coupon ): WP_Error|array {
         return $this->create_entity( self::RESOURCE_COUPONS, $coupon->to_array() );
+    }
+
+    public function create_coupons_batch( array $items ): WP_Error|array {
+        return $this->create_entities_batch( self::RESOURCE_COUPONS, $items );
     }
 
     public function update_coupon( ReachCoupon $coupon ): WP_Error|array {
@@ -70,12 +79,18 @@ class ReachStoreApiHandler extends ApiHandler {
         return $code >= WP_Http::OK && $code < WP_Http::MULTIPLE_CHOICES;
     }
 
-    public function get_store_path(): string {
-        $store = $this->get_cached_store();
+    public function is_retryable( WP_Error|array $response ): bool {
+        $code = $this->get_response_code( $response );
 
-        if ( empty( $store ) ) {
-            $store = $this->resolve_store();
-        }
+        return $code === 0 || $code === WP_Http::TOO_MANY_REQUESTS || $code >= WP_Http::INTERNAL_SERVER_ERROR;
+    }
+
+    public function is_auth_rejected( WP_Error|array $response ): bool {
+        return in_array( $this->get_response_code( $response ), array( WP_Http::UNAUTHORIZED, WP_Http::FORBIDDEN ), true );
+    }
+
+    public function get_store_path(): string {
+        $store = $this->get_store();
 
         if ( empty( $store ) ) {
             return '';
@@ -86,6 +101,14 @@ class ReachStoreApiHandler extends ApiHandler {
 
     public function clear_store(): void {
         delete_option( self::STORE_OPTION_NAME );
+    }
+
+    public function get_cached_store_uuid(): string {
+        return $this->get_cached_store()['store_uuid'] ?? '';
+    }
+
+    public function resolve_store_uuid(): string {
+        return $this->get_store()['store_uuid'] ?? '';
     }
 
     private function create_entity( string $resource_type, array $data ): WP_Error|array {
@@ -102,6 +125,10 @@ class ReachStoreApiHandler extends ApiHandler {
         }
 
         return $response;
+    }
+
+    private function create_entities_batch( string $resource_type, array $items ): WP_Error|array {
+        return $this->create_entity( $resource_type . '/batch', array( $resource_type => array_values( $items ) ) );
     }
 
     private function update_entity( string $resource_type, string $id, array $data ): WP_Error|array {
@@ -136,6 +163,16 @@ class ReachStoreApiHandler extends ApiHandler {
         }
 
         return $store_path . $endpoint;
+    }
+
+    private function get_store(): array {
+        $store = $this->get_cached_store();
+
+        if ( ! empty( $store ) ) {
+            return $store;
+        }
+
+        return $this->resolve_store();
     }
 
     private function get_cached_store(): array {

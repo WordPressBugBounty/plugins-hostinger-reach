@@ -14,7 +14,9 @@ class Rest
     public const PROXY_CONFIG_KEY          = 'base_proxy_rest_uri';
     public const SUBMIT_SURVEY             = '/api/v1/installations/%s/survey';
     public const CLIENT_SURVEY_ELIGIBILITY = '/api/v1/installations/%s/survey/eligibility';
-    public const CLIENT_SURVEY_IDENTIFIER  = 'customer_satisfaction_score';
+    public const CLIENT_SURVEY_IDENTIFIER  = 'wp_customer_satisfaction_score_v2';
+    // ponytail: remove a week after this release ships; hsurveys counts only v2 answers for v2 eligibility.
+    public const LEGACY_SURVEY_IDENTIFIER  = 'customer_satisfaction_score';
 
     private Client $client;
     private ?Client $proxyClient = null;
@@ -64,10 +66,16 @@ class Rest
             return false;
         }
 
+        return $this->isEligibleFor($softwareId, self::CLIENT_SURVEY_IDENTIFIER)
+            && $this->isEligibleFor($softwareId, self::LEGACY_SURVEY_IDENTIFIER);
+    }
+
+    private function isEligibleFor(string $softwareId, string $identifier): bool
+    {
         $response = $this->getProxyClient()->get(
             $this->endpoint(self::CLIENT_SURVEY_ELIGIBILITY, $softwareId),
             [
-                'identifier' => self::CLIENT_SURVEY_IDENTIFIER,
+                'identifier' => $identifier,
             ],
             [],
             10

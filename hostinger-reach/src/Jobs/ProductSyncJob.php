@@ -26,6 +26,10 @@ class ProductSyncJob extends AbstractStoreSyncJob {
         return self::JOB_NAME;
     }
 
+    public function get_post_type(): string {
+        return self::POST_TYPE;
+    }
+
     public function handle_product_saved( int $product_id ): void {
         $this->handle_entity_saved( $product_id );
     }
@@ -46,10 +50,6 @@ class ProductSyncJob extends AbstractStoreSyncJob {
         return 'product_id';
     }
 
-    protected function get_post_type(): string {
-        return self::POST_TYPE;
-    }
-
     protected function build_remote_entity( int $id ): ?object {
         $product = wc_get_product( $id );
 
@@ -66,6 +66,14 @@ class ProductSyncJob extends AbstractStoreSyncJob {
 
     protected function update_remote( object $entity ): WP_Error|array {
         return $this->reach_store_api_handler->update_product( $entity );
+    }
+
+    protected function create_remote_batch( array $items ): WP_Error|array {
+        return $this->reach_store_api_handler->create_products_batch( $items );
+    }
+
+    protected function get_remote_id_field(): string {
+        return 'productId';
     }
 
     protected function delete_remote( int $id ): WP_Error|array {

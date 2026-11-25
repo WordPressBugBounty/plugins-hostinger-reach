@@ -4,7 +4,7 @@ Contributors: hostinger
 Requires at least: 6.3
 Requires PHP: 8.1
 Tested up to: 7.1
-Stable tag: 1.8.11
+Stable tag: 1.8.12
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,6 +162,12 @@ Not yet. Currently, Reach is focused on one-time newsletters and promotional cam
 == Screenshots ==
 
 == Changelog ==
+
+1.8.12 (2026-11-25)
+
+- Feature: Backfill existing WooCommerce products and coupons to Reach
+- Fix: The site satisfaction survey now uses 5 stars, and answers are saved correctly whatever version of the Hostinger AI theme the site runs.
+- Tweak: Update dependencies
 
 1.8.11 (2026-11-17)
 

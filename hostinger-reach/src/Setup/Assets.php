@@ -92,6 +92,7 @@ class Assets {
                 'latest_version'         => $latest_version,
                 'is_update_available'    => ! empty( $latest_version ) && current_user_can( 'update_plugins' ),
                 'plugins_page_url'       => admin_url( 'plugins.php' ),
+                'locale'                 => get_user_locale(),
             )
         );
     }
@@ -283,6 +284,12 @@ class Assets {
             'hostinger_reach_woocommerce_connected_title'                 => __( 'WooCommerce Plugin Connected', 'hostinger-reach' ),
             'hostinger_reach_woocommerce_connected_text'                  => __( 'If your store isn’t ready yet, complete the setup to start selling and collecting contacts', 'hostinger-reach' ),
             'hostinger_reach_woocommerce_connected_button'                => __( 'Set up WooCommerce', 'hostinger-reach' ),
+            'hostinger_reach_store_sync_button'                           => __( 'Sync products to Reach', 'hostinger-reach' ),
+            'hostinger_reach_store_sync_resync_button'                    => __( 'Resync', 'hostinger-reach' ),
+            'hostinger_reach_store_sync_not_synced_label'                 => __( 'Products and coupons aren’t synced to Reach yet', 'hostinger-reach' ),
+            'hostinger_reach_store_sync_syncing_label'                    => __( 'Syncing…', 'hostinger-reach' ),
+            'hostinger_reach_store_sync_synced_label'                     => __( 'Synced on {date}', 'hostinger-reach' ),
+            'hostinger_reach_store_sync_error'                            => __( 'Products couldn’t be synced. Please try again.', 'hostinger-reach' ),
             'hostinger_reach_plugin_cannot_disable'                       => __( 'This form is a Reach native form inserted directly in your page. For disabling it remove the Form directly from the page using the editor.', 'hostinger-reach' ),
             'hostinger_reach_woocommerce_subscribed_contacts_description' => __( 'Only subscribed contacts can receive automated emails. Customers must opt in to marketing and be synced to Reach before store automations can email them.', 'hostinger-reach' ),
             'hostinger_reach_woocommerce_view_contacts_link'              => __( 'View contacts', 'hostinger-reach' ),

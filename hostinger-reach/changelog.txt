@@ -1,6 +1,12 @@
 Changelog
 =========
 
+1.8.12 (2026-11-25)
+
+- Feature: Backfill existing WooCommerce products and coupons to Reach
+- Fix: The site satisfaction survey now uses 5 stars, and answers are saved correctly whatever version of the Hostinger AI theme the site runs.
+- Tweak: Update dependencies
+
 1.8.11 (2026-11-17)
 
 - Feature: Sync WooCommerce products and coupons to Reach

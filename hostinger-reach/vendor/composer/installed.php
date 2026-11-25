@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'hostinger/hostinger-reach',
-        'pretty_version' => 'dev-f1fefffa6f37872a42f885879193b22ac07bb389',
-        'version' => 'dev-f1fefffa6f37872a42f885879193b22ac07bb389',
-        'reference' => 'f1fefffa6f37872a42f885879193b22ac07bb389',
+        'pretty_version' => 'dev-c5663bf46162cd2a4a3db2398c5cdab5bb844c39',
+        'version' => 'dev-c5663bf46162cd2a4a3db2398c5cdab5bb844c39',
+        'reference' => 'c5663bf46162cd2a4a3db2398c5cdab5bb844c39',
         'type' => 'plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'hostinger/hostinger-reach' => array(
-            'pretty_version' => 'dev-f1fefffa6f37872a42f885879193b22ac07bb389',
-            'version' => 'dev-f1fefffa6f37872a42f885879193b22ac07bb389',
-            'reference' => 'f1fefffa6f37872a42f885879193b22ac07bb389',
+            'pretty_version' => 'dev-c5663bf46162cd2a4a3db2398c5cdab5bb844c39',
+            'version' => 'dev-c5663bf46162cd2a4a3db2398c5cdab5bb844c39',
+            'reference' => 'c5663bf46162cd2a4a3db2398c5cdab5bb844c39',
             'type' => 'plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -56,9 +56,9 @@
             'dev_requirement' => false,
         ),
         'hostinger/hostinger-wp-surveys' => array(
-            'pretty_version' => '1.1.45',
-            'version' => '1.1.45.0',
-            'reference' => '791c4d79a4044460b02c04a751644ff9c9f389ea',
+            'pretty_version' => '1.1.47',
+            'version' => '1.1.47.0',
+            'reference' => '4e343ceb83ad027981d94dcefca1b4071a92ca54',
             'type' => 'library',
             'install_path' => __DIR__ . '/../hostinger/hostinger-wp-surveys',
             'aliases' => array(),

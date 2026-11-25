@@ -25,3 +25,14 @@ export const asyncCall = async <T>(
 		return [null, error as Error, error.status];
 	}
 };
+
+export const formatLocaleDate = (isoDate: string, locale?: string): string => {
+	const date = new Date(isoDate);
+	const options: Intl.DateTimeFormatOptions = { dateStyle: 'medium' };
+
+	try {
+		return new Intl.DateTimeFormat(locale?.replace(/_/g, '-') || undefined, options).format(date);
+	} catch {
+		return new Intl.DateTimeFormat(undefined, options).format(date);
+	}
+};

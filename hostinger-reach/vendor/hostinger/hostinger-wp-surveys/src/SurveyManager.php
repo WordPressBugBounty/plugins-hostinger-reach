@@ -11,12 +11,13 @@ class SurveyManager
 {
     public const CACHE_THREE_HOURS = 3600 * 3;
     public const TIME_24_HOURS = 86400;
-    public const CLIENT_SURVEY_IDENTIFIER = 'customer_satisfaction_score';
+    public const CLIENT_SURVEY_IDENTIFIER = Rest::CLIENT_SURVEY_IDENTIFIER;
     public const CLIENT_WOO_COMPLETED_ACTIONS = 'woocommerce_task_list_tracked_completed_tasks';
     public const SUBMITTED_SURVEY_TRANSIENT = 'submitted_survey_transient';
     public const IS_CLIENT_ELIGIBLE_TRANSIENT_RESPONSE = 'client_eligibility_transient_response';
     public const IS_CLIENT_ELIGIBLE_TRANSIENT_REQUEST = 'survey_questions_transient_request';
     public const LOCATION_SLUG = 'location';
+    public const MAX_SCORE = 5;
     public const HIDE_SURVEY_TRANSIENT = 'hts_hide_survey';
 
     private Config $configHandler;
@@ -149,19 +150,30 @@ class SurveyManager
         }
     }
 
-    public function submitSurveyAnswers(array $answers, string $surveyId, string $surveyLocation, int $is_mobile = 0): void
+    public function submitSurveyAnswers(array $answers, string $surveyId, string $surveyLocation, int $is_mobile = 0, string $sourceUrl = '', int $scoreMax = 0): void
     {
+        // Only 5-star UIs send score_max; anything else is a 1-10 answer, e.g. from an older theme.
+        if ($scoreMax !== self::MAX_SCORE && isset($answers['score']) && is_numeric($answers['score'])) {
+            $answers['score'] = (int) ceil($answers['score'] / 2);
+        }
+
         $data = [
             'identifier' => self::CLIENT_SURVEY_IDENTIFIER,
-            'answers'    => [
-                [
-                    'questionSlug' => self::LOCATION_SLUG,
-                    'answer'       => $surveyLocation,
-                ]
-            ],
+            'answers'    => [],
         ];
 
-        $answers = $this->addUserAnswers($data, $answers);
+        $context = [
+            self::LOCATION_SLUG => $surveyLocation,
+            'is_mobile'         => (bool) $is_mobile,
+            'product_group'     => 'wordpress',
+            'trigger_type'      => 'moment',
+        ];
+
+        if ($sourceUrl !== '') {
+            $context['source_url'] = $sourceUrl;
+        }
+
+        $answers = $this->addUserAnswers($data, $context + $answers);
 
         $success = $this->surveysRest->submitSurveyData($answers);
 
@@ -202,14 +214,18 @@ class SurveyManager
             ];
 
             if ($question['slug'] == 'comment') {
-                $element['maxLength'] = 250;
+                $element['maxLength']   = 250;
+                $element['rows']        = 3;
+                $element['allowResize'] = false;
             }
 
             if ($question['slug'] == 'score') {
-                $element['rateMin']            = '1';
-                $element['rateMax']            = '10';
-                $element['minRateDescription'] = __('Poor', 'hostinger-wp-surveys');
-                $element['maxRateDescription'] = __('Excellent', 'hostinger-wp-surveys');
+                $element['rateType']                = 'stars';
+                $element['rateMin']                 = 1;
+                $element['rateMax']                 = self::MAX_SCORE;
+                $element['minRateDescription']      = __('Poor', 'hostinger-wp-surveys');
+                $element['maxRateDescription']      = __('Excellent', 'hostinger-wp-surveys');
+                $element['rateDescriptionLocation'] = 'bottom';
             }
 
             if ($question['isRequired']) {
@@ -253,19 +269,6 @@ class SurveyManager
                 </svg>
             </div>
             <div id="hostinger-feedback-survey" class="hostinger-feedback-survey"></div>
-            <div id="hts-questionsLeft">
-                <span id="hts-currentQuestion">1</span>
-                <?php
-                echo esc_html(
-                    __(
-                        'Question',
-                        'hostinger-wp-surveys'
-                    )
-                );
-                ?>
-                <?php echo esc_html(__('of ', 'hostinger-wp-surveys')); ?>
-                <span id="hts-allQuestions"></span>
-            </div>
         </div>
         <?php if (isset($activeSurvey['review_url'])) { ?>
             <div id="hts-survey-review"
@@ -383,11 +386,16 @@ class SurveyManager
      * @param string $location The location of the survey
      * @param int $priority The priority of the survey. The bigger the number, the higher the priority
      * @param string|null $review_url Optional. The url to review the plugin
-     * @param int $review_min_required_score The minimum rating in the score step to show the Review step
+     * @param int $review_min_required_score The minimum rating (1-5) in the score step to show the Review step
      * @return array
      */
-    public static function addSurvey(string $surveyId, string $scoreQuestion, string $commentQuestion, string $location, int $priority, string $review_url = null, int $review_min_required_score = 7): array
+    public static function addSurvey(string $surveyId, string $scoreQuestion, string $commentQuestion, string $location, int $priority, string $review_url = null, int $review_min_required_score = 4): array
     {
+        if ($review_min_required_score > self::MAX_SCORE) {
+            // Callers still on the old 1-10 scale.
+            $review_min_required_score = (int) ceil($review_min_required_score / 2);
+        }
+
         $surveyData = [
             'id'        => $surveyId,
             'questions' => [

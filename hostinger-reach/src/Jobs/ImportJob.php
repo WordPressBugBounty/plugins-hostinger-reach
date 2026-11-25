@@ -3,16 +3,17 @@
 namespace Hostinger\Reach\Jobs;
 
 use Hostinger\Reach\Api\Handlers\ReachApiHandler;
+use Hostinger\Reach\Api\RateLimitManager;
 use Hostinger\Reach\Integrations\ImportManager;
 
-class ImportJob extends AbstractBatchedJob {
+class ImportJob extends AbstractRateLimitedBatchedJob {
 
     public const JOB_NAME = 'import';
 
     public ImportManager $import_manager;
 
-    public function __construct( ActionScheduler $action_scheduler, ReachApiHandler $reach_api_handler, ImportManager $import_manager ) {
-        parent::__construct( $action_scheduler, $reach_api_handler );
+    public function __construct( ActionScheduler $action_scheduler, ReachApiHandler $reach_api_handler, RateLimitManager $rate_limit_manager, ImportManager $import_manager ) {
+        parent::__construct( $action_scheduler, $reach_api_handler, $rate_limit_manager );
         $this->import_manager = $import_manager;
     }
 

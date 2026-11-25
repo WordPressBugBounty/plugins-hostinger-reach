@@ -256,6 +256,7 @@ class ReachApiHandler extends ApiHandler {
         }
 
         $this->set_connection_success_transient();
+        do_action( 'hostinger_reach_site_connected' );
 
         return new WP_REST_Response( array( 'success' => true ) );
     }
@@ -301,6 +302,7 @@ class ReachApiHandler extends ApiHandler {
         }
 
         $this->set_connection_success_transient();
+        do_action( 'hostinger_reach_site_connected' );
 
         return new WP_REST_Response( array( 'success' => true ) );
     }

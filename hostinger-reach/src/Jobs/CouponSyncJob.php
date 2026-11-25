@@ -26,6 +26,10 @@ class CouponSyncJob extends AbstractStoreSyncJob {
         return self::JOB_NAME;
     }
 
+    public function get_post_type(): string {
+        return self::POST_TYPE;
+    }
+
     public function handle_coupon_saved( int $coupon_id ): void {
         $this->handle_entity_saved( $coupon_id );
     }
@@ -34,12 +38,12 @@ class CouponSyncJob extends AbstractStoreSyncJob {
         $this->handle_entity_removed( $post_id );
     }
 
-    protected function get_id_arg(): string {
-        return 'coupon_id';
+    public function is_syncable( int $id ): bool {
+        return parent::is_syncable( $id ) && ! $this->is_expired( $id );
     }
 
-    protected function get_post_type(): string {
-        return self::POST_TYPE;
+    protected function get_id_arg(): string {
+        return 'coupon_id';
     }
 
     protected function build_remote_entity( int $id ): ?object {
@@ -78,7 +82,21 @@ class CouponSyncJob extends AbstractStoreSyncJob {
         return $this->reach_store_api_handler->update_coupon( $entity );
     }
 
+    protected function create_remote_batch( array $items ): WP_Error|array {
+        return $this->reach_store_api_handler->create_coupons_batch( $items );
+    }
+
+    protected function get_remote_id_field(): string {
+        return 'couponId';
+    }
+
     protected function delete_remote( int $id ): WP_Error|array {
         return $this->reach_store_api_handler->delete_coupon( (string) $id );
+    }
+
+    private function is_expired( int $id ): bool {
+        $date_expires = $this->load_coupon( $id )?->get_date_expires();
+
+        return $date_expires !== null && $date_expires->getTimestamp() < time();
     }
 }

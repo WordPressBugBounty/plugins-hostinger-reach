@@ -128,6 +128,7 @@ class IntegrationsApiHandler extends ApiHandler {
 
         if ( $should_update ) {
             $this->save_integration( $integration, array( Integration::INTEGRATION_IS_ACTIVE => $is_active ) );
+            do_action( 'hostinger_reach_integration_status_changed', $integration, $is_active );
         }
 
         return $this->handle_response(

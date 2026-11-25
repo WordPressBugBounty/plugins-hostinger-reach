@@ -18,6 +18,7 @@ export interface ReachData {
 	latestVersion: string;
 	isUpdateAvailable: boolean;
 	pluginsPageUrl: string;
+	locale: string;
 }
 
 export interface HstReachDataRaw {
@@ -44,6 +45,7 @@ export interface HstReachDataRaw {
 	latest_version: string;
 	is_update_available: boolean;
 	plugins_page_url: string;
+	locale: string;
 }
 
 export interface OverviewData {

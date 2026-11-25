@@ -6,9 +6,11 @@ use Hostinger\Reach\Api\ApiKeyManager;
 use Hostinger\Reach\Api\Handlers\IntegrationsApiHandler;
 use Hostinger\Reach\Api\Handlers\ReachApiHandler;
 use Hostinger\Reach\Api\Handlers\FormsApiHandler;
+use Hostinger\Reach\Api\Handlers\StoreSyncApiHandler;
 use Hostinger\Reach\Api\Routes\FormsRoutes;
 use Hostinger\Reach\Api\Routes\IntegrationsRoutes;
 use Hostinger\Reach\Api\Routes\ReachRoutes;
+use Hostinger\Reach\Api\Routes\StoreSyncRoutes;
 use Hostinger\Reach\Container;
 use Hostinger\Reach\Repositories\ContactListRepository;
 
@@ -30,6 +32,9 @@ class RoutesProvider implements ProviderInterface {
             ),
             IntegrationsRoutes::class => array(
                 $container->get( IntegrationsApiHandler::class ),
+            ),
+            StoreSyncRoutes::class    => array(
+                $container->get( StoreSyncApiHandler::class ),
             ),
         );
 

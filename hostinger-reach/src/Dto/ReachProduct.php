@@ -2,6 +2,7 @@
 
 namespace Hostinger\Reach\Dto;
 
+use Hostinger\Reach\Jobs\AbstractStoreSyncJob;
 use WC_Product;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -121,7 +122,7 @@ class ReachProduct {
         foreach ( $this->product->get_children() as $variation_id ) {
             $variation = wc_get_product( $variation_id );
 
-            if ( ! $variation instanceof WC_Product ) {
+            if ( ! $variation instanceof WC_Product || $variation->get_status() !== AbstractStoreSyncJob::PUBLISHED_STATUS ) {
                 continue;
             }
 

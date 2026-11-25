@@ -51,6 +51,8 @@ class Ajax
         $survey_location = isset($_POST['survey_location']) ? sanitize_text_field($_POST['survey_location']) : '';
         $survey_id = isset($_POST['survey_id']) ? sanitize_text_field($_POST['survey_id']) : '';
         $is_mobile = isset($_POST['is_mobile']) ? (int) $_POST['is_mobile'] : 0;
+        $source_url = isset($_POST['source_url']) ? esc_url_raw(wp_unslash($_POST['source_url'])) : '';
+        $score_max = isset($_POST['score_max']) ? (int) $_POST['score_max'] : 0;
         $surveys         = new HostingerSurveys($this->helper, $this->configHandler, $this->surveysRest);
 
         $security_check = $this->requestSecurityCheck($nonce);
@@ -60,7 +62,7 @@ class Ajax
         }
 
         $decoded_json = json_decode(stripslashes($survey_results), true);
-        $surveys->submitSurveyAnswers($decoded_json, $survey_id, $survey_location, $is_mobile);
+        $surveys->submitSurveyAnswers($decoded_json, $survey_id, $survey_location, $is_mobile, $source_url, $score_max);
     }
 
     public function hideSurvey(): void
