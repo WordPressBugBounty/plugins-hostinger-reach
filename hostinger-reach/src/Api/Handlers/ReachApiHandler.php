@@ -20,6 +20,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class ReachApiHandler extends ApiHandler {
     public const CONNECTION_SUCCESS_TRANSIENT             = 'hostinger_reach_connection_success';
+    public const PROFILE_OPTION_NAME                      = 'hostinger_reach_profile';
+    public const PROFILE_NOT_FOUND_TRANSIENT              = 'hostinger_reach_profile_not_found';
+    public const CAMPAIGN_IDEAS_LIMIT                     = 3;
+    public const WEBSITE_PLATFORM_TYPE                    = 'wordpress';
     private const CONNECTION_SUCCESS_TRANSIENT_EXPIRATION = MINUTE_IN_SECONDS;
 
     protected string $hostinger_auth_url;
@@ -543,6 +547,138 @@ class ReachApiHandler extends ApiHandler {
         }
 
         return $this->handle_image_response( $response );
+    }
+
+    public function get_campaign_ideas_handler(): WP_REST_Response {
+        return $this->get_profile_resource(
+            'campaigns/ideas',
+            array(
+                'page'    => 1,
+                'perPage' => self::CAMPAIGN_IDEAS_LIMIT,
+            )
+        );
+    }
+
+    public function get_settings_handler(): WP_REST_Response {
+        return $this->get_profile_resource( 'settings' );
+    }
+
+    public function get_profile_uuid(): string {
+        $cached_profile_uuid = $this->get_cached_profile_uuid();
+
+        if ( $cached_profile_uuid !== '' ) {
+            return $cached_profile_uuid;
+        }
+
+        if ( get_transient( self::PROFILE_NOT_FOUND_TRANSIENT ) === $this->get_profile_cache_key() ) {
+            return '';
+        }
+
+        $profile_uuid = $this->find_profile_uuid();
+
+        if ( $profile_uuid === null ) {
+            return '';
+        }
+
+        if ( $profile_uuid === '' ) {
+            set_transient( self::PROFILE_NOT_FOUND_TRANSIENT, $this->get_profile_cache_key(), HOUR_IN_SECONDS );
+
+            return '';
+        }
+
+        delete_transient( self::PROFILE_NOT_FOUND_TRANSIENT );
+
+        update_option(
+            self::PROFILE_OPTION_NAME,
+            array(
+                'profile_uuid' => $profile_uuid,
+                'domain'       => $this->get_profile_domain(),
+                'token_hash'   => $this->get_token_hash(),
+            ),
+            false
+        );
+
+        return $profile_uuid;
+    }
+
+    private function get_profile_resource( string $endpoint, array $params = array() ): WP_REST_Response {
+        if ( ! $this->is_connected() ) {
+            return $this->handle_wp_error( new WP_Error( $this->get_not_connected_error_message(), 'You cannot perform this action', array( 'status' => WP_Http::FORBIDDEN ) ) );
+        }
+
+        $profile_uuid = $this->get_profile_uuid();
+
+        if ( $profile_uuid === '' ) {
+            return $this->handle_wp_error( new WP_Error( 'profile_not_found', 'Reach profile not found', array( 'status' => WP_Http::NOT_FOUND ) ) );
+        }
+
+        $response = $this->get( 'profiles/' . rawurlencode( $profile_uuid ) . '/' . $endpoint, $params );
+
+        if ( is_wp_error( $response ) ) {
+            return $this->handle_wp_error( $response );
+        }
+
+        if ( in_array( (int) wp_remote_retrieve_response_code( $response ), array( WP_Http::FORBIDDEN, WP_Http::NOT_FOUND ), true ) ) {
+            delete_option( self::PROFILE_OPTION_NAME );
+        }
+
+        return $this->handle_response( $response );
+    }
+
+    private function get_cached_profile_uuid(): string {
+        $profile = get_option( self::PROFILE_OPTION_NAME, array() );
+
+        if ( ! is_array( $profile ) || empty( $profile['profile_uuid'] ) ) {
+            return '';
+        }
+
+        if ( ( $profile['token_hash'] ?? '' ) !== $this->get_token_hash() || ( $profile['domain'] ?? '' ) !== $this->get_profile_domain() ) {
+            return '';
+        }
+
+        return (string) $profile['profile_uuid'];
+    }
+
+    private function find_profile_uuid(): ?string {
+        $response = $this->get( 'profiles' );
+
+        if ( is_wp_error( $response ) || ! $this->is_successful_status_code( (int) wp_remote_retrieve_response_code( $response ) ) ) {
+            return null;
+        }
+
+        $data = json_decode( wp_remote_retrieve_body( $response ), true );
+
+        foreach ( (array) ( $data['data'] ?? array() ) as $order ) {
+            foreach ( (array) ( $order['profiles'] ?? array() ) as $profile ) {
+                if ( $this->is_profile_connected_to_site( (array) $profile ) ) {
+                    return (string) ( $profile['uuid'] ?? '' );
+                }
+            }
+        }
+
+        return '';
+    }
+
+    private function is_profile_connected_to_site( array $profile ): bool {
+        foreach ( (array) ( $profile['websiteConnections'] ?? array() ) as $connection ) {
+            if ( ( $connection['platformType'] ?? '' ) === self::WEBSITE_PLATFORM_TYPE && strtolower( (string) ( $connection['domain'] ?? '' ) ) === $this->get_profile_domain() ) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private function get_profile_domain(): string {
+        return strtolower( $this->get_site_domain() );
+    }
+
+    private function get_profile_cache_key(): string {
+        return $this->get_token_hash() . '|' . $this->get_profile_domain();
+    }
+
+    private function get_token_hash(): string {
+        return md5( $this->api_key_manager->get_token() );
     }
 
     private function ensure_utf8( string $value ): string {

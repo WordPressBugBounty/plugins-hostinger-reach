@@ -9,6 +9,23 @@ export const useReachUrls = () => {
 	const hpanelBaseDomain = computed(() => (generalStore.isStaging ? 'hpanel.hostinger.dev' : 'hpanel.hostinger.com'));
 	const resourceId = computed(() => (generalStore.hasValidResourceId ? generalStore.resourceId : null));
 
+	const buildReachRouteLink = (routeTo: string, params: Record<string, string> = {}) => {
+		const query = new URLSearchParams();
+
+		if (resourceId.value) {
+			query.set('resourceId', resourceId.value);
+			query.set('domain', generalStore.domain);
+		}
+
+		query.set('routeTo', routeTo);
+
+		Object.entries(params).forEach(([key, value]) => query.set(key, value));
+
+		return `https://${reachBaseDomain.value}?${query.toString()}`;
+	};
+
+	const getReachCampaignIdeaLink = (ideaUuid: string) => buildReachRouteLink('campaign-ideas', { ideaUuid });
+
 	return {
 		reachUpgradeLink: computed(() =>
 			resourceId.value
@@ -71,6 +88,9 @@ export const useReachUrls = () => {
 				? `https://${reachBaseDomain.value}?resourceId=${resourceId.value}&domain=${generalStore.domain}&routeTo=forms&action=create-form`
 				: `https://${reachBaseDomain.value}?routeTo=forms&action=create-form`
 		),
+		reachCampaignHubLink: computed(() => buildReachRouteLink('campaign-hub')),
+		reachBrandSettingsLink: computed(() => buildReachRouteLink('settings-brand')),
+		getReachCampaignIdeaLink,
 		reachBaseDomain,
 		hpanelBaseDomain
 	};

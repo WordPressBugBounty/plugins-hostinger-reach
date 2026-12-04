@@ -24,6 +24,28 @@ export interface BuilderFormsResponse {
 	};
 }
 
+export interface CampaignIdea {
+	uuid: string;
+	title: string;
+	useCase: string;
+	topic?: string | null;
+}
+
+export interface CampaignIdeasResponse {
+	resources: CampaignIdea[];
+}
+
+export interface BrandSettings {
+	about?: string | null;
+	sellingPoints?: unknown[] | null;
+	topics?: unknown[] | null;
+	keywords?: unknown[] | null;
+}
+
+export interface SettingsResponse {
+	data: BrandSettings;
+}
+
 export const reachRepo = {
 	getBuilderForms: (headers?: AuthorizeRequestHeaders) => {
 		const { nonce } = useGeneralDataStore();
@@ -39,6 +61,32 @@ export const reachRepo = {
 		};
 
 		return httpService.get<BuilderFormsResponse>(`${URL}/builder-forms`, config);
+	},
+
+	getCampaignIdeas: () => {
+		const { nonce } = useGeneralDataStore();
+
+		const config = {
+			headers: {
+				[Header.CORRELATION_ID]: generateCorrelationId(),
+				[Header.WP_NONCE]: nonce
+			}
+		};
+
+		return httpService.get<CampaignIdeasResponse>(`${URL}/campaign-ideas`, config);
+	},
+
+	getSettings: () => {
+		const { nonce } = useGeneralDataStore();
+
+		const config = {
+			headers: {
+				[Header.CORRELATION_ID]: generateCorrelationId(),
+				[Header.WP_NONCE]: nonce
+			}
+		};
+
+		return httpService.get<SettingsResponse>(`${URL}/settings`, config);
 	},
 
 	generateAuthUrl: (headers?: AuthorizeRequestHeaders) => {

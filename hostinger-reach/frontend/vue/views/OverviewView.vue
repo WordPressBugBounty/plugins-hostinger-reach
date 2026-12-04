@@ -6,6 +6,7 @@ import reachOverviewBannerBackground from '@/assets/images/backgrounds/reach-fea
 import reachLogo from '@/assets/images/icons/reach-logo.svg';
 import ActionButtonsSection from '@/components/ActionButtonsSection.vue';
 import Banner from '@/components/Banner.vue';
+import CampaignRecommendations from '@/components/CampaignRecommendations.vue';
 import FAQ from '@/components/FAQ.vue';
 import Integrations from '@/components/Integrations.vue';
 import UpdateBanner from '@/components/UpdateBanner.vue';
@@ -276,6 +277,18 @@ const wooCommerceConnected = computed(
 	() => !!integrationsStore?.activeIntegrations.find((i) => i.id === WOOCOMMERCE_ID)
 );
 
+const hasActiveReachForm = computed(
+	() =>
+		builderFormsStore.forms.length > 0 ||
+		!!integrationsStore.integrations
+			.find((integration) => integration.id === HOSTINGER_REACH_ID)
+			?.forms?.some((form) => form.isActive)
+);
+
+const shouldShowFormBuilderBanner = computed(
+	() => builderFormsStore.isLoaded && !integrationsStore.isLoading && !hasActiveReachForm.value
+);
+
 const isAutomation = (form: Form): boolean => form?.formId?.includes('.') ?? false;
 
 const shouldShowConnect = computed(
@@ -305,6 +318,7 @@ const shouldShowConnect = computed(
 			</div>
 
 			<Banner
+				v-if="shouldShowFormBuilderBanner"
 				:title="translate('hostinger_reach_overview_banner_title')"
 				:description="translate('hostinger_reach_overview_banner_description')"
 				:label="translate('hostinger_reach_overview_banner_label')"
@@ -314,6 +328,8 @@ const shouldShowConnect = computed(
 				align="left"
 				:background-image="reachOverviewBannerBackground as unknown as string"
 			/>
+
+			<CampaignRecommendations />
 
 			<div class="overview__integrations">
 				<div class="overview__integrations-header">

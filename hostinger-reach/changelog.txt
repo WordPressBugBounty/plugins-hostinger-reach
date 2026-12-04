@@ -1,6 +1,10 @@
 Changelog
 =========
 
+1.8.13 (2026-12-03)
+
+- Feature: Show campaign recommendations on the Reach plugin Overview and hide the Form Builder banner when a Reach form is active
+
 1.8.12 (2026-11-25)
 
 - Feature: Backfill existing WooCommerce products and coupons to Reach
