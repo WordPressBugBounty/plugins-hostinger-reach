@@ -11,6 +11,7 @@ import { translate } from '@/utils/translate';
 const { reachBaseDomain } = useReachUrls();
 
 const reachDashboardUrl = computed(() => `https://${reachBaseDomain.value}`);
+const bannerStyle = { '--hero-background': `url(${reachBackgroundImage})` };
 
 interface Props {
 	isConnectedToAnotherSite?: boolean;
@@ -30,281 +31,94 @@ const props = withDefaults(defineProps<Props>(), {
 <template>
 	<section class="hero" role="main" aria-labelledby="hero-heading">
 		<header class="hero__header">
-			<div class="hero__header-content">
-				<div class="hero__header-brand">
-					<img :src="reachLogo" :alt="translate('hostinger_reach_header_logo_alt')" class="hero__header-logo" />
-				</div>
-				<HButton
-					variant="outline"
-					target="_blank"
-					color="neutral"
-					size="small"
-					icon-append="ic-launch-16"
-					:to="reachDashboardUrl"
-				>
-					{{ translate('hostinger_reach_header_go_to_reach_button') }}
-				</HButton>
+			<div class="hero__header-brand">
+				<img :src="reachLogo" :alt="translate('hostinger_reach_header_logo_alt')" class="hero__header-logo" />
 			</div>
+			<HButton
+				variant="outline"
+				target="_blank"
+				color="neutral"
+				size="small"
+				icon-append="ic-arrow-up-right-square-16"
+				:to="reachDashboardUrl"
+			>
+				{{ translate('hostinger_reach_header_go_to_reach_button') }}
+			</HButton>
 		</header>
 
 		<UpdateBanner />
 
-		<HCard border-radius="20px" padding="0" border-color="neutral--200">
-			<div class="hero__image">
-				<img
-					:src="reachBackgroundImage"
-					:alt="translate('hostinger_reach_hero_background_alt')"
-					role="img"
-					style="display: none"
-				/>
-				<img
-					:src="reachBackgroundImageMobile"
-					:alt="translate('hostinger_reach_hero_background_alt')"
-					class="hero__background"
-					role="img"
-				/>
-			</div>
-			<div
-				style="
-					background-image: url('/wp-content/plugins/hostinger-reach/frontend/dist/assets/reach-welcome-background.png');
-				"
-				class="hero__content"
-			>
-				<div class="hero__content-wrapper">
-					<HText id="hero-heading" as="h1" variant="heading-1">
+		<div class="hero__banner" :style="bannerStyle">
+			<img
+				:src="reachBackgroundImageMobile"
+				:alt="translate('hostinger_reach_hero_background_alt')"
+				class="hero__mobile-art"
+				loading="lazy"
+			/>
+			<div class="hero__content">
+				<div class="hero__copy">
+					<HText id="hero-heading" as="h1" variant="heading-2" color="h-fg-neutral-default" class="hero__title">
 						{{ translate('hostinger_reach_welcome_view_title') }}
 					</HText>
-					<HText id="hero-description" as="p" variant="body-2 h-mb-24">
+					<HText id="hero-description" as="p" variant="body-1" color="h-fg-neutral-secondary" class="hero__description">
 						{{ translate('hostinger_reach_welcome_view_description') }}
 					</HText>
-					<template v-if="!isConnectedToAnotherSite">
-						<div class="hero__actions">
-							<HButton
-								color="primary"
-								size="small"
-								:is-loading="props.isButtonLoading"
-								aria-describedby="hero-description"
-								:aria-label="translate('hostinger_reach_welcome_view_start_button')"
-								@click="onGetStarted"
-							>
-								{{ translate('hostinger_reach_welcome_view_start_button') }}
-							</HButton>
-							<HButton variant="text" color="neutral" size="small" @click="onManualApiKeyClick">
-								{{ translate('hostinger_reach_api_key_modal_link') }}
-							</HButton>
-						</div>
-					</template>
+				</div>
+				<div v-if="!isConnectedToAnotherSite" class="hero__actions">
+					<HButton
+						size="small"
+						:is-loading="props.isButtonLoading"
+						aria-describedby="hero-description"
+						:aria-label="translate('hostinger_reach_welcome_view_start_button')"
+						@click="onGetStarted"
+					>
+						{{ translate('hostinger_reach_welcome_view_start_button') }}
+					</HButton>
+					<HButton variant="text" color="neutral" size="small" @click="onManualApiKeyClick">
+						{{ translate('hostinger_reach_api_key_modal_link') }}
+					</HButton>
 				</div>
 			</div>
-			<div class="hero__footer" role="contentinfo" aria-label="Site information">
-				<HIcon class="h-mr-8" name="ic-globe-16" color="neutral--300" aria-hidden="true" />
-				<HText as="p" variant="body-2-bold" color="neutral--500">
+			<div class="hero__domain" role="contentinfo" aria-label="Site information">
+				<HIcon name="ic-globe-16" dimensions="20px" color="h-fg-neutral-default" aria-hidden="true" />
+				<HText as="p" variant="body-2-medium" color="h-fg-neutral-default" class="hero__domain-text">
 					{{ domain }}
 				</HText>
 			</div>
-		</HCard>
+		</div>
 	</section>
 </template>
 
 <style scoped lang="scss">
 .hero {
+	--hero-glass-top: rgba(255, 255, 255, 0.22);
+	--hero-glass-bottom: rgba(255, 255, 255, 0.08);
+	--hero-glass-ring: rgba(30, 24, 70, 0.07);
+	--hero-glass-shadow: rgba(36, 30, 80, 0.08);
+
 	display: flex;
-	align-items: center;
 	flex-direction: column;
-	max-width: 780px;
-	margin: 40px auto 16px auto;
+	width: 100%;
 
-	@media (max-width: 1024px) {
-		max-width: 90%;
-		margin: 32px auto 16px auto;
-	}
-
-	@media (max-width: 768px) {
-		flex-direction: column;
-		text-align: left;
-		padding: 24px 16px;
-		gap: 32px;
-		margin: 20px auto 16px auto;
-	}
-
-	@media (max-width: 480px) {
-		padding: 16px 8px;
-		gap: 24px;
-		margin: 16px auto 12px auto;
-	}
-
-	&__banner {
-		display: flex;
-		width: 100%;
-		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
-
-		@media (max-width: 768px) {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 12px;
-		}
-
-		@media (max-width: 480px) {
-			gap: 8px;
-		}
-	}
-
-	&__banner-content {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
-
-		@media (max-width: 768px) {
-			width: 100%;
-		}
-	}
-
-	&__content {
-		flex: 1;
-		padding: 28px;
-		width: 100%;
-		border-radius: 20px;
-		background-size: cover;
-		background-position: right;
-		background-repeat: no-repeat;
-
-		@media (max-width: 768px) {
-			padding: 24px 24px 0;
-			background: none;
-			border-radius: 0;
-		}
-	}
-
-	&__image {
-		width: 100%;
-		display: flex;
-		justify-content: center;
-		position: relative;
-		overflow: hidden;
-		margin-bottom: 0;
-		border-bottom: 1px solid var(--neutral--50);
-
-		@media (min-width: 768px) {
-			display: none;
-		}
-	}
-
-	&__background {
-		width: 100%;
-		height: auto;
-		border-top-right-radius: 20px;
-		border-top-left-radius: 20px;
-		border-bottom-right-radius: 0;
-		border-bottom-left-radius: 0;
-	}
-
-	&__content-wrapper {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-
-		@media (min-width: 768px) {
-			width: 50%;
-			max-width: 345px;
-		}
-	}
-
+	&__header,
 	&__actions {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-	}
-
-	&__manual-link {
-		appearance: none;
-		background: transparent;
-		border: 0;
-		color: var(--primary--500);
-		cursor: pointer;
-		font: inherit;
-		text-decoration: underline;
-	}
-
-	&__api-key-box {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-		max-width: 420px;
-	}
-
-	&__api-key-label {
-		color: var(--neutral--700);
-		font-weight: 600;
-	}
-
-	&__api-key-input {
-		width: 100%;
-		border: 1px solid var(--neutral--200);
-		border-radius: 8px;
-		padding: 8px 12px;
-		font-size: 14px;
-	}
-
-	&__api-actions {
-		display: flex;
-		gap: 12px;
-		align-items: center;
-	}
-
-	&__footer {
-		width: 100%;
-		display: flex;
-		align-items: center;
-		padding: 16px 24px 20px 24px;
-		border-bottom-left-radius: 20px;
-		background: var(--neutral--50);
-		border-bottom-right-radius: 20px;
-
-		@media (max-width: 768px) {
-			padding: 16px;
+		:deep(.h-button-v2) {
+			border-radius: var(--h-border-radius-md);
 		}
 	}
 
 	&__header {
-		width: 100%;
-		margin-bottom: 20px;
-
-		@media (max-width: 768px) {
-			padding: 0 12px;
-			margin-bottom: 16px;
-		}
-
-		@media (max-width: 480px) {
-			padding: 0 8px;
-			margin-bottom: 12px;
-		}
-	}
-
-	&__warning-snackbar {
 		display: flex;
 		align-items: center;
-	}
-
-	&__header-content {
-		display: flex;
 		justify-content: space-between;
-		align-items: center;
-		width: 100%;
+		gap: var(--h-spacing-sm);
+		margin-bottom: var(--h-spacing-md);
 
 		@media (max-width: 768px) {
 			flex-direction: column;
-			gap: 16px;
 			align-items: flex-start;
-		}
 
-		@media (max-width: 480px) {
-			gap: 12px;
-		}
-
-		:deep(.h-button-v2) {
-			@media (max-width: 768px) {
+			:deep(.h-button-v2) {
 				width: 100%;
 			}
 		}
@@ -313,55 +127,114 @@ const props = withDefaults(defineProps<Props>(), {
 	&__header-brand {
 		display: flex;
 		align-items: center;
-		gap: 12px;
-
-		@media (max-width: 480px) {
-			gap: 8px;
-		}
 	}
 
 	&__header-logo {
-		height: 28px;
 		width: auto;
-
-		@media (max-width: 768px) {
-			height: 24px;
-		}
+		height: 28px;
 
 		@media (max-width: 480px) {
 			height: 20px;
 		}
 	}
 
-	&__header-title {
-		margin-bottom: 12px;
-		color: var(--neutral--700);
-	}
+	&__banner {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-height: 284px;
+		overflow: hidden;
+		background-color: var(--h-bg-neutral-default);
+		background-image: var(--hero-background);
+		background-repeat: no-repeat;
+		background-position: right bottom;
+		background-size: auto 100%;
+		border: 1px solid var(--h-stroke-default);
+		border-radius: var(--h-border-radius-xl);
 
-	&__warning-snackbar {
-		margin-bottom: 24px;
-	}
-}
-
-:deep(.h-card) {
-	width: 100%;
-}
-
-:deep(.h-notification-row) {
-	border: 1px solid #ffd28c;
-	@media (max-width: 768px) {
-		padding: 0;
-	}
-}
-
-@media (max-width: 320px) {
-	.hero {
-		padding: 12px 4px;
-		gap: 20px;
-
-		&__content {
-			padding: 12px 12px 0px 12px;
+		@media (max-width: 768px) {
+			min-height: 0;
+			background-image: none;
 		}
+	}
+
+	&__mobile-art {
+		display: none;
+		width: 100%;
+		height: auto;
+
+		@media (max-width: 768px) {
+			display: block;
+		}
+	}
+
+	&__content {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--h-spacing-md);
+		max-width: 393px;
+		padding: var(--h-spacing-md) var(--h-spacing-md) var(--h-spacing-3xl);
+
+		@media (max-width: 768px) {
+			max-width: none;
+			padding: var(--h-spacing-md-alt) var(--h-spacing-sm) var(--h-spacing-sm);
+		}
+	}
+
+	&__copy {
+		display: flex;
+		flex-direction: column;
+		gap: var(--h-spacing-xs);
+	}
+
+	&__title {
+		margin: 0;
+		font-weight: 500;
+	}
+
+	&__description {
+		margin: 0;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--h-spacing-2xs);
+	}
+
+	&__domain {
+		position: absolute;
+		bottom: var(--h-spacing-2xs);
+		left: var(--h-spacing-2xs);
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		gap: var(--h-spacing-2xs);
+		max-width: calc(100% - 2 * var(--h-spacing-2xs));
+		height: 40px;
+		padding: 0 var(--h-spacing-sm);
+		background: linear-gradient(180deg, var(--hero-glass-top), var(--hero-glass-bottom));
+		border-radius: var(--h-border-radius-lg);
+		box-shadow:
+			inset 0 0 0 1px var(--hero-glass-ring),
+			0 2px 8px -2px var(--hero-glass-shadow);
+		backdrop-filter: blur(24px) saturate(1.8);
+
+		@media (max-width: 768px) {
+			position: static;
+			margin: 0 var(--h-spacing-2xs) var(--h-spacing-2xs);
+		}
+	}
+
+	&__domain-text {
+		margin: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 }
 </style>

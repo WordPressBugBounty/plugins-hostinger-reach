@@ -3,6 +3,9 @@ import { onMounted, ref } from 'vue';
 
 import FAQ from '@/components/FAQ.vue';
 import Hero from '@/components/Hero.vue';
+import GrowSubscribersSection from '@/components/welcome/GrowSubscribersSection.vue';
+import OverviewCards from '@/components/welcome/OverviewCards.vue';
+import WooCommerceSection from '@/components/welcome/WooCommerceSection.vue';
 import { useModal } from '@/composables/useModal';
 import { useToast } from '@/composables/useToast';
 import { connectFaqData } from '@/data/faq';
@@ -55,15 +58,20 @@ onMounted(() => {
 
 <template>
 	<div class="welcome-view">
-		<Hero
-			:is-connected-to-another-site="isConnectedToAnotherSite"
-			:is-button-loading="isButtonLoading"
-			:domain="domain"
-			:on-get-started="handleGetStarted"
-			:on-manual-api-key-click="() => openApiKeyModal()"
-		/>
-		<div class="faq-wrap">
-			<FAQ :faq-data="connectFaqData" />
+		<div class="welcome-view__content">
+			<div class="welcome-view__group">
+				<Hero
+					:is-connected-to-another-site="isConnectedToAnotherSite"
+					:is-button-loading="isButtonLoading"
+					:domain="domain"
+					:on-get-started="handleGetStarted"
+					:on-manual-api-key-click="() => openApiKeyModal()"
+				/>
+				<OverviewCards />
+			</div>
+			<GrowSubscribersSection />
+			<WooCommerceSection />
+			<FAQ :faq-data="connectFaqData" is-card />
 		</div>
 	</div>
 </template>
@@ -71,21 +79,24 @@ onMounted(() => {
 <style scoped lang="scss">
 .welcome-view {
 	min-height: 100vh;
-	padding: 0 16px;
+	padding: var(--h-spacing-lg) var(--h-spacing-lg) var(--h-spacing-xl);
 
-	@media (max-width: 480px) {
-		padding: 0 12px;
+	@media (max-width: 768px) {
+		padding: var(--h-spacing-md) var(--h-spacing-sm) var(--h-spacing-xl);
 	}
-}
 
-@media (max-width: 320px) {
-	.welcome-view {
-		padding: 0 8px;
+	&__content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--h-spacing-lg);
+		max-width: 860px;
+		margin: 0 auto;
 	}
-}
 
-.faq-wrap {
-	max-width: 780px;
-	margin: 24px auto;
+	&__group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--h-spacing-2xs);
+	}
 }
 </style>

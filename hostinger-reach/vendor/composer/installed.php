@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'hostinger/hostinger-reach',
-        'pretty_version' => 'dev-4a164225888760af8da46909a1530053bfe23e21',
-        'version' => 'dev-4a164225888760af8da46909a1530053bfe23e21',
-        'reference' => '4a164225888760af8da46909a1530053bfe23e21',
+        'pretty_version' => 'dev-aa9644d879556024141ea308905d81d08a70c6ca',
+        'version' => 'dev-aa9644d879556024141ea308905d81d08a70c6ca',
+        'reference' => 'aa9644d879556024141ea308905d81d08a70c6ca',
         'type' => 'plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'hostinger/hostinger-reach' => array(
-            'pretty_version' => 'dev-4a164225888760af8da46909a1530053bfe23e21',
-            'version' => 'dev-4a164225888760af8da46909a1530053bfe23e21',
-            'reference' => '4a164225888760af8da46909a1530053bfe23e21',
+            'pretty_version' => 'dev-aa9644d879556024141ea308905d81d08a70c6ca',
+            'version' => 'dev-aa9644d879556024141ea308905d81d08a70c6ca',
+            'reference' => 'aa9644d879556024141ea308905d81d08a70c6ca',
             'type' => 'plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

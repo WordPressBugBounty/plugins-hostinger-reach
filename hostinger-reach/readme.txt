@@ -3,8 +3,8 @@ Tags: email marketing, marketing, newsletter, subscription, lead generation
 Contributors: hostinger
 Requires at least: 6.3
 Requires PHP: 8.1
-Tested up to: 7.1
-Stable tag: 1.8.13
+Tested up to: 7.2
+Stable tag: 1.8.14
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,6 +162,12 @@ Not yet. Currently, Reach is focused on one-time newsletters and promotional cam
 == Screenshots ==
 
 == Changelog ==
+
+1.8.14 (2026-12-08)
+
+- Fix: Read domain details from the Hostinger API so they stay correct after a domain change
+- Feature: Redesign the Reach welcome screen with overview cards, subscriber list and WooCommerce sections
+- Tweak: Bump Tested Up to 7.2
 
 1.8.13 (2026-12-03)
 

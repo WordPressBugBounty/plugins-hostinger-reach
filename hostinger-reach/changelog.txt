@@ -1,6 +1,12 @@
 Changelog
 =========
 
+1.8.14 (2026-12-08)
+
+- Fix: Read domain details from the Hostinger API so they stay correct after a domain change
+- Feature: Redesign the Reach welcome screen with overview cards, subscriber list and WooCommerce sections
+- Tweak: Bump Tested Up to 7.2
+
 1.8.13 (2026-12-03)
 
 - Feature: Show campaign recommendations on the Reach plugin Overview and hide the Form Builder banner when a Reach form is active

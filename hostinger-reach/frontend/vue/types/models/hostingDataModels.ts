@@ -2,10 +2,8 @@ export interface DomainDetails {
 	isPointing: boolean;
 	isHostingerNs: boolean;
 	isFreeSubdomain: boolean;
-	isInPropagation: boolean;
 	isAvailable: boolean;
 	isExternal: boolean;
-	isTldSupported: boolean;
 	isTransferring: boolean;
 	isGrace: boolean;
 	isRedemption: boolean;

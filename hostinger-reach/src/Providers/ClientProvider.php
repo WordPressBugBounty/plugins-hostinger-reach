@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class ClientProvider implements ProviderInterface {
+    public const PROXY_CLIENT = 'hostinger_reach_proxy_client';
 
     public function register( Container $container ): void {
         $container->set( Helper::class, fn() => new Helper() );
@@ -24,6 +25,21 @@ class ClientProvider implements ProviderInterface {
                     $container->get( Config::class )->getConfigValue(
                         'base_rest_uri',
                         Constants::HOSTINGER_REST_URI
+                    ),
+                    array(
+                        Config::TOKEN_HEADER  => apply_filters( 'hostinger_api_token', $container->get( Helper::class )->getApiToken() ),
+                        Config::DOMAIN_HEADER => apply_filters( 'hostinger_domain', $container->get( Helper::class )->getHostInfo() ),
+                    )
+                );
+            }
+        );
+        $container->set(
+            self::PROXY_CLIENT,
+            function () use ( $container ) {
+                return new Client(
+                    $container->get( Config::class )->getConfigValue(
+                        'base_proxy_rest_uri',
+                        HOSTINGER_REACH_PROXY_URI
                     ),
                     array(
                         Config::TOKEN_HEADER  => apply_filters( 'hostinger_api_token', $container->get( Helper::class )->getApiToken() ),

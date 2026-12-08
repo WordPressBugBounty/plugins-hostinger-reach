@@ -7,30 +7,50 @@ import { translate } from '@/utils/translate';
 
 interface Props {
 	faqData: FAQItem[];
+	isCard?: boolean;
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), {
+	isCard: false
+});
 
 const expandedFAQ = ref<string | null>(null);
 
 const toggleFAQ = (id: string) => {
 	expandedFAQ.value = expandedFAQ.value === id ? null : id;
 };
+
+const getIconName = (id: string): string => {
+	const isExpanded = expandedFAQ.value === id;
+
+	if (props.isCard) {
+		return isExpanded ? 'ic-line-24' : 'ic-plus-24';
+	}
+
+	return isExpanded ? 'ic-chevron-up-24' : 'ic-chevron-down-24';
+};
 </script>
 
 <template>
-	<section class="faq" aria-labelledby="faq-heading">
+	<section class="faq" :class="{ 'faq--card': props.isCard }" aria-labelledby="faq-heading">
 		<div class="faq__container">
 			<div class="faq__list">
-				<HText id="faq-heading" as="h2" variant="heading-2" class="faq__section-title">
+				<HText
+					id="faq-heading"
+					as="h2"
+					variant="heading-2"
+					:color="props.isCard ? 'h-fg-neutral-default' : undefined"
+					class="faq__section-title"
+				>
 					{{ translate('hostinger_reach_faq_title') }}
 				</HText>
 				<div
 					v-for="faq in props.faqData"
 					:key="faq.id"
-					class="faq__item h-mb-8"
+					class="faq__item"
 					:class="{
-						'faq__item--expanded': expandedFAQ === faq.id
+						'faq__item--expanded': expandedFAQ === faq.id,
+						'h-mb-8': !props.isCard
 					}"
 				>
 					<button
@@ -41,12 +61,14 @@ const toggleFAQ = (id: string) => {
 						@click="toggleFAQ(faq.id)"
 					>
 						<span class="faq__question-text">{{ faq.question }}</span>
-						<HIcon
-							:name="expandedFAQ === faq.id ? 'ic-chevron-up-24' : 'ic-chevron-down-24'"
-							size="24"
-							class="faq__icon"
-							aria-hidden="true"
-						/>
+						<span class="faq__toggle">
+							<HIcon
+								:name="getIconName(faq.id)"
+								:dimensions="props.isCard ? '16px' : undefined"
+								class="faq__icon"
+								aria-hidden="true"
+							/>
+						</span>
 					</button>
 					<div
 						v-show="expandedFAQ === faq.id"
@@ -205,6 +227,96 @@ const toggleFAQ = (id: string) => {
 				font-size: 13px;
 			}
 		}
+	}
+}
+
+.faq--card {
+	font-family: 'DM Sans', Roboto, sans-serif;
+
+	.faq__container {
+		overflow: hidden;
+		background: var(--h-bg-neutral-default);
+		border: 1px solid var(--h-stroke-default);
+		border-radius: var(--h-border-radius-xl);
+	}
+
+	.faq__list {
+		gap: 0;
+		padding-bottom: var(--h-spacing-2xs);
+	}
+
+	.faq__section-title.h-typography {
+		margin: 0 0 var(--h-spacing-2xs);
+		padding: var(--h-spacing-md-alt) var(--h-spacing-md-alt) var(--h-spacing-sm);
+		font-weight: 500;
+		border-bottom: 1px solid var(--h-stroke-default);
+	}
+
+	.faq__item {
+		margin: 0 var(--h-spacing-md-alt);
+		overflow: visible;
+		background: none;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+
+		& + .faq__item {
+			border-top: 1px solid var(--h-stroke-default);
+		}
+	}
+
+	.faq__question {
+		gap: var(--h-spacing-md);
+		padding: var(--h-spacing-sm) 0;
+		font-family: inherit;
+		border-bottom: 0;
+
+		&:hover .faq__toggle {
+			background: var(--h-bg-neutral-surface);
+		}
+
+		&:focus-visible {
+			border-radius: var(--h-border-radius-xs);
+			outline: 2px solid var(--h-stroke-brand);
+			outline-offset: 2px;
+		}
+	}
+
+	.faq__question-text {
+		margin: 0;
+		font-size: 16px;
+		font-weight: 500;
+		line-height: 24px;
+		color: var(--h-fg-neutral-default);
+	}
+
+	.faq__toggle {
+		display: flex;
+		flex-shrink: 0;
+		padding: var(--h-spacing-3xs);
+		color: var(--h-fg-neutral-default);
+		border-radius: var(--h-border-radius-xs);
+		transition: background-color 150ms ease;
+	}
+
+	.faq__item--expanded .faq__toggle {
+		background: var(--h-bg-neutral-hover);
+	}
+
+	.faq__answer {
+		padding: 0 0 var(--h-spacing-sm);
+		animation: none;
+
+		:deep(p),
+		:deep(div) {
+			font-size: 16px;
+			line-height: 24px;
+			color: var(--h-fg-neutral-secondary);
+		}
+	}
+
+	@media (max-width: 768px) {
+		padding: 0;
 	}
 }
 
