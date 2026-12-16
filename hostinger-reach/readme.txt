@@ -4,7 +4,7 @@ Contributors: hostinger
 Requires at least: 6.3
 Requires PHP: 8.1
 Tested up to: 7.2
-Stable tag: 1.8.14
+Stable tag: 1.8.15
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,10 +90,18 @@ This plugin connects to Hostinger Reach API service to collect and share the nex
  Hostinger Reach plugin goal is to offer a seamless integration within Hostinger Reach service. Hence, a communication
  between the plugin and Hostinger Reach service is a core functionality.
 
+ This plugin also loads the Hostinger Reach form script (`https://cdn-reach.hostinger.com/js/embed.js`) to display Reach forms:
+
+ - It loads only on front-end pages that contain a Reach form, added as a block, shortcode, Elementor widget or embed code
+ - The script displays the form, sends what visitors enter in it (such as name and email) to Reach, and reports form views and submissions to Reach
+ - As with any request to an external server, the visitor's IP address and browser details reach Hostinger's servers
+ - Developers can stop the script from loading with `add_filter( 'hostinger_reach_load_embed_script', '__return_false' );`
+
  For more information about Hostinger Reach and our terms and conditions visit:
 
  - [Hostinger Reach](https://www.hostinger.com/email-marketing)
  - [Hostinger Terms of Service](https://www.hostinger.com/legal/universal-terms-of-service-agreement)
+ - [Hostinger Privacy Policy](https://www.hostinger.com/legal/privacy-policy)
 
  = Compiled code =
 
@@ -162,6 +170,12 @@ Not yet. Currently, Reach is focused on one-time newsletters and promotional cam
 == Screenshots ==
 
 == Changelog ==
+
+1.8.15 (2026-12-16)
+
+- Fix: Show the minimum PHP version notice on sites running PHP below 8.1.
+- Fix: Load the Reach form script only on pages that contain a Reach form.
+- Tweak: Update translations
 
 1.8.14 (2026-12-08)
 

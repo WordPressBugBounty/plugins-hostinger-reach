@@ -3,7 +3,7 @@
  * Plugin Name:       Hostinger Reach
  * Plugin URI:        https://hostinger.com
  * Description:       Integrate your WordPress site with Hostinger Reach.
- * Version:           1.8.14
+ * Version:           1.8.15
  * Author:            Hostinger
  * Requires PHP:      8.1
  * Requires at least: 6.3
@@ -25,9 +25,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     die;
 }
 
-define( 'HOSTINGER_REACH_PLUGIN_VERSION', '1.8.14' );
+define( 'HOSTINGER_REACH_PLUGIN_VERSION', '1.8.15' );
 define( 'HOSTINGER_REACH_DB_VERSION', '1.2.1' );
-define( 'HOSTINGER_REACH_MINIMUM_PHP_VERSION', '8.0' );
+define( 'HOSTINGER_REACH_MINIMUM_PHP_VERSION', '8.1' );
 define( 'HOSTINGER_REACH_PLUGIN_FILE', __FILE__ );
 define( 'HOSTINGER_REACH_PLUGIN_SLUG', basename( __FILE__, '.php' ) );
 define( 'HOSTINGER_REACH_PLUGIN_URL', plugin_dir_url( HOSTINGER_REACH_PLUGIN_FILE ) );
@@ -53,11 +53,11 @@ if ( ! version_compare( phpversion(), HOSTINGER_REACH_MINIMUM_PHP_VERSION, '>=' 
                 <p>
                     <strong><?php echo esc_html( __( 'Attention:', 'hostinger-reach' ) ); ?></strong>
                     <?php /* translators: %s: PHP version */ ?>
-                    <?php echo esc_html( sprintf( __( 'Hostinger Reach requires minimum PHP version of <b>%s</b>. ', 'hostinger-reach' ), HOSTINGER_REACH_MINIMUM_PHP_VERSION ) ); ?>
+                    <?php echo wp_kses( sprintf( __( 'Hostinger Reach requires minimum PHP version of <b>%s</b>. ', 'hostinger-reach' ), HOSTINGER_REACH_MINIMUM_PHP_VERSION ), array( 'b' => array() ) ); ?>
                 </p>
                 <p>
                     <?php /* translators: %s: PHP version */ ?>
-                    <?php echo esc_html( sprintf( __( 'You are running <b>%s</b> PHP version.', 'hostinger-reach' ), phpversion() ) ); ?>
+                    <?php echo wp_kses( sprintf( __( 'You are running <b>%s</b> PHP version.', 'hostinger-reach' ), phpversion() ), array( 'b' => array() ) ); ?>
                 </p>
             </div>
             <?php

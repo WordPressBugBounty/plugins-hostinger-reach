@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Hostinger Reach 1.8.5\n"
+"Project-Id-Version: Hostinger Reach 1.8.14\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hostinger-reach\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-01T12:14:17+04:00\n"
+"POT-Creation-Date: 2026-12-09T09:37:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: hostinger-reach\n"
@@ -19,9 +19,9 @@ msgstr ""
 #: src/Admin/Notices/AddFormNotice.php:90
 #: src/Admin/Notices/ConnectionNotice.php:110
 #: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:21
-#: src/Integrations/Reach/ReachFormIntegration.php:74
-#: src/Setup/Assets.php:125
-#: src/Setup/Assets.php:226
+#: src/Integrations/Reach/ReachFormIntegration.php:72
+#: src/Setup/Assets.php:158
+#: src/Setup/Assets.php:259
 msgid "Hostinger Reach"
 msgstr ""
 
@@ -45,18 +45,18 @@ msgstr ""
 msgid "https://www.hostinger.com/email-marketing"
 msgstr ""
 
-#: hostinger-reach.php:53
+#: hostinger-reach.php:54
 msgid "Attention:"
 msgstr ""
 
 #. translators: %s: PHP version
-#: hostinger-reach.php:55
+#: hostinger-reach.php:56
 #, php-format
 msgid "Hostinger Reach requires minimum PHP version of <b>%s</b>. "
 msgstr ""
 
 #. translators: %s: PHP version
-#: hostinger-reach.php:59
+#: hostinger-reach.php:60
 #, php-format
 msgid "You are running <b>%s</b> PHP version."
 msgstr ""
@@ -78,9 +78,9 @@ msgid "Easily add or connect existing forms, automate WooCommerce, and sync cont
 msgstr ""
 
 #: src/Admin/Notices/AddFormNotice.php:83
-#: src/Setup/Assets.php:157
-#: src/Setup/Assets.php:225
-#: src/Setup/Assets.php:239
+#: src/Setup/Assets.php:190
+#: src/Setup/Assets.php:258
+#: src/Setup/Assets.php:272
 msgid "Add form"
 msgstr ""
 
@@ -97,14 +97,14 @@ msgid "Send newsletters with professionally designed templates, automate campaig
 msgstr ""
 
 #: src/Admin/Notices/ConnectionNotice.php:100
-#: src/Setup/Assets.php:121
-#: src/Setup/Assets.php:246
+#: src/Setup/Assets.php:154
+#: src/Setup/Assets.php:279
 msgid "Connect"
 msgstr ""
 
 #: src/Admin/Notices/ConnectionNotice.php:103
 #: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:77
-#: src/Setup/Assets.php:281
+#: src/Setup/Assets.php:328
 msgid "Learn more"
 msgstr ""
 
@@ -121,17 +121,25 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: src/Api/Handlers/IntegrationsApiHandler.php:145
+#: src/Api/Handlers/IntegrationsApiHandler.php:121
+msgid "You are not allowed to install or activate plugins"
+msgstr ""
+
+#: src/Api/Handlers/IntegrationsApiHandler.php:163
 msgid "Importing is not available for this integration"
 msgstr ""
 
-#: src/Api/Handlers/ReachApiHandler.php:36
+#: src/Api/Handlers/ReachApiHandler.php:48
 #: src/Blocks/SubscriptionFormBlock.php:184
 msgid "Your site is not connected to Reach. Connect to Reach and try again."
 msgstr ""
 
-#: src/Api/Handlers/ReachApiHandler.php:276
+#: src/Api/Handlers/ReachApiHandler.php:302
 msgid "Error connecting your site"
+msgstr ""
+
+#: src/Api/Handlers/StoreSyncApiHandler.php:32
+msgid "Products can’t be synced right now. Make sure WooCommerce is connected and try again."
 msgstr ""
 
 #: src/Blocks/SubscriptionFormBlock.php:50
@@ -155,6 +163,7 @@ msgstr ""
 
 #: src/Blocks/SubscriptionFormBlock.php:156
 #: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:248
+#: src/Setup/Assets.php:136
 msgid "Subscribe"
 msgstr ""
 
@@ -167,7 +176,7 @@ msgid "Brave Popup Builder"
 msgstr ""
 
 #: src/Integrations/ContactForm7/ContactForm7Integration.php:111
-#: src/Setup/Assets.php:227
+#: src/Setup/Assets.php:260
 msgid "Contact Form 7"
 msgstr ""
 
@@ -175,18 +184,26 @@ msgstr ""
 #: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:275
 #: frontend/blocks/subscription-block/src/Components/Connect.js:7
 #: frontend/blocks/subscription-block/src/edit.js:286
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:30
+#: frontend/dist/blocks/subscription.js:627
 msgid "You are not connected to Hostinger Reach"
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:122
 #: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:278
 #: frontend/blocks/subscription-block/src/Components/Connect.js:10
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:33
 msgid "You are not connected to Hostinger Reach. To gain full access to this block, you need to connect your Hostinger Reach account."
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:123
 #: frontend/blocks/subscription-block/src/edit.js:326
 #: frontend/blocks/subscription-block/src/edit.js:348
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:667
+#: frontend/dist/blocks/subscription.js:689
 msgid "Connect to Reach"
 msgstr ""
 
@@ -196,6 +213,8 @@ msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:125
 #: frontend/blocks/subscription-block/src/edit.js:338
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:679
 msgid "Use Form builder template"
 msgstr ""
 
@@ -204,47 +223,62 @@ msgid "Use classic Reach block"
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:127
-#: src/Setup/Assets.php:200
+#: src/Setup/Assets.php:233
 #: frontend/blocks/subscription-block/src/edit.js:301
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:642
 msgid "Change the selection"
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:128
 #: frontend/blocks/subscription-block/src/edit.js:312
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:653
 msgid "Edit in Reach"
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:129
-#: src/Setup/Assets.php:187
+#: src/Setup/Assets.php:220
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:114
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:185
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:220
+#: frontend/dist/blocks/subscription.js:291
 msgid "Select a form"
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:130
-#: src/Setup/Assets.php:191
+#: src/Setup/Assets.php:224
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:204
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:310
 msgid "Create a new form"
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:131
-#: src/Setup/Assets.php:192
+#: src/Setup/Assets.php:225
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:103
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:209
 msgid "Refresh forms"
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:132
-#: src/Setup/Assets.php:122
-#: src/Setup/Assets.php:193
-#: src/Setup/Assets.php:202
-#: src/Setup/Assets.php:207
+#: src/Setup/Assets.php:155
+#: src/Setup/Assets.php:226
+#: src/Setup/Assets.php:235
+#: src/Setup/Assets.php:240
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:222
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:328
 msgid "Cancel"
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:133
-#: src/Setup/Assets.php:194
+#: src/Setup/Assets.php:227
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:225
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:331
 msgid "Continue"
 msgstr ""
 
@@ -254,42 +288,55 @@ msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:135
 #: frontend/blocks/subscription-block/src/edit.js:79
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:420
 msgid "Loading…"
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:136
-#: src/Setup/Assets.php:189
+#: src/Setup/Assets.php:222
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:138
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:139
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:244
+#: frontend/dist/blocks/subscription.js:245
 msgid "Search a template"
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:137
-#: src/Setup/Assets.php:190
+#: src/Setup/Assets.php:223
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:145
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:251
 msgid "No forms match your search."
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:138
-#: src/Setup/Assets.php:195
+#: src/Setup/Assets.php:228
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:62
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:168
 msgid "No forms yet"
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:139
-#: src/Setup/Assets.php:196
+#: src/Setup/Assets.php:229
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:65
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:171
 msgid "Build your first form in Hostinger Reach and add it to any page on your site."
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:140
-#: src/Setup/Assets.php:197
+#: src/Setup/Assets.php:230
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:84
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:190
 msgid "Create a form in Reach"
 msgstr ""
 
 #: src/Integrations/Elementor/ElementorIntegration.php:259
-#: src/Setup/Assets.php:229
+#: src/Setup/Assets.php:262
 msgid "Elementor"
 msgstr ""
 
@@ -341,6 +388,8 @@ msgstr ""
 
 #: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:286
 #: frontend/blocks/subscription-block/src/Components/Connect.js:16
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:39
 msgid "Connect Now"
 msgstr ""
 
@@ -356,7 +405,7 @@ msgstr ""
 msgid "Ninja Forms"
 msgstr ""
 
-#: src/Integrations/OptInMonster/OptInMonsterIntegration.php:48
+#: src/Integrations/OptInMonster/OptInMonsterIntegration.php:47
 msgid "OptinMonster"
 msgstr ""
 
@@ -369,34 +418,34 @@ msgstr ""
 msgid "Thrive Leads"
 msgstr ""
 
-#: src/Integrations/WooCommerce/WooCommerceIntegration.php:73
+#: src/Integrations/WooCommerce/WooCommerceIntegration.php:83
 msgid "Subscribe to our newsletter"
 msgstr ""
 
-#: src/Integrations/WooCommerce/WooCommerceIntegration.php:116
-#: src/Setup/Assets.php:273
+#: src/Integrations/WooCommerce/WooCommerceIntegration.php:126
+#: src/Setup/Assets.php:320
 msgid "Checkout"
 msgstr ""
 
-#: src/Integrations/WooCommerce/WooCommerceIntegration.php:123
-#: src/Setup/Assets.php:275
+#: src/Integrations/WooCommerce/WooCommerceIntegration.php:133
+#: src/Setup/Assets.php:322
 msgid "Purchases"
 msgstr ""
 
-#: src/Integrations/WooCommerce/WooCommerceIntegration.php:124
+#: src/Integrations/WooCommerce/WooCommerceIntegration.php:134
 msgid "Abandoned Carts"
 msgstr ""
 
-#: src/Integrations/WooCommerce/WooCommerceIntegration.php:192
+#: src/Integrations/WooCommerce/WooCommerceIntegration.php:204
 msgid "WooCommerce"
 msgstr ""
 
-#: src/Integrations/WooCommerce/WooCommerceIntegration.php:211
+#: src/Integrations/WooCommerce/WooCommerceIntegration.php:223
 msgid "WooCommerce Customers"
 msgstr ""
 
 #: src/Integrations/WPFormsLite/WpFormsLiteIntegration.php:29
-#: src/Setup/Assets.php:228
+#: src/Setup/Assets.php:261
 msgid "WP Forms Lite"
 msgstr ""
 
@@ -410,649 +459,849 @@ msgstr ""
 msgid "WS Form"
 msgstr ""
 
-#: src/Setup/Assets.php:101
+#: src/Setup/Assets.php:102
 msgid "Back"
 msgstr ""
 
-#: src/Setup/Assets.php:102
+#: src/Setup/Assets.php:103
 msgid "Something went wrong"
 msgstr ""
 
-#: src/Setup/Assets.php:103
+#: src/Setup/Assets.php:104
 msgid "Welcome to Reach"
 msgstr ""
 
-#: src/Setup/Assets.php:104
+#: src/Setup/Assets.php:105
 msgid "Email marketing that doesn't need an expert: Let AI write, design, and send your campaigns - your brand, your colors, applied automatically. No coding, no complexity."
 msgstr ""
 
-#: src/Setup/Assets.php:105
+#: src/Setup/Assets.php:106
 msgid "Reach is already connected to another site."
 msgstr ""
 
-#: src/Setup/Assets.php:106
+#: src/Setup/Assets.php:107
 msgid "Disconnect it to link this site instead."
 msgstr ""
 
-#: src/Setup/Assets.php:107
+#: src/Setup/Assets.php:108
 msgid "Manage"
 msgstr ""
 
-#: src/Setup/Assets.php:108
+#: src/Setup/Assets.php:109
 msgid "Connect site"
 msgstr ""
 
-#: src/Setup/Assets.php:109
+#: src/Setup/Assets.php:110
 msgid "Connect with API token"
 msgstr ""
 
-#: src/Setup/Assets.php:110
-msgid "Connect your website to Hostinger Reach"
-msgstr ""
-
 #: src/Setup/Assets.php:111
-msgid "Generate an API token"
+msgid "Create newsletters"
 msgstr ""
 
 #: src/Setup/Assets.php:112
-msgid "Go to"
+msgid "Create with AI or pre-made templates, then customize every detail yourself."
 msgstr ""
 
 #: src/Setup/Assets.php:113
-msgid "Hostinger Reach Integrations → API Tokens"
+msgid "Understand what performs"
 msgstr ""
 
 #: src/Setup/Assets.php:114
-msgid "Click <strong>Generate API Token</strong>"
+msgid "Track opens and clicks and use campaign insights to improve every send."
 msgstr ""
 
 #: src/Setup/Assets.php:115
-msgid "Name your token, then click <strong>Generate token</strong>"
+msgid "Land in the inbox"
 msgstr ""
 
 #: src/Setup/Assets.php:116
-msgid "<strong>Copy</strong> your new API token and <strong>paste it below</strong>"
+msgid "Reach handles the technical setup, so your emails reach inboxes."
 msgstr ""
 
 #: src/Setup/Assets.php:117
-msgid "Your API token"
+msgid "Grow your subscriber list"
 msgstr ""
 
 #: src/Setup/Assets.php:118
-msgid "Paste your API token here"
+msgid "Add Reach forms"
 msgstr ""
 
 #: src/Setup/Assets.php:119
-msgid "Connection failed. Check if your API Token is correct or contact Hostinger Reach support."
+msgid "Drop a signup form or popup into any page with a block. It matches your brand automatically."
 msgstr ""
 
 #: src/Setup/Assets.php:120
-msgid "API Token field is required"
+msgid "Connect your form plugins"
+msgstr ""
+
+#: src/Setup/Assets.php:121
+msgid "Already use Contact Form 7, WPForms, Elementor or another form plugin? Connect it and new entries sync to Reach instantly."
+msgstr ""
+
+#: src/Setup/Assets.php:122
+msgid "Sell more with WooCommerce"
 msgstr ""
 
 #: src/Setup/Assets.php:123
-msgid "Review domain"
+msgid "Checkout opt-in"
 msgstr ""
 
 #: src/Setup/Assets.php:124
-#: frontend/blocks/subscription-block/src/Components/Dialog.js:42
-msgid "Go to Reach"
+msgid "Add a consent checkbox at checkout so buyers can join your list."
+msgstr ""
+
+#: src/Setup/Assets.php:125
+msgid "Email automations"
 msgstr ""
 
 #: src/Setup/Assets.php:126
-msgid "Email marketing background with gradient design"
+msgid "Recover abandoned carts and follow up after purchases automatically."
 msgstr ""
 
 #: src/Setup/Assets.php:127
-msgid "Email marketing illustration featuring envelopes and communication icons"
+msgid "AI that knows your store"
 msgstr ""
 
 #: src/Setup/Assets.php:128
-msgid "This month"
+msgid "Mention any product or discount code when creating emails or forms. Reach already knows the details, prices and images."
 msgstr ""
 
 #: src/Setup/Assets.php:129
-msgid "Plan & Limits"
+msgid "Type / to choose a block"
 msgstr ""
 
 #: src/Setup/Assets.php:130
-#: src/Setup/Assets.php:214
-#: src/Setup/Assets.php:248
-msgid "Contacts"
+msgid "Reach form"
 msgstr ""
 
 #: src/Setup/Assets.php:131
-msgid "Segments"
+msgid "Signup form"
 msgstr ""
 
 #: src/Setup/Assets.php:132
-msgid "Upgrade"
+msgid "Reach popup"
 msgstr ""
 
 #: src/Setup/Assets.php:133
-msgid "Emails"
+msgid "Shows on exit"
 msgstr ""
 
 #: src/Setup/Assets.php:134
-#: src/Setup/Assets.php:137
-msgid "Sent"
+msgid "Join our newsletter"
 msgstr ""
 
 #: src/Setup/Assets.php:135
-msgid "Remaining"
+msgid "Your email"
 msgstr ""
 
-#: src/Setup/Assets.php:136
-msgid "Campaigns"
+#: src/Setup/Assets.php:137
+msgid "New subscriber"
 msgstr ""
 
 #: src/Setup/Assets.php:138
-msgid "Average CTOR"
+msgid "Reach contacts"
 msgstr ""
 
 #: src/Setup/Assets.php:139
-msgid "Subscribers"
+msgid "Ready to sync"
 msgstr ""
 
 #: src/Setup/Assets.php:140
-msgid "New subscribers"
+#: src/Setup/Assets.php:336
+msgid "Syncing…"
 msgstr ""
 
-#: src/Setup/Assets.php:141
-msgid "Unsubscribes"
-msgstr ""
-
+#. translators: %d: number of contacts synced from form plugins
 #: src/Setup/Assets.php:142
-msgid "Total subscribers"
+#, php-format
+msgid "+%d from your forms"
 msgstr ""
 
 #: src/Setup/Assets.php:143
-msgid "Create campaign"
+msgid "Connect your website to Hostinger Reach"
 msgstr ""
 
 #: src/Setup/Assets.php:144
-msgid "Create template"
+msgid "Generate an API token"
 msgstr ""
 
 #: src/Setup/Assets.php:145
-#: frontend/blocks/subscription-block/src/edit.js:279
-msgid "Settings"
+msgid "Go to"
 msgstr ""
 
 #: src/Setup/Assets.php:146
-msgid "Integrations"
+msgid "Hostinger Reach Integrations → API Tokens"
 msgstr ""
 
 #: src/Setup/Assets.php:147
-msgid "E-Commerce"
+msgid "Click <strong>Generate API Token</strong>"
 msgstr ""
 
 #: src/Setup/Assets.php:148
-msgid "Connect WooCommerce to boost sales with email automations"
+msgid "Name your token, then click <strong>Generate token</strong>"
 msgstr ""
 
 #: src/Setup/Assets.php:149
-msgid "Collect contacts at checkout, send automated emails after purchases, and recover abandoned carts to drive more sales with Reach"
+msgid "<strong>Copy</strong> your new API token and <strong>paste it below</strong>"
 msgstr ""
 
 #: src/Setup/Assets.php:150
-msgid "Connect WooCommerce"
+msgid "Your API token"
 msgstr ""
 
 #: src/Setup/Assets.php:151
-msgid "Forms"
+msgid "Paste your API token here"
 msgstr ""
 
 #: src/Setup/Assets.php:152
-msgid "Add or connect a form to start sending campaigns"
+msgid "Connection failed. Check if your API Token is correct or contact Hostinger Reach support."
 msgstr ""
 
 #: src/Setup/Assets.php:153
-msgid "Create a new form or connect a plugin to grow your contact list and start sending campaigns with Reach."
-msgstr ""
-
-#: src/Setup/Assets.php:154
-msgid "Add new form"
-msgstr ""
-
-#: src/Setup/Assets.php:155
-msgid "or connect a form plugin"
+msgid "API Token field is required"
 msgstr ""
 
 #: src/Setup/Assets.php:156
-msgid "More plugins"
+msgid "Review domain"
 msgstr ""
 
-#: src/Setup/Assets.php:158
-msgid "Connect plugin"
+#: src/Setup/Assets.php:157
+#: frontend/blocks/subscription-block/src/Components/Dialog.js:42
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:87
+msgid "Go to Reach"
 msgstr ""
 
 #: src/Setup/Assets.php:159
-#: src/Setup/Assets.php:204
-msgid "Add form or plugin"
+msgid "Email marketing background with gradient design"
 msgstr ""
 
 #: src/Setup/Assets.php:160
-#: src/Setup/Assets.php:282
-msgid "Manage plugin"
+msgid "Email marketing illustration featuring envelopes and communication icons"
 msgstr ""
 
 #: src/Setup/Assets.php:161
-msgid "New page"
+msgid "This month"
 msgstr ""
 
 #: src/Setup/Assets.php:162
-msgid "No pages available. Create a new page to get started."
+msgid "Plan & Limits"
 msgstr ""
 
 #: src/Setup/Assets.php:163
-msgid "(Draft)"
+#: src/Setup/Assets.php:247
+#: src/Setup/Assets.php:281
+msgid "Contacts"
 msgstr ""
 
 #: src/Setup/Assets.php:164
-msgid "FAQ"
+msgid "Segments"
 msgstr ""
 
 #: src/Setup/Assets.php:165
-msgid "What is Hostinger Reach email marketing service?"
+msgid "Upgrade"
 msgstr ""
 
 #: src/Setup/Assets.php:166
-msgid "Hostinger Reach is an AI-powered email marketing tool for small businesses and creators. It supports your entire email marketing journey—from building contact lists to sending campaigns and tracking results."
+msgid "Emails"
 msgstr ""
 
 #: src/Setup/Assets.php:167
-msgid "How is Hostinger Reach different from other email marketing apps?"
+#: src/Setup/Assets.php:170
+msgid "Sent"
 msgstr ""
 
 #: src/Setup/Assets.php:168
-msgid "Hostinger Reach is built for simplicity, speed, and results – no design or marketing experience needed. Unlike most email tools, at the core of Reach is its AI-powered template creator. Whether it is a product launch, special offer, or newsletter update, it instantly crafts a professional, mobile-friendly email. It not only writes the content for you; it also suggests the best layout for your message and saves your style settings so you're never starting from scratch.<br><br>Every template is customizable, so your emails reflect your brand's look, feel, and voice. And because the templates are built using proven best practices, they're optimized for readability, accessibility, and reader engagement."
+msgid "Remaining"
 msgstr ""
 
 #: src/Setup/Assets.php:169
-msgid "How much does it cost to use Hostinger Reach?"
-msgstr ""
-
-#: src/Setup/Assets.php:170
-msgid "Reach offers a <b>free plan</b> for one year– perfect for getting started. Paid plans are based on how many unique contacts you aim to reach and how many emails you send monthly. As your audience grows, you can upgrade to a plan that fits your needs. Reach does not limit your contact list, so you don't need to worry about lost data and can consistently grow your audience."
+msgid "Campaigns"
 msgstr ""
 
 #: src/Setup/Assets.php:171
-msgid "What's the difference between Hostinger Reach and Hostinger Reach WordPress Plugin?"
+msgid "Average CTOR"
 msgstr ""
 
 #: src/Setup/Assets.php:172
-msgid "Hostinger Reach is a Hostinger service that helps you create and send branded email campaigns in minutes with smart AI tools. Hostinger Reach WordPress Plugin allows you to connect and sync contacts from your favorite WordPress plugins into Reach."
+msgid "Subscribers"
 msgstr ""
 
 #: src/Setup/Assets.php:173
-msgid "How does contact syncing work?"
+msgid "New subscribers"
 msgstr ""
 
 #: src/Setup/Assets.php:174
-msgid "Once you connect a form plugin you use on WordPress (such as Elementor or Contact Form 7), the plugin automatically forwards all the new form submissions and subscriber data to your Reach account, so your contacts are collected and updated without manual exports on each form submission"
+msgid "Unsubscribes"
 msgstr ""
 
 #: src/Setup/Assets.php:175
-msgid "Will contacts be added to my email list automatically?"
+msgid "Total subscribers"
 msgstr ""
 
 #: src/Setup/Assets.php:176
-msgid "Yes — new subscribers are added automatically based on your setup. Some integrations may also support importing previously collected contacts (historical data), depending on the plugin and connection flow. You’ll be able to review the available options during setup. You can manage subscriber settings like double opt-in, and adjust or organize segments directly in your Reach dashboard."
+#: src/Setup/Assets.php:306
+msgid "Create campaign"
 msgstr ""
 
 #: src/Setup/Assets.php:177
-msgid "How are segments and tags created?"
+msgid "Create template"
 msgstr ""
 
 #: src/Setup/Assets.php:178
-msgid "Reach automatically tags synced contacts using the form name and also creates a segment for easier targeting. If the form doesn’t have a title, it uses the form location title. As a final fallback, the tag title will be the plugin name.If you create a form using Hostinger Reach option, you can also assign multiple existing or new tags to subscribers. Each form will automatically generate its own segment in Reach dashboard, making it easy to send campaigns to specific audiences — and you can fully manage or create additional segments anytime in Reach."
+#: frontend/blocks/subscription-block/src/edit.js:279
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:620
+msgid "Settings"
 msgstr ""
 
 #: src/Setup/Assets.php:179
-msgid "What happens if the connection breaks?"
+msgid "Integrations"
 msgstr ""
 
 #: src/Setup/Assets.php:180
-msgid "If the integration is interrupted, syncing pauses automatically. Once the connection is restored, syncing resumes, so you can continue collecting contacts without losing data."
+msgid "E-Commerce"
 msgstr ""
 
 #: src/Setup/Assets.php:181
-msgid "opens in new tab"
+msgid "Connect WooCommerce to boost sales with email automations"
 msgstr ""
 
 #: src/Setup/Assets.php:182
-msgid "Banner background image for"
+msgid "Collect contacts at checkout, send automated emails after purchases, and recover abandoned carts to drive more sales with Reach"
 msgstr ""
 
 #: src/Setup/Assets.php:183
-msgid "Background image for"
+msgid "Connect WooCommerce"
 msgstr ""
 
 #: src/Setup/Assets.php:184
-msgid "usage statistics"
+msgid "Forms"
 msgstr ""
 
 #: src/Setup/Assets.php:185
-msgid "Click-to-open rate tells you what percent of opens resulted in a click too. A good CTOR is 6-17%, depending on your industry."
+msgid "Add or connect a form to start sending campaigns"
 msgstr ""
 
 #: src/Setup/Assets.php:186
-msgid "Select page"
+msgid "Create a new form or connect a plugin to grow your contact list and start sending campaigns with Reach."
+msgstr ""
+
+#: src/Setup/Assets.php:187
+msgid "Add new form"
 msgstr ""
 
 #: src/Setup/Assets.php:188
-msgid "Only active forms created with Reach are displayed below. Select one or create a new one."
+msgid "or connect a form plugin"
+msgstr ""
+
+#: src/Setup/Assets.php:189
+msgid "More plugins"
+msgstr ""
+
+#: src/Setup/Assets.php:191
+msgid "Connect plugin"
+msgstr ""
+
+#: src/Setup/Assets.php:192
+#: src/Setup/Assets.php:237
+msgid "Add form or plugin"
+msgstr ""
+
+#: src/Setup/Assets.php:193
+#: src/Setup/Assets.php:329
+msgid "Manage plugin"
+msgstr ""
+
+#: src/Setup/Assets.php:194
+msgid "New page"
+msgstr ""
+
+#: src/Setup/Assets.php:195
+msgid "No pages available. Create a new page to get started."
+msgstr ""
+
+#: src/Setup/Assets.php:196
+msgid "(Draft)"
+msgstr ""
+
+#: src/Setup/Assets.php:197
+msgid "FAQ"
 msgstr ""
 
 #: src/Setup/Assets.php:198
-msgid "Select page for your form"
+msgid "What is Hostinger Reach email marketing service?"
 msgstr ""
 
 #: src/Setup/Assets.php:199
-msgid "Will be added to the selected page"
+msgid "Hostinger Reach is an AI-powered email marketing tool for small businesses and creators. It supports your entire email marketing journey—from building contact lists to sending campaigns and tracking results."
+msgstr ""
+
+#: src/Setup/Assets.php:200
+msgid "How is Hostinger Reach different from other email marketing apps?"
 msgstr ""
 
 #: src/Setup/Assets.php:201
-msgid "Create a new page"
+msgid "Hostinger Reach is built for simplicity, speed, and results – no design or marketing experience needed. Unlike most email tools, at the core of Reach is its AI-powered template creator. Whether it is a product launch, special offer, or newsletter update, it instantly crafts a professional, mobile-friendly email. It not only writes the content for you; it also suggests the best layout for your message and saves your style settings so you're never starting from scratch.<br><br>Every template is customizable, so your emails reflect your brand's look, feel, and voice. And because the templates are built using proven best practices, they're optimized for readability, accessibility, and reader engagement."
+msgstr ""
+
+#: src/Setup/Assets.php:202
+msgid "How much does it cost to use Hostinger Reach?"
 msgstr ""
 
 #: src/Setup/Assets.php:203
-msgid "Confirm"
+msgid "Reach offers a <b>free plan</b> for one year– perfect for getting started. Paid plans are based on how many unique contacts you aim to reach and how many emails you send monthly. As your audience grows, you can upgrade to a plan that fits your needs. Reach does not limit your contact list, so you don't need to worry about lost data and can consistently grow your audience."
+msgstr ""
+
+#: src/Setup/Assets.php:204
+msgid "What's the difference between Hostinger Reach and Hostinger Reach WordPress Plugin?"
 msgstr ""
 
 #: src/Setup/Assets.php:205
-msgid "Disconnect plugin?"
+msgid "Hostinger Reach is a Hostinger service that helps you create and send branded email campaigns in minutes with smart AI tools. Hostinger Reach WordPress Plugin allows you to connect and sync contacts from your favorite WordPress plugins into Reach."
 msgstr ""
 
 #: src/Setup/Assets.php:206
-msgid "Disconnecting will stop new contacts from being collected. You can reconnect or use a different form anytime."
+msgid "How does contact syncing work?"
+msgstr ""
+
+#: src/Setup/Assets.php:207
+msgid "Once you connect a form plugin you use on WordPress (such as Elementor or Contact Form 7), the plugin automatically forwards all the new form submissions and subscriber data to your Reach account, so your contacts are collected and updated without manual exports on each form submission"
 msgstr ""
 
 #: src/Setup/Assets.php:208
-#: src/Setup/Assets.php:245
-msgid "Disconnect"
+msgid "Will contacts be added to my email list automatically?"
 msgstr ""
 
 #: src/Setup/Assets.php:209
-msgid "Import contacts"
+msgid "Yes — new subscribers are added automatically based on your setup. Some integrations may also support importing previously collected contacts (historical data), depending on the plugin and connection flow. You’ll be able to review the available options during setup. You can manage subscriber settings like double opt-in, and adjust or organize segments directly in your Reach dashboard."
 msgstr ""
 
 #: src/Setup/Assets.php:210
-msgid "Would you like to import contacts collected while sync was disabled?"
+msgid "How are segments and tags created?"
 msgstr ""
 
 #: src/Setup/Assets.php:211
-msgid "Not needed"
+msgid "Reach automatically tags synced contacts using the form name and also creates a segment for easier targeting. If the form doesn’t have a title, it uses the form location title. As a final fallback, the tag title will be the plugin name.If you create a form using Hostinger Reach option, you can also assign multiple existing or new tags to subscribers. Each form will automatically generate its own segment in Reach dashboard, making it easy to send campaigns to specific audiences — and you can fully manage or create additional segments anytime in Reach."
 msgstr ""
 
 #: src/Setup/Assets.php:212
-msgid "Sync"
+msgid "What happens if the connection breaks?"
 msgstr ""
 
 #: src/Setup/Assets.php:213
-msgid "Plugin"
+msgid "If the integration is interrupted, syncing pauses automatically. Once the connection is restored, syncing resumes, so you can continue collecting contacts without losing data."
+msgstr ""
+
+#: src/Setup/Assets.php:214
+msgid "opens in new tab"
 msgstr ""
 
 #: src/Setup/Assets.php:215
-msgid "Forms syncing with Reach"
+msgid "Banner background image for"
 msgstr ""
 
 #: src/Setup/Assets.php:216
-msgid "When syncing is off, collected Contacts will not be sent to Reach."
+msgid "Background image for"
 msgstr ""
 
 #: src/Setup/Assets.php:217
-msgid "of"
+msgid "usage statistics"
 msgstr ""
 
 #: src/Setup/Assets.php:218
-#: src/Setup/Assets.php:272
-msgid "Status"
+msgid "Click-to-open rate tells you what percent of opens resulted in a click too. A good CTOR is 6-17%, depending on your industry."
 msgstr ""
 
 #: src/Setup/Assets.php:219
-#: src/Setup/Assets.php:236
-msgid "Active"
-msgstr ""
-
-#: src/Setup/Assets.php:220
-msgid "Inactive"
+msgid "Select page"
 msgstr ""
 
 #: src/Setup/Assets.php:221
-msgid "View form"
-msgstr ""
-
-#: src/Setup/Assets.php:222
-msgid "Edit form"
-msgstr ""
-
-#: src/Setup/Assets.php:223
-msgid "Go to plugin"
-msgstr ""
-
-#: src/Setup/Assets.php:224
-msgid "Disconnect plugin"
-msgstr ""
-
-#: src/Setup/Assets.php:230
-msgid "Expand {pluginName} details"
+msgid "Only active forms created with Reach are displayed below. Select one or create a new one."
 msgstr ""
 
 #: src/Setup/Assets.php:231
-msgid "Collapse {pluginName} details"
+msgid "Select page for your form"
 msgstr ""
 
 #: src/Setup/Assets.php:232
-msgid "No forms found for this integration."
-msgstr ""
-
-#: src/Setup/Assets.php:233
-msgid "(no title)"
+msgid "Will be added to the selected page"
 msgstr ""
 
 #: src/Setup/Assets.php:234
-msgid "Plugin connected successfully"
+msgid "Create a new page"
 msgstr ""
 
-#: src/Setup/Assets.php:235
-msgid "Plugin disconnected successfully"
-msgstr ""
-
-#: src/Setup/Assets.php:237
-msgid "Make sure the people you contact expect your emails and are okay with receiving them."
+#: src/Setup/Assets.php:236
+msgid "Confirm"
 msgstr ""
 
 #: src/Setup/Assets.php:238
-msgid "New contact form"
+msgid "Disconnect plugin?"
 msgstr ""
 
-#: src/Setup/Assets.php:240
-msgid "Supported plugins"
+#: src/Setup/Assets.php:239
+msgid "Disconnecting will stop new contacts from being collected. You can reconnect or use a different form anytime."
 msgstr ""
 
 #: src/Setup/Assets.php:241
-msgid "View more supported plugins"
+#: src/Setup/Assets.php:278
+msgid "Disconnect"
 msgstr ""
 
 #: src/Setup/Assets.php:242
-msgid "Installed plugins"
+msgid "Import contacts"
 msgstr ""
 
 #: src/Setup/Assets.php:243
-msgid "Install"
+msgid "Would you like to import contacts collected while sync was disabled?"
 msgstr ""
 
 #: src/Setup/Assets.php:244
-msgid "Install and connect"
+msgid "Not needed"
 msgstr ""
 
-#: src/Setup/Assets.php:247
-msgid "Import Contacts"
+#: src/Setup/Assets.php:245
+msgid "Sync"
+msgstr ""
+
+#: src/Setup/Assets.php:246
+msgid "Plugin"
+msgstr ""
+
+#: src/Setup/Assets.php:248
+msgid "Forms syncing with Reach"
 msgstr ""
 
 #: src/Setup/Assets.php:249
-msgid "Import your existing contacts to Reach"
+msgid "When syncing is off, collected Contacts will not be sent to Reach."
 msgstr ""
 
 #: src/Setup/Assets.php:250
-msgid "You can import existing contacts into Reach now to use them for your email campaigns. New contacts will be synced automatically to Reach."
+msgid "of"
 msgstr ""
 
 #: src/Setup/Assets.php:251
-msgid "Import"
+#: src/Setup/Assets.php:319
+msgid "Status"
 msgstr ""
 
 #: src/Setup/Assets.php:252
-msgid "Contacts to Import"
+#: src/Setup/Assets.php:269
+msgid "Active"
 msgstr ""
 
 #: src/Setup/Assets.php:253
-msgid "contacts"
+msgid "Inactive"
 msgstr ""
 
 #: src/Setup/Assets.php:254
-msgid "are ready to import to Reach. Any new contacts you’ll collect with these forms will sync automatically."
+msgid "View form"
 msgstr ""
 
 #: src/Setup/Assets.php:255
-msgid "You have not selected any forms to import. Select which forms you want to import and then click on the Import button below."
+msgid "Edit form"
 msgstr ""
 
 #: src/Setup/Assets.php:256
-msgid "-"
+msgid "Go to plugin"
 msgstr ""
 
 #: src/Setup/Assets.php:257
-msgid "Auto-sync off"
-msgstr ""
-
-#: src/Setup/Assets.php:258
-msgid "Partially imported"
-msgstr ""
-
-#: src/Setup/Assets.php:259
-msgid "Imported"
-msgstr ""
-
-#: src/Setup/Assets.php:260
-msgid "Not imported"
-msgstr ""
-
-#: src/Setup/Assets.php:261
-msgid "Importing..."
-msgstr ""
-
-#: src/Setup/Assets.php:262
-msgid "The selected contacts are being imported to Reach."
+msgid "Disconnect plugin"
 msgstr ""
 
 #: src/Setup/Assets.php:263
-msgid "It was an error importing your contacts to Reach."
+msgid "Expand {pluginName} details"
 msgstr ""
 
 #: src/Setup/Assets.php:264
-msgid "Don't see your plugin?"
+msgid "Collapse {pluginName} details"
 msgstr ""
 
 #: src/Setup/Assets.php:265
-msgid "It may not be supported yet. You can upload contacts as a CSV or use another plugin"
+msgid "No forms found for this integration."
 msgstr ""
 
 #: src/Setup/Assets.php:266
-msgid "Upload as CSV"
+msgid "(no title)"
 msgstr ""
 
 #: src/Setup/Assets.php:267
-msgid "New"
+msgid "Plugin connected successfully"
 msgstr ""
 
 #: src/Setup/Assets.php:268
-msgid "Form Builder"
-msgstr ""
-
-#: src/Setup/Assets.php:269
-msgid "Create fully custom forms in Reach and easily embed them on your WordPress site using this plugin."
+msgid "Plugin disconnected successfully"
 msgstr ""
 
 #: src/Setup/Assets.php:270
-msgid "Create a Form"
+msgid "Make sure the people you contact expect your emails and are okay with receiving them."
 msgstr ""
 
 #: src/Setup/Assets.php:271
-msgid "Store Events"
+msgid "New contact form"
+msgstr ""
+
+#: src/Setup/Assets.php:273
+msgid "Supported plugins"
 msgstr ""
 
 #: src/Setup/Assets.php:274
-msgid "Adds a marketing consent checkbox at checkout and syncs contacts to Reach."
+msgid "View more supported plugins"
+msgstr ""
+
+#: src/Setup/Assets.php:275
+msgid "Installed plugins"
 msgstr ""
 
 #: src/Setup/Assets.php:276
-msgid "Tracks purchases so you can trigger email automations in Reach when enabled."
+msgid "Install"
 msgstr ""
 
 #: src/Setup/Assets.php:277
-msgid "Abandoned carts"
-msgstr ""
-
-#: src/Setup/Assets.php:278
-msgid "Tracks abandoned carts so you can trigger email automations in Reach when enabled."
-msgstr ""
-
-#: src/Setup/Assets.php:279
-msgid "Automation"
+msgid "Install and connect"
 msgstr ""
 
 #: src/Setup/Assets.php:280
-msgid "Manage automations"
+msgid "Import Contacts"
+msgstr ""
+
+#: src/Setup/Assets.php:282
+msgid "Import your existing contacts to Reach"
 msgstr ""
 
 #: src/Setup/Assets.php:283
-msgid "WooCommerce Plugin Connected"
+msgid "You can import existing contacts into Reach now to use them for your email campaigns. New contacts will be synced automatically to Reach."
 msgstr ""
 
 #: src/Setup/Assets.php:284
-msgid "If your store isn’t ready yet, complete the setup to start selling and collecting contacts"
+msgid "Import"
 msgstr ""
 
 #: src/Setup/Assets.php:285
-msgid "Set up WooCommerce"
+msgid "Contacts to Import"
 msgstr ""
 
 #: src/Setup/Assets.php:286
-msgid "This form is a Reach native form inserted directly in your page. For disabling it remove the Form directly from the page using the editor."
+msgid "contacts"
 msgstr ""
 
 #: src/Setup/Assets.php:287
-msgid "Only subscribed contacts can receive automated emails. Customers must opt in to marketing and be synced to Reach before store automations can email them."
+msgid "are ready to import to Reach. Any new contacts you’ll collect with these forms will sync automatically."
 msgstr ""
 
 #: src/Setup/Assets.php:288
-msgid "View contacts"
+msgid "You have not selected any forms to import. Select which forms you want to import and then click on the Import button below."
 msgstr ""
 
 #: src/Setup/Assets.php:289
-msgid "is connected!"
+msgid "-"
 msgstr ""
 
 #: src/Setup/Assets.php:290
-msgid "So how do you want to collect and sync contacts from your site to Reach?"
+msgid "Auto-sync off"
 msgstr ""
 
 #: src/Setup/Assets.php:291
-msgid "Add Reach form"
+msgid "Partially imported"
 msgstr ""
 
 #: src/Setup/Assets.php:292
-msgid "Update available"
+msgid "Imported"
 msgstr ""
 
 #: src/Setup/Assets.php:293
-msgid "A new version of Hostinger Reach is available. Update now to get the latest features and fixes."
+msgid "Not imported"
 msgstr ""
 
 #: src/Setup/Assets.php:294
+msgid "Importing..."
+msgstr ""
+
+#: src/Setup/Assets.php:295
+msgid "The selected contacts are being imported to Reach."
+msgstr ""
+
+#: src/Setup/Assets.php:296
+msgid "It was an error importing your contacts to Reach."
+msgstr ""
+
+#: src/Setup/Assets.php:297
+msgid "Don't see your plugin?"
+msgstr ""
+
+#: src/Setup/Assets.php:298
+msgid "It may not be supported yet. You can upload contacts as a CSV or use another plugin"
+msgstr ""
+
+#: src/Setup/Assets.php:299
+msgid "Upload as CSV"
+msgstr ""
+
+#: src/Setup/Assets.php:300
+msgid "New"
+msgstr ""
+
+#: src/Setup/Assets.php:301
+msgid "Form Builder"
+msgstr ""
+
+#: src/Setup/Assets.php:302
+msgid "Create fully custom forms in Reach and easily embed them on your WordPress site using this plugin."
+msgstr ""
+
+#: src/Setup/Assets.php:303
+msgid "Create a Form"
+msgstr ""
+
+#: src/Setup/Assets.php:304
+msgid "Campaign recommendations"
+msgstr ""
+
+#: src/Setup/Assets.php:305
+msgid "All ideas"
+msgstr ""
+
+#: src/Setup/Assets.php:307
+msgid "No campaign ideas yet"
+msgstr ""
+
+#: src/Setup/Assets.php:308
+msgid "Get welcome, promotional and educational ideas in Reach."
+msgstr ""
+
+#: src/Setup/Assets.php:309
+msgid "Get ideas in Reach"
+msgstr ""
+
+#: src/Setup/Assets.php:310
+msgid "AI campaign ideas, personalised to your brand"
+msgstr ""
+
+#: src/Setup/Assets.php:311
+msgid "Add your business description, keywords, and topics to unlock AI-generated campaign ideas tailored to your brand."
+msgstr ""
+
+#: src/Setup/Assets.php:312
+msgid "Fill in brand details"
+msgstr ""
+
+#: src/Setup/Assets.php:313
+msgid "Welcome"
+msgstr ""
+
+#: src/Setup/Assets.php:314
+msgid "Promotional"
+msgstr ""
+
+#: src/Setup/Assets.php:315
+msgid "Educational"
+msgstr ""
+
+#: src/Setup/Assets.php:316
+msgid "eCommerce"
+msgstr ""
+
+#: src/Setup/Assets.php:317
+msgid "Seasonal"
+msgstr ""
+
+#: src/Setup/Assets.php:318
+msgid "Store Events"
+msgstr ""
+
+#: src/Setup/Assets.php:321
+msgid "Adds a marketing consent checkbox at checkout and syncs contacts to Reach."
+msgstr ""
+
+#: src/Setup/Assets.php:323
+msgid "Tracks purchases so you can trigger email automations in Reach when enabled."
+msgstr ""
+
+#: src/Setup/Assets.php:324
+msgid "Abandoned carts"
+msgstr ""
+
+#: src/Setup/Assets.php:325
+msgid "Tracks abandoned carts so you can trigger email automations in Reach when enabled."
+msgstr ""
+
+#: src/Setup/Assets.php:326
+msgid "Automation"
+msgstr ""
+
+#: src/Setup/Assets.php:327
+msgid "Manage automations"
+msgstr ""
+
+#: src/Setup/Assets.php:330
+msgid "WooCommerce Plugin Connected"
+msgstr ""
+
+#: src/Setup/Assets.php:331
+msgid "If your store isn’t ready yet, complete the setup to start selling and collecting contacts"
+msgstr ""
+
+#: src/Setup/Assets.php:332
+msgid "Set up WooCommerce"
+msgstr ""
+
+#: src/Setup/Assets.php:333
+msgid "Sync products to Reach"
+msgstr ""
+
+#: src/Setup/Assets.php:334
+msgid "Resync"
+msgstr ""
+
+#: src/Setup/Assets.php:335
+msgid "Products and coupons aren’t synced to Reach yet"
+msgstr ""
+
+#: src/Setup/Assets.php:337
+msgid "Synced on {date}"
+msgstr ""
+
+#: src/Setup/Assets.php:338
+msgid "Products couldn’t be synced. Please try again."
+msgstr ""
+
+#: src/Setup/Assets.php:339
+msgid "This form is a Reach native form inserted directly in your page. For disabling it remove the Form directly from the page using the editor."
+msgstr ""
+
+#: src/Setup/Assets.php:340
+msgid "Only subscribed contacts can receive automated emails. Customers must opt in to marketing and be synced to Reach before store automations can email them."
+msgstr ""
+
+#: src/Setup/Assets.php:341
+msgid "View contacts"
+msgstr ""
+
+#: src/Setup/Assets.php:342
+msgid "is connected!"
+msgstr ""
+
+#: src/Setup/Assets.php:343
+msgid "So how do you want to collect and sync contacts from your site to Reach?"
+msgstr ""
+
+#: src/Setup/Assets.php:344
+msgid "Add Reach form"
+msgstr ""
+
+#: src/Setup/Assets.php:345
+msgid "Update available"
+msgstr ""
+
+#: src/Setup/Assets.php:346
+msgid "A new version of Hostinger Reach is available. Update now to get the latest features and fixes."
+msgstr ""
+
+#: src/Setup/Assets.php:347
 msgid "Update Plugin"
 msgstr ""
 
@@ -1061,70 +1310,104 @@ msgid "Subscribe to our Newsletter"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/Components/Dialog.js:38
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:83
 msgid "Hostinger Reach Logo"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/Components/Dialog.js:40
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:85
 msgid "Your form is ready. Go to Reach to complete setup and create templates."
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:215
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:321
 msgid "Refresh"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/edit.js:83
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:424
 msgid "Default"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/edit.js:84
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:425
 msgid "Inline"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/edit.js:358
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:699
 msgid "Use classic Reach Form"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/edit.js:364
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:705
 msgid "Tags"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/edit.js:386
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:727
 msgid "Add New Tag"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/edit.js:391
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:732
 msgid "New Tag Name"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/edit.js:397
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:738
 msgid "Enter tag name and press Enter or click Add Tag"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/edit.js:406
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:747
 msgid "Add Tag"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/edit.js:411
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:752
 msgid "Show Name Field?"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/edit.js:419
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:760
 msgid "Show Surname Field?"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/edit.js:430
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:771
 msgid "Layout Settings"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/edit.js:432
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:773
 msgid "Layout"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/edit.js:444
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:785
 msgid "Reach form preview"
 msgstr ""
 
 #: frontend/blocks/subscription-block/src/index.js:9
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:1021
 msgid "Reach Subscription Form"
 msgstr ""
 

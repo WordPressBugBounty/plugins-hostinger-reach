@@ -69,17 +69,17 @@
         },
         {
             "name": "hostinger/hostinger-wp-amplitude",
-            "version": "1.0.28",
-            "version_normalized": "1.0.28.0",
+            "version": "1.0.30",
+            "version_normalized": "1.0.30.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:hostinger/hostinger-wp-amplitude.git",
-                "reference": "2bba29385420b6f39b2e653be74428e3a8e11a90"
+                "reference": "4a12f8dfe504e2eadd0a0352c0c2a50c9e3e5fc5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/hostinger/hostinger-wp-amplitude/zipball/2bba29385420b6f39b2e653be74428e3a8e11a90",
-                "reference": "2bba29385420b6f39b2e653be74428e3a8e11a90",
+                "url": "https://api.github.com/repos/hostinger/hostinger-wp-amplitude/zipball/4a12f8dfe504e2eadd0a0352c0c2a50c9e3e5fc5",
+                "reference": "4a12f8dfe504e2eadd0a0352c0c2a50c9e3e5fc5",
                 "shasum": ""
             },
             "require": {
@@ -91,7 +91,7 @@
                 "squizlabs/php_codesniffer": "^3.11",
                 "yoast/phpunit-polyfills": "^4.0"
             },
-            "time": "2026-11-17T07:19:45+00:00",
+            "time": "2026-12-11T12:37:38+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -108,21 +108,25 @@
                 "proprietary"
             ],
             "description": "A PHP package with amplitude events for WordPress plugins",
+            "support": {
+                "source": "https://github.com/hostinger/hostinger-wp-amplitude/tree/1.0.30",
+                "issues": "https://github.com/hostinger/hostinger-wp-amplitude/issues"
+            },
             "install-path": "../hostinger/hostinger-wp-amplitude"
         },
         {
             "name": "hostinger/hostinger-wp-helper",
-            "version": "1.0.23",
-            "version_normalized": "1.0.23.0",
+            "version": "1.0.25",
+            "version_normalized": "1.0.25.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:hostinger/hostinger-wp-helper.git",
-                "reference": "3befc2030a6551c55264615b0ddaed2e8d9d2bcf"
+                "reference": "5ec8689d2047034ae823716950d39caa28ceffbe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/hostinger/hostinger-wp-helper/zipball/3befc2030a6551c55264615b0ddaed2e8d9d2bcf",
-                "reference": "3befc2030a6551c55264615b0ddaed2e8d9d2bcf",
+                "url": "https://api.github.com/repos/hostinger/hostinger-wp-helper/zipball/5ec8689d2047034ae823716950d39caa28ceffbe",
+                "reference": "5ec8689d2047034ae823716950d39caa28ceffbe",
                 "shasum": ""
             },
             "require": {
@@ -135,7 +139,7 @@
                 "squizlabs/php_codesniffer": "^4.0",
                 "yoast/phpunit-polyfills": "^2.0 || ^4.0"
             },
-            "time": "2026-11-16T08:15:31+00:00",
+            "time": "2026-12-11T12:37:40+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -148,21 +152,25 @@
                 "proprietary"
             ],
             "description": "A PHP package with core functions for Hostinger WordPress plugins.",
+            "support": {
+                "source": "https://github.com/hostinger/hostinger-wp-helper/tree/1.0.25",
+                "issues": "https://github.com/hostinger/hostinger-wp-helper/issues"
+            },
             "install-path": "../hostinger/hostinger-wp-helper"
         },
         {
             "name": "hostinger/hostinger-wp-menu-manager",
-            "version": "1.2.69",
-            "version_normalized": "1.2.69.0",
+            "version": "1.2.74",
+            "version_normalized": "1.2.74.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:hostinger/hostinger-wp-menu-manager.git",
-                "reference": "e9a68e793b976d6da72f251463bfdf055fcaf50d"
+                "reference": "6a9a8d051864a96cd4fb3ddf3137fac192b7eb10"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/hostinger/hostinger-wp-menu-manager/zipball/e9a68e793b976d6da72f251463bfdf055fcaf50d",
-                "reference": "e9a68e793b976d6da72f251463bfdf055fcaf50d",
+                "url": "https://api.github.com/repos/hostinger/hostinger-wp-menu-manager/zipball/6a9a8d051864a96cd4fb3ddf3137fac192b7eb10",
+                "reference": "6a9a8d051864a96cd4fb3ddf3137fac192b7eb10",
                 "shasum": ""
             },
             "require": {
@@ -173,7 +181,7 @@
                 "squizlabs/php_codesniffer": "^3.0",
                 "yoast/phpunit-polyfills": "^2.0"
             },
-            "time": "2026-11-12T12:53:27+00:00",
+            "time": "2026-12-11T12:54:38+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -190,21 +198,25 @@
                 "proprietary"
             ],
             "description": "Package for managing Hostinger WordPress menus and pages.",
+            "support": {
+                "source": "https://github.com/hostinger/hostinger-wp-menu-manager/tree/1.2.74",
+                "issues": "https://github.com/hostinger/hostinger-wp-menu-manager/issues"
+            },
             "install-path": "../hostinger/hostinger-wp-menu-manager"
         },
         {
             "name": "hostinger/hostinger-wp-surveys",
-            "version": "1.1.47",
-            "version_normalized": "1.1.47.0",
+            "version": "1.1.52",
+            "version_normalized": "1.1.52.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:hostinger/hostinger-wp-surveys.git",
-                "reference": "4e343ceb83ad027981d94dcefca1b4071a92ca54"
+                "reference": "33281f8f0b02a162cc8bf4c9efbc8cda14c7d475"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/hostinger/hostinger-wp-surveys/zipball/4e343ceb83ad027981d94dcefca1b4071a92ca54",
-                "reference": "4e343ceb83ad027981d94dcefca1b4071a92ca54",
+                "url": "https://api.github.com/repos/hostinger/hostinger-wp-surveys/zipball/33281f8f0b02a162cc8bf4c9efbc8cda14c7d475",
+                "reference": "33281f8f0b02a162cc8bf4c9efbc8cda14c7d475",
                 "shasum": ""
             },
             "require": {
@@ -217,7 +229,7 @@
                 "phpunit/phpunit": "^9.6",
                 "squizlabs/php_codesniffer": "^3.0"
             },
-            "time": "2026-11-20T09:41:49+00:00",
+            "time": "2026-12-14T12:06:10+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -234,6 +246,10 @@
                 "proprietary"
             ],
             "description": "A PHP package with surveys for WordPress plugins",
+            "support": {
+                "source": "https://github.com/hostinger/hostinger-wp-surveys/tree/1.1.52",
+                "issues": "https://github.com/hostinger/hostinger-wp-surveys/issues"
+            },
             "install-path": "../hostinger/hostinger-wp-surveys"
         },
         {

@@ -1,3 +1,5 @@
+# Copyright (C) 2025 Hostinger
+# This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
 "Project-Id-Version: Hostinger Reach 1.0.0\n"
@@ -8,124 +10,212 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2025-07-31T11:19:40+03:00\n"
-"PO-Revision-Date: 2026-09-16 14:05+0000\n"
-"Language: lt_LT\n"
+"PO-Revision-Date: 2026-12-09 09:56+0000\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Domain: hostinger-reach\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10 >= 2 &&(n%100<10||n%100 >= 20)? 1 : 2);\n"
-"X-Loco-Version: 2.8.1; wp-6.9; php-8.2.29\n"
+"Language: lt_LT\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10 >= 2 "
+"&&(n%100<10||n%100 >= 20)? 1 : 2);\n"
+"X-Loco-Version: 2.8.1; wp-6.9; php-8.2.29"
 
-#: src/Setup/Assets.php:157
+#: src/Setup/Assets.php:196
 #, fuzzy
 msgid "(Draft)"
 msgstr "(Projektas)"
 
-#: src/Setup/Assets.php:227
+#: src/Setup/Assets.php:266
 msgid "(no title)"
 msgstr "(be pavadinimo)"
 
-#: src/Setup/Assets.php:250
+#. translators: %d: number of contacts synced from form plugins
+#: src/Setup/Assets.php:142
+#, fuzzy, php-format
+msgid "+%d from your forms"
+msgstr "+%d iš jūsų formų"
+
+#: src/Setup/Assets.php:289
 msgid "-"
 msgstr "-"
 
-#: src/Setup/Assets.php:110
+#: src/Setup/Assets.php:149
 #, fuzzy
-msgid "<strong>Copy</strong> your new API token and <strong>paste it below</strong>"
-msgstr "<strong>Nukopijuokite</strong> savo naują API raktą ir <strong>įklijuokite jį žemiau</strong>"
+msgid ""
+"<strong>Copy</strong> your new API token and <strong>paste it below</strong>"
+msgstr ""
+"<strong>Nukopijuokite</strong> savo naują API raktą ir <strong>įklijuokite "
+"jį žemiau</strong>"
 
-#: src/Integrations/WooCommerce/WooCommerceIntegration.php:124
+#: src/Setup/Assets.php:346
+#, fuzzy
+msgid ""
+"A new version of Hostinger Reach is available. Update now to get the latest "
+"features and fixes."
+msgstr ""
+"Išleista nauja „Hostinger Reach“ versija. Atnaujinkite dabar, kad galėtumėte "
+"naudotis naujausiomis funkcijomis ir pataisomis."
+
+#: src/Integrations/WooCommerce/WooCommerceIntegration.php:134
 #, fuzzy
 msgid "Abandoned Carts"
 msgstr "Palikti vežimėliai"
 
-#: src/Setup/Assets.php:271
+#: src/Setup/Assets.php:324
 #, fuzzy
 msgid "Abandoned carts"
 msgstr "Palikti vežimėliai"
 
-#: src/Setup/Assets.php:213
-#: src/Setup/Assets.php:230
+#: src/Setup/Assets.php:252 src/Setup/Assets.php:269
 msgid "Active"
 msgstr "Aktyvus"
 
-#: src/Admin/Notices/AddFormNotice.php:83
-#: src/Setup/Assets.php:151
-#: src/Setup/Assets.php:219
-#: src/Setup/Assets.php:233
+#: src/Setup/Assets.php:124
+#, fuzzy
+msgid "Add a consent checkbox at checkout so buyers can join your list."
+msgstr ""
+"Atsiskaitymo metu įtraukite sutikimo žymės langelį, kad pirkėjai galėtų "
+"prisijungti prie jūsų sąrašo."
+
+#: src/Admin/Notices/AddFormNotice.php:83 src/Setup/Assets.php:190
+#: src/Setup/Assets.php:258 src/Setup/Assets.php:272
 msgid "Add form"
 msgstr "Pridėti formą"
 
-#: src/Setup/Assets.php:153
-#: src/Setup/Assets.php:198
+#: src/Setup/Assets.php:192 src/Setup/Assets.php:237
 msgid "Add form or plugin"
 msgstr "Pridėti formą arba įskiepį"
 
 #: src/Admin/Notices/AddFormNotice.php:78
 #, fuzzy
 msgid "Add form to start sending campaigns with Hostinger Reach"
-msgstr "Pridėkite formą, kad pradėtumėte siųsti kampanijas su \"Hostinger Reach"
+msgstr ""
+"Pridėkite formą, kad pradėtumėte siųsti kampanijas su \"Hostinger Reach"
 
-#: src/Setup/Assets.php:148
+#: src/Setup/Assets.php:187
 #, fuzzy
 msgid "Add new form"
 msgstr "Pridėti naują formą"
 
-#: src/Setup/Assets.php:146
+#: frontend/blocks/subscription-block/src/edit.js:386
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:727
+#, fuzzy
+msgid "Add New Tag"
+msgstr "Pridėti naują žymą"
+
+#: src/Setup/Assets.php:185
 #, fuzzy
 msgid "Add or connect a form to start sending campaigns"
-msgstr "Pridėkite arba prijunkite formą, kad galėtumėte pradėti siųsti kampanijas"
+msgstr ""
+"Pridėkite arba prijunkite formą, kad galėtumėte pradėti siųsti kampanijas"
 
-#: src/Setup/Assets.php:285
+#: src/Setup/Assets.php:344
 #, fuzzy
 msgid "Add Reach form"
 msgstr "Pridėti „Reach“ formą"
 
-#: src/Setup/Assets.php:268
+#: src/Setup/Assets.php:118
 #, fuzzy
-msgid "Adds a marketing consent checkbox at checkout and syncs contacts to Reach."
-msgstr "Pridedamas rinkodaros sutikimo žymimasis langelis prie kasos ir sinchronizuojami kontaktai su \"Reach\"."
+msgid "Add Reach forms"
+msgstr "Pridėti „Reach“ formas"
+
+#: frontend/blocks/subscription-block/src/edit.js:406
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:747
+#, fuzzy
+msgid "Add Tag"
+msgstr "Pridėti žymą"
+
+#: src/Setup/Assets.php:311
+#, fuzzy
+msgid ""
+"Add your business description, keywords, and topics to unlock AI-generated "
+"campaign ideas tailored to your brand."
+msgstr ""
+"Įveskite savo verslo aprašymą, raktinius žodžius ir temas, kad galėtumėte "
+"peržiūrėti dirbtinio intelekto sukurtas, jūsų prekės ženklui pritaikytas "
+"kampanijų idėjas."
+
+#: src/Setup/Assets.php:321
+#, fuzzy
+msgid ""
+"Adds a marketing consent checkbox at checkout and syncs contacts to Reach."
+msgstr ""
+"Pridedamas rinkodaros sutikimo žymimasis langelis prie kasos ir "
+"sinchronizuojami kontaktai su \"Reach\"."
+
+#: src/Setup/Assets.php:310
+#, fuzzy
+msgid "AI campaign ideas, personalised to your brand"
+msgstr "Jūsų prekės ženklui pritaikytos AI kampanijų idėjos"
+
+#: src/Setup/Assets.php:127
+#, fuzzy
+msgid "AI that knows your store"
+msgstr "Dirbtinis intelektas, kuris pažįsta jūsų parduotuvę"
+
+#: src/Setup/Assets.php:305
+#, fuzzy
+msgid "All ideas"
+msgstr "Visos idėjos"
+
+#: src/Setup/Assets.php:121
+#, fuzzy
+msgid ""
+"Already use Contact Form 7, WPForms, Elementor or another form plugin? "
+"Connect it and new entries sync to Reach instantly."
+msgstr ""
+"Jau naudojate „Contact Form 7“, „WPForms“, „Elementor“ ar kitą formų įskiepį?"
+" Susiekite jį, ir nauji įrašai bus iškart sinchronizuoti su „Reach“."
 
 #: src/Admin/Surveys/SatisfactionSurvey.php:26
 msgid "Any ideas or feedback to help us improve Hostinger Reach?"
-msgstr "Turi idėjų ar atsiliepimų, kurie padėtų mums pagerinti Hostinger Reach?"
+msgstr ""
+"Turi idėjų ar atsiliepimų, kurie padėtų mums pagerinti Hostinger Reach?"
 
-#: src/Setup/Assets.php:114
+#: src/Setup/Assets.php:153
 #, fuzzy
 msgid "API Token field is required"
 msgstr "Laukelis „API raktas“ yra privalomas"
 
-#: src/Setup/Assets.php:248
+#: src/Setup/Assets.php:287
 #, fuzzy
-msgid "are ready to import to Reach. Any new contacts you’ll collect with these forms will sync automatically."
-msgstr "yra paruoštos sinchronizuoti su Reach. Visi nauji kontaktai, kuriuos surinksi naudodamas šias formas, bus sinchronizuojami automatiškai."
+#| msgid ""
+#| "are ready to sync with Reach. Any new contacts you’ll collect with these "
+#| "forms will sync automatically."
+msgid ""
+"are ready to import to Reach. Any new contacts you’ll collect with these "
+"forms will sync automatically."
+msgstr ""
+"yra paruoštos sinchronizuoti su Reach. Visi nauji kontaktai, kuriuos "
+"surinksi naudodamas šias formas, bus sinchronizuojami automatiškai."
 
-#: hostinger-reach.php:53
+#: hostinger-reach.php:54
 msgid "Attention:"
 msgstr "Dėmesio:"
 
-#: src/Setup/Assets.php:251
+#: src/Setup/Assets.php:290
 #, fuzzy
 msgid "Auto-sync off"
 msgstr "Automatinė sinchronizacija išjungta"
 
-#: src/Setup/Assets.php:273
+#: src/Setup/Assets.php:326
 #, fuzzy
 msgid "Automation"
 msgstr "Automatizavimas"
 
-#: src/Setup/Assets.php:132
+#: src/Setup/Assets.php:171
 msgid "Average CTOR"
 msgstr "Vidutinis CTOR"
 
-#: src/Setup/Assets.php:95
+#: src/Setup/Assets.php:102
 msgid "Back"
 msgstr "Atgal"
 
-#: src/Setup/Assets.php:177
+#: src/Setup/Assets.php:216
 msgid "Background image for"
 msgstr "Fono paveikslėlis skirtas"
 
-#: src/Setup/Assets.php:176
+#: src/Setup/Assets.php:215
 msgid "Banner background image for"
 msgstr "Skelbimo fono vaizdas skirtas"
 
@@ -144,77 +234,100 @@ msgstr "Reach prenumeratos forma"
 msgid "Brave Popup Builder"
 msgstr "\"Brave Popup Builder"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:124
-#: src/Setup/Assets.php:190
+#: src/Integrations/Elementor/ElementorIntegration.php:139
+#: src/Setup/Assets.php:229
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:65
 #: frontend/dist/blocks/subscription.js:1
 #: frontend/dist/blocks/subscription.js:171
 #, fuzzy
-msgid "Build your first form in Hostinger Reach and add it to any page on your site."
-msgstr "Sukurkite savo pirmąją formą „Hostinger Reach“ ir įterpkite ją į bet kurį savo svetainės puslapį."
+msgid ""
+"Build your first form in Hostinger Reach and add it to any page on your site."
+msgstr ""
+"Sukurkite savo pirmąją formą „Hostinger Reach“ ir įterpkite ją į bet kurį "
+"savo svetainės puslapį."
 
-#: src/Setup/Assets.php:130
+#: src/Setup/Assets.php:304
+#, fuzzy
+msgid "Campaign recommendations"
+msgstr "Rekomendacijos dėl kampanijos"
+
+#: src/Setup/Assets.php:169
 msgid "Campaigns"
 msgstr "Kampanijos"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:117
-#: src/Setup/Assets.php:116
-#: src/Setup/Assets.php:187
-#: src/Setup/Assets.php:196
-#: src/Setup/Assets.php:201
+#: src/Integrations/Elementor/ElementorIntegration.php:132
+#: src/Setup/Assets.php:155 src/Setup/Assets.php:226 src/Setup/Assets.php:235
+#: src/Setup/Assets.php:240
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:222
 #: frontend/dist/blocks/subscription.js:1
 #: frontend/dist/blocks/subscription.js:328
 #, fuzzy
+#| msgid "Cancel "
 msgid "Cancel"
 msgstr "Atšaukti"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:112
-#: src/Setup/Assets.php:194
-#: frontend/blocks/subscription-block/src/edit.js:299
+#: src/Integrations/Elementor/ElementorIntegration.php:127
+#: src/Setup/Assets.php:233 frontend/blocks/subscription-block/src/edit.js:301
 #: frontend/dist/blocks/subscription.js:1
-#: frontend/dist/blocks/subscription.js:635
+#: frontend/dist/blocks/subscription.js:642
 #, fuzzy
 msgid "Change the selection"
 msgstr "Pakeisti pasirinkimą"
 
-#: src/Integrations/WooCommerce/WooCommerceIntegration.php:116
-#: src/Setup/Assets.php:267
+#: src/Integrations/WooCommerce/WooCommerceIntegration.php:126
+#: src/Setup/Assets.php:320
 msgid "Checkout"
 msgstr "Atsiskaitymas"
 
-#. translators: %s: "Learn more" link.
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:67
-#, fuzzy,php-format
-msgid "Choose a Reach Form Builder template to embed instead. The Reach script loads it automatically. %s"
-msgstr "Vietoj to pasirinkite „Reach Form Builder“ šabloną, kurį norite įterpti. „Reach“ skriptas jį įkels automatiškai. %s"
+#: src/Setup/Assets.php:123
+#, fuzzy
+msgid "Checkout opt-in"
+msgstr "Sutikimas dėl atsiskaitymo"
 
-#: src/Setup/Assets.php:108
+#. translators: %s: "Learn more" link.
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:76
+#, fuzzy, php-format
+msgid ""
+"Choose a Reach Form Builder template to embed instead. The Reach script "
+"loads it automatically. %s"
+msgstr ""
+"Vietoj to pasirinkite „Reach Form Builder“ šabloną, kurį norite įterpti. "
+"„Reach“ skriptas jį įkels automatiškai. %s"
+
+#: src/Setup/Assets.php:147
 #, fuzzy
 msgid "Click <strong>Generate API Token</strong>"
 msgstr "Spustelėkite <strong>Sukurti API raktą</strong>"
 
-#: src/Setup/Assets.php:179
-msgid "Click-to-open rate tells you what percent of opens resulted in a click too. A good CTOR is 6-17%, depending on your industry."
-msgstr "„Click-to-open“ rodiklis parodo, kiek procentų atidarymo atvejų taip pat buvo ir spustelėta. Geras CTOR yra 6–17 %, priklausomai nuo tavo pramonės šakos."
+#: src/Setup/Assets.php:218
+msgid ""
+"Click-to-open rate tells you what percent of opens resulted in a click too. "
+"A good CTOR is 6-17%, depending on your industry."
+msgstr ""
+"„Click-to-open“ rodiklis parodo, kiek procentų atidarymo atvejų taip pat "
+"buvo ir spustelėta. Geras CTOR yra 6–17 %, priklausomai nuo tavo pramonės "
+"šakos."
 
-#: src/Setup/Assets.php:225
+#: src/Setup/Assets.php:264
 msgid "Collapse {pluginName} details"
 msgstr "Sutraukti {pluginName} informaciją"
 
-#: src/Setup/Assets.php:143
+#: src/Setup/Assets.php:182
 #, fuzzy
-msgid "Collect contacts at checkout, send automated emails after purchases, and recover abandoned carts to drive more sales with Reach"
-msgstr "Rinkite kontaktus kasoje, siųskite automatinius el. laiškus po pirkimo ir atgaukite apleistus krepšelius, kad padidintumėte pardavimus su \"Reach\""
+msgid ""
+"Collect contacts at checkout, send automated emails after purchases, and "
+"recover abandoned carts to drive more sales with Reach"
+msgstr ""
+"Rinkite kontaktus kasoje, siųskite automatinius el. laiškus po pirkimo ir "
+"atgaukite apleistus krepšelius, kad padidintumėte pardavimus su \"Reach\""
 
-#: src/Setup/Assets.php:197
+#: src/Setup/Assets.php:236
 #, fuzzy
 msgid "Confirm"
 msgstr "Patvirtinti"
 
-#: src/Admin/Notices/ConnectionNotice.php:100
-#: src/Setup/Assets.php:115
-#: src/Setup/Assets.php:240
+#: src/Admin/Notices/ConnectionNotice.php:100 src/Setup/Assets.php:154
+#: src/Setup/Assets.php:279
 msgid "Connect"
 msgstr "Prisijungti"
 
@@ -222,61 +335,88 @@ msgstr "Prisijungti"
 msgid "Connect Hostinger Reach to start Email Marketing"
 msgstr "Prijunk Hostinger Reach ir pradėk naudoti el. pašto rinkodarą"
 
-#: src/Setup/Assets.php:152
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:286
+#: frontend/blocks/subscription-block/src/Components/Connect.js:16
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:39
+#, fuzzy
+msgid "Connect Now"
+msgstr "Prisijunkite dabar"
+
+#: src/Setup/Assets.php:191
 #, fuzzy
 msgid "Connect plugin"
 msgstr "Prisijungimo įskiepis"
 
-#: src/Setup/Assets.php:102
+#: src/Setup/Assets.php:109
 msgid "Connect site"
 msgstr "Prijungti svetainę"
 
-#: src/Setup/Assets.php:103
+#: src/Integrations/Elementor/ElementorIntegration.php:123
+#: frontend/blocks/subscription-block/src/edit.js:326
+#: frontend/blocks/subscription-block/src/edit.js:348
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:667
+#: frontend/dist/blocks/subscription.js:689
+#, fuzzy
+msgid "Connect to Reach"
+msgstr "Prisijunkite prie „Reach“"
+
+#: src/Setup/Assets.php:110
 #, fuzzy
 msgid "Connect with API token"
 msgstr "Prisijunkite naudodami API raktą"
 
-#: src/Setup/Assets.php:144
+#: src/Setup/Assets.php:183
 msgid "Connect WooCommerce"
 msgstr "Prijunk WooCommerce"
 
-#: src/Setup/Assets.php:142
+#: src/Setup/Assets.php:181
 #, fuzzy
 msgid "Connect WooCommerce to boost sales with email automations"
-msgstr "Prijunkite \"WooCommerce\", kad padidintumėte pardavimus naudodami el. pašto automatizavimą"
+msgstr ""
+"Prijunkite \"WooCommerce\", kad padidintumėte pardavimus naudodami el. pašto "
+"automatizavimą"
 
-#: src/Setup/Assets.php:104
+#: src/Setup/Assets.php:120
+#, fuzzy
+msgid "Connect your form plugins"
+msgstr "Prijunkite savo formų įskiepius"
+
+#: src/Setup/Assets.php:143
 #, fuzzy
 msgid "Connect your website to Hostinger Reach"
 msgstr "Prijunkite savo svetainę prie „Hostinger Reach“"
 
-#: src/Setup/Assets.php:113
+#: src/Setup/Assets.php:152
 #, fuzzy
-msgid "Connection failed. Check if your API Token is correct or contact Hostinger Reach support."
-msgstr "Prisijungti nepavyko. Patikrinkite, ar jūsų API raktas yra teisingas, arba susisiekite su „Hostinger Reach“ pagalbos tarnyba."
+msgid ""
+"Connection failed. Check if your API Token is correct or contact Hostinger "
+"Reach support."
+msgstr ""
+"Prisijungti nepavyko. Patikrinkite, ar jūsų API raktas yra teisingas, arba "
+"susisiekite su „Hostinger Reach“ pagalbos tarnyba."
 
 #: src/Integrations/ContactForm7/ContactForm7Integration.php:111
-#: src/Setup/Assets.php:221
+#: src/Setup/Assets.php:260
 msgid "Contact Form 7"
 msgstr "Kontaktinė forma 7"
 
-#: src/Setup/Assets.php:124
-#: src/Setup/Assets.php:208
-#: src/Setup/Assets.php:242
+#: src/Setup/Assets.php:163 src/Setup/Assets.php:247 src/Setup/Assets.php:281
 msgid "Contacts"
 msgstr "Kontaktai"
 
-#: src/Setup/Assets.php:247
+#: src/Setup/Assets.php:286
 msgid "contacts"
 msgstr "kontaktai"
 
-#: src/Setup/Assets.php:246
+#: src/Setup/Assets.php:285
 #, fuzzy
 msgid "Contacts to Import"
 msgstr "Importuojami kontaktai"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:118
-#: src/Setup/Assets.php:188
+#: src/Integrations/Elementor/ElementorIntegration.php:133
+#: src/Setup/Assets.php:227
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:225
 #: frontend/dist/blocks/subscription.js:1
 #: frontend/dist/blocks/subscription.js:331
@@ -288,13 +428,13 @@ msgstr "Tęsti"
 msgid "Could not generate auth URL"
 msgstr "Nepavyko sukurti autentifikavimo URL adreso"
 
-#: src/Setup/Assets.php:264
+#: src/Setup/Assets.php:303
 #, fuzzy
 msgid "Create a Form"
 msgstr "Sukurti formą"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:125
-#: src/Setup/Assets.php:191
+#: src/Integrations/Elementor/ElementorIntegration.php:140
+#: src/Setup/Assets.php:230
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:84
 #: frontend/dist/blocks/subscription.js:1
 #: frontend/dist/blocks/subscription.js:190
@@ -302,8 +442,8 @@ msgstr "Sukurti formą"
 msgid "Create a form in Reach"
 msgstr "Sukurti formą „Reach“"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:115
-#: src/Setup/Assets.php:185
+#: src/Integrations/Elementor/ElementorIntegration.php:130
+#: src/Setup/Assets.php:224
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:204
 #: frontend/dist/blocks/subscription.js:1
 #: frontend/dist/blocks/subscription.js:310
@@ -311,141 +451,225 @@ msgstr "Sukurti formą „Reach“"
 msgid "Create a new form"
 msgstr "Sukurti naują formą"
 
-#: src/Setup/Assets.php:147
+#: src/Setup/Assets.php:186
 #, fuzzy
-msgid "Create a new form or connect a plugin to grow your contact list and start sending campaigns with Reach."
-msgstr "Sukurkite naują formą arba prijunkite įskiepį, kad padidintumėte savo kontaktų sąrašą ir pradėtumėte siųsti kampanijas su \"Reach\"."
+msgid ""
+"Create a new form or connect a plugin to grow your contact list and start "
+"sending campaigns with Reach."
+msgstr ""
+"Sukurkite naują formą arba prijunkite įskiepį, kad padidintumėte savo "
+"kontaktų sąrašą ir pradėtumėte siųsti kampanijas su \"Reach\"."
 
-#: src/Setup/Assets.php:195
+#: src/Setup/Assets.php:234
 #, fuzzy
 msgid "Create a new page"
 msgstr "Sukurti naują puslapį"
 
-#: src/Setup/Assets.php:137
+#: src/Setup/Assets.php:176 src/Setup/Assets.php:306
 msgid "Create campaign"
 msgstr "Sukurti kampaniją"
 
-#: src/Setup/Assets.php:263
+#: src/Setup/Assets.php:302
 #, fuzzy
-msgid "Create fully custom forms in Reach and easily embed them on your WordPress site using this plugin."
-msgstr "Sukurkite visiškai pritaikytas formas \"Reach\" programoje ir lengvai įterpkite jas į \"WordPress\" svetainę naudodami šį įskiepį. Laikykitės!"
+#| msgid ""
+#| "Create fully custom forms in Reach and easily embed them on your "
+#| "WordPress site using this plugin. Stay tuned!"
+msgid ""
+"Create fully custom forms in Reach and easily embed them on your WordPress "
+"site using this plugin."
+msgstr ""
+"Sukurkite visiškai pritaikytas formas \"Reach\" programoje ir lengvai "
+"įterpkite jas į \"WordPress\" svetainę naudodami šį įskiepį. Laikykitės!"
 
-#: src/Setup/Assets.php:138
+#: src/Setup/Assets.php:111
+#, fuzzy
+msgid "Create newsletters"
+msgstr "Sukurti naujienlaiškius"
+
+#: src/Setup/Assets.php:177
 msgid "Create template"
 msgstr "Sukurti šabloną"
 
-#: src/Setup/Assets.php:202
-#: src/Setup/Assets.php:239
+#: src/Setup/Assets.php:112
+#, fuzzy
+msgid ""
+"Create with AI or pre-made templates, then customize every detail yourself."
+msgstr ""
+"Kurkite naudodami dirbtinį intelektą arba paruoštus šablonus, o tada patys "
+"pritaikykite kiekvieną detalę."
+
+#: frontend/blocks/subscription-block/src/edit.js:83
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:424
+#, fuzzy
+msgid "Default"
+msgstr "Numatytoji"
+
+#: src/Setup/Assets.php:241 src/Setup/Assets.php:278
 msgid "Disconnect"
 msgstr "Atsijungti"
 
-#: src/Setup/Assets.php:100
+#: src/Setup/Assets.php:107
 msgid "Disconnect it to link this site instead."
 msgstr "Atjunk ir vietoj to susiek šią svetainę."
 
-#: src/Setup/Assets.php:218
+#: src/Setup/Assets.php:257
 msgid "Disconnect plugin"
 msgstr "Atjungti įskiepį"
 
-#: src/Setup/Assets.php:199
+#: src/Setup/Assets.php:238
 msgid "Disconnect plugin?"
 msgstr "Atjungti įskiepį?"
 
-#: src/Setup/Assets.php:200
-msgid "Disconnecting will stop new contacts from being collected. You can reconnect or use a different form anytime."
-msgstr "Atjungimas sustabdys naujų kontaktų rinkimą. Bet kuriuo metu galėsi vėl prisijungti arba panaudoti kitą formą."
+#: src/Setup/Assets.php:239
+msgid ""
+"Disconnecting will stop new contacts from being collected. You can reconnect "
+"or use a different form anytime."
+msgstr ""
+"Atjungimas sustabdys naujų kontaktų rinkimą. Bet kuriuo metu galėsi vėl "
+"prisijungti arba panaudoti kitą formą."
 
-#: src/Setup/Assets.php:258
+#: src/Setup/Assets.php:297
 #, fuzzy
 msgid "Don't see your plugin?"
 msgstr "Nematote savo įskiepio?"
 
-#: src/Setup/Assets.php:141
+#: src/Setup/Assets.php:119
+#, fuzzy
+msgid ""
+"Drop a signup form or popup into any page with a block. It matches your "
+"brand automatically."
+msgstr ""
+"Naudodami bloką, bet kuriame puslapyje galite įterpti registracijos formą "
+"arba iškylančią langą. Ji automatiškai pritaikoma prie jūsų prekės ženklo."
+
+#: src/Setup/Assets.php:180
 msgid "E-Commerce"
 msgstr "E. prekyba"
 
 #: src/Admin/Notices/AddFormNotice.php:79
 #, fuzzy
-msgid "Easily add or connect existing forms, automate WooCommerce, and sync contacts to start building campaigns and grow your business."
-msgstr "Lengvai pridėkite arba prijunkite esamas formas, automatizuokite \"WooCommerce\" ir sinchronizuokite kontaktus, kad pradėtumėte kurti kampanijas ir plėsti verslą."
+msgid ""
+"Easily add or connect existing forms, automate WooCommerce, and sync "
+"contacts to start building campaigns and grow your business."
+msgstr ""
+"Lengvai pridėkite arba prijunkite esamas formas, automatizuokite "
+"\"WooCommerce\" ir sinchronizuokite kontaktus, kad pradėtumėte kurti "
+"kampanijas ir plėsti verslą."
 
-#: src/Setup/Assets.php:216
+#: src/Setup/Assets.php:316
+#, fuzzy
+msgid "eCommerce"
+msgstr "Elektroninė prekyba"
+
+#: src/Setup/Assets.php:255
 msgid "Edit form"
 msgstr "Redaguoti formą"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:113
-#: frontend/blocks/subscription-block/src/edit.js:310
+#: src/Integrations/Elementor/ElementorIntegration.php:128
+#: frontend/blocks/subscription-block/src/edit.js:312
 #: frontend/dist/blocks/subscription.js:1
-#: frontend/dist/blocks/subscription.js:646
+#: frontend/dist/blocks/subscription.js:653
 #, fuzzy
 msgid "Edit in Reach"
 msgstr "Redaguoti „Reach“"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:249
-#: src/Setup/Assets.php:223
+#: src/Setup/Assets.php:315
+#, fuzzy
+msgid "Educational"
+msgstr "Švietimo"
+
+#: src/Integrations/Elementor/ElementorIntegration.php:259
+#: src/Setup/Assets.php:262
 msgid "Elementor"
 msgstr "Elementor"
 
 #: src/Blocks/SubscriptionFormBlock.php:132
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:199
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:224
 msgid "Email"
 msgstr "El. paštas"
 
-#: src/Setup/Assets.php:120
+#: src/Setup/Assets.php:125
+#, fuzzy
+msgid "Email automations"
+msgstr "El. pašto automatizavimas"
+
+#: src/Setup/Assets.php:159
 msgid "Email marketing background with gradient design"
 msgstr "El. pašto rinkodaros fonas su gradientiniu dizainu"
 
-#: src/Setup/Assets.php:121
-msgid "Email marketing illustration featuring envelopes and communication icons"
-msgstr "El. pašto rinkodaros iliustracija su vokais ir komunikacijos piktogramomis"
+#: src/Setup/Assets.php:160
+msgid ""
+"Email marketing illustration featuring envelopes and communication icons"
+msgstr ""
+"El. pašto rinkodaros iliustracija su vokais ir komunikacijos piktogramomis"
 
-#: src/Setup/Assets.php:98
+#: src/Setup/Assets.php:105
 #, fuzzy
-msgid "Email marketing that doesn't need an expert: Let AI write, design, and send your campaigns - your brand, your colors, applied automatically. No coding, no complexity."
-msgstr "El. pašto rinkodara, kuriai nereikia eksperto: leiskite dirbtiniam intelektui rašyti, kurti ir siųsti kampanijas - jūsų prekės ženklas, jūsų spalvos, taikomos automatiškai. Jokio kodavimo, jokio sudėtingumo."
+msgid ""
+"Email marketing that doesn't need an expert: Let AI write, design, and send "
+"your campaigns - your brand, your colors, applied automatically. No coding, "
+"no complexity."
+msgstr ""
+"El. pašto rinkodara, kuriai nereikia eksperto: leiskite dirbtiniam "
+"intelektui rašyti, kurti ir siųsti kampanijas - jūsų prekės ženklas, jūsų "
+"spalvos, taikomos automatiškai. Jokio kodavimo, jokio sudėtingumo."
 
-#: src/Setup/Assets.php:127
+#: src/Setup/Assets.php:166
 msgid "Emails"
 msgstr "El. laiškai"
 
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:107
+#: frontend/blocks/subscription-block/src/edit.js:397
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:738
+#, fuzzy
+msgid "Enter tag name and press Enter or click Add Tag"
+msgstr ""
+"Įveskite žymės pavadinimą ir paspauskite Enter arba spustelėkite Pridėti žymę"
+
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:116
 #, fuzzy
 msgid "Enter template ID manually"
 msgstr "Įveskite šablono ID rankiniu būdu"
 
-#: src/Api/Handlers/ReachApiHandler.php:274
+#: src/Api/Handlers/ReachApiHandler.php:302
 #, fuzzy
 msgid "Error connecting your site"
 msgstr "Kyla klaida jungiantis prie jūsų svetainės"
 
-#: src/Setup/Assets.php:224
+#: src/Setup/Assets.php:263
 msgid "Expand {pluginName} details"
 msgstr "Išskleisti {pluginName} informaciją"
 
-#: src/Setup/Assets.php:158
+#: src/Setup/Assets.php:197
 msgid "FAQ"
 msgstr "DUK"
 
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:50
+#: src/Setup/Assets.php:312
+#, fuzzy
+msgid "Fill in brand details"
+msgstr "Įveskite prekės ženklo duomenis"
+
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:59
 msgid "Form"
 msgstr "Forma"
 
-#: src/Setup/Assets.php:262
+#: src/Setup/Assets.php:301
 #, fuzzy
 msgid "Form Builder"
 msgstr "Formos kūrėjas"
 
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:82
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:91
 #, fuzzy
 msgid "Form Builder Template"
 msgstr "Formų kūrimo šablonas"
 
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:120
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:129
 #, fuzzy
 msgid "Form Builder Template ID"
 msgstr "Formų kūrimo šablono ID"
 
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:58
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:67
 msgid "Form ID"
 msgstr "Formos ID"
 
@@ -453,35 +677,52 @@ msgstr "Formos ID"
 msgid "Forminator"
 msgstr "Forminatorius"
 
-#: src/Setup/Assets.php:145
+#: src/Setup/Assets.php:184
 msgid "Forms"
 msgstr "Formos"
 
-#: src/Setup/Assets.php:209
+#: src/Setup/Assets.php:248
 #, fuzzy
 msgid "Forms syncing with Reach"
 msgstr "Formų sinchronizavimas su \"Reach"
 
-#: src/Setup/Assets.php:105
+#: src/Setup/Assets.php:144
 #, fuzzy
 msgid "Generate an API token"
 msgstr "Sukurti API raktą"
 
-#: src/Setup/Assets.php:106
+#: src/Setup/Assets.php:309
+#, fuzzy
+msgid "Get ideas in Reach"
+msgstr "Raskite idėjų „Reach“"
+
+#: src/Setup/Assets.php:308
+#, fuzzy
+msgid "Get welcome, promotional and educational ideas in Reach."
+msgstr ""
+"„Reach“ rasite idėjų, kaip pasveikinti naujus narius, organizuoti reklamines "
+"akcijas ir rengti mokymus."
+
+#: src/Setup/Assets.php:145
 #, fuzzy
 msgid "Go to"
 msgstr "Eiti į"
 
-#: src/Setup/Assets.php:217
+#: src/Setup/Assets.php:256
 msgid "Go to plugin"
 msgstr "Eiti į įskiepį"
 
-#: src/Setup/Assets.php:118
+#: src/Setup/Assets.php:157
 #: frontend/blocks/subscription-block/src/Components/Dialog.js:42
 #: frontend/dist/blocks/subscription.js:1
 #: frontend/dist/blocks/subscription.js:87
 msgid "Go to Reach"
 msgstr "Eiti į Reach"
+
+#: src/Setup/Assets.php:117
+#, fuzzy
+msgid "Grow your subscriber list"
+msgstr "Išplėskite savo prenumeratorių sąrašą"
 
 #. Author of the plugin
 #: hostinger-reach.php
@@ -489,55 +730,98 @@ msgid "Hostinger"
 msgstr "Hostinger"
 
 #. Plugin Name of the plugin
-#: hostinger-reach.php
-#: src/Admin/Notices/AddFormNotice.php:90
+#: hostinger-reach.php src/Admin/Notices/AddFormNotice.php:90
 #: src/Admin/Notices/ConnectionNotice.php:110
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:20
-#: src/Integrations/Reach/ReachFormIntegration.php:74
-#: src/Setup/Assets.php:119
-#: src/Setup/Assets.php:220
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:21
+#: src/Integrations/Reach/ReachFormIntegration.php:72 src/Setup/Assets.php:158
+#: src/Setup/Assets.php:259
 msgid "Hostinger Reach"
 msgstr "Hostinger Reach"
 
-#: src/Setup/Assets.php:107
+#: src/Setup/Assets.php:146
 #, fuzzy
 msgid "Hostinger Reach Integrations → API Tokens"
 msgstr "„Hostinger“ → „Reach“ integracijos → API žetonai"
 
-#: src/Setup/Assets.php:166
+#: src/Setup/Assets.php:205
 #, fuzzy
-msgid "Hostinger Reach is a Hostinger service that helps you create and send branded email campaigns in minutes with smart AI tools. Hostinger Reach WordPress Plugin allows you to connect and sync contacts from your favorite WordPress plugins into Reach."
-msgstr "\"Hostinger Reach\" yra \"Hostinger\" paslauga, kuri padeda kurti ir siųsti firmines el. pašto kampanijas per kelias minutes naudojant išmaniuosius dirbtinio intelekto įrankius. Hostinger Reach WordPress įskiepis leidžia prijungti ir sinchronizuoti kontaktus iš mėgstamų WordPress įskiepių į Reach."
+msgid ""
+"Hostinger Reach is a Hostinger service that helps you create and send "
+"branded email campaigns in minutes with smart AI tools. Hostinger Reach "
+"WordPress Plugin allows you to connect and sync contacts from your favorite "
+"WordPress plugins into Reach."
+msgstr ""
+"\"Hostinger Reach\" yra \"Hostinger\" paslauga, kuri padeda kurti ir siųsti "
+"firmines el. pašto kampanijas per kelias minutes naudojant išmaniuosius "
+"dirbtinio intelekto įrankius. Hostinger Reach WordPress įskiepis leidžia "
+"prijungti ir sinchronizuoti kontaktus iš mėgstamų WordPress įskiepių į Reach."
 
-#: src/Setup/Assets.php:160
-msgid "Hostinger Reach is an AI-powered email marketing tool for small businesses and creators. It supports your entire email marketing journey—from building contact lists to sending campaigns and tracking results."
-msgstr "Hostinger Reach yra dirbtinio intelekto valdomas el. pašto rinkodaros įrankis smulkiems verslams ir kūrėjams. Jis palaiko visą tavo el. pašto rinkodaros kelią – nuo kontaktų sąrašų sudarymo iki kampanijų siuntimo ir rezultatų stebėjimo."
+#: src/Setup/Assets.php:199
+msgid ""
+"Hostinger Reach is an AI-powered email marketing tool for small businesses "
+"and creators. It supports your entire email marketing journey—from building "
+"contact lists to sending campaigns and tracking results."
+msgstr ""
+"Hostinger Reach yra dirbtinio intelekto valdomas el. pašto rinkodaros "
+"įrankis smulkiems verslams ir kūrėjams. Jis palaiko visą tavo el. pašto "
+"rinkodaros kelią – nuo kontaktų sąrašų sudarymo iki kampanijų siuntimo ir "
+"rezultatų stebėjimo."
 
-#: src/Setup/Assets.php:162
-msgid "Hostinger Reach is built for simplicity, speed, and results – no design or marketing experience needed. Unlike most email tools, at the core of Reach is its AI-powered template creator. Whether it is a product launch, special offer, or newsletter update, it instantly crafts a professional, mobile-friendly email. It not only writes the content for you; it also suggests the best layout for your message and saves your style settings so you're never starting from scratch.<br><br>Every template is customizable, so your emails reflect your brand's look, feel, and voice. And because the templates are built using proven best practices, they're optimized for readability, accessibility, and reader engagement."
-msgstr "Hostinger Reach sukurtas paprastumui, greičiui ir rezultatams – nereikia nei dizaino, nei rinkodaros patirties. Skirtingai nei dauguma el. pašto įrankių, Reach esmė yra dirbtinio intelekto pagrindu veikiantis šablonų kūrėjas. Nesvarbu, ar tai produkto pristatymas, specialus pasiūlymas ar naujienlaiškio atnaujinimas – jis akimirksniu paruošia profesionalų, mobiliems įrenginiams pritaikytą el. laišką. Jis ne tik parašo turinį už tave, bet ir pasiūlo geriausią tavo žinutei tinkantį išdėstymą bei išsaugo stiliaus nustatymus, kad niekada nereikėtų pradėti nuo nulio.<br><br>Kiekvieną šabloną galima pritaikyti, kad tavo el. laiškai atspindėtų prekės ženklo išvaizdą, nuotaiką ir toną. Kadangi šablonai kuriami remiantis patikrinta gerąja praktika, jie optimizuoti skaitomumui, prieinamumui ir skaitytojų įsitraukimui."
+#: src/Setup/Assets.php:201
+msgid ""
+"Hostinger Reach is built for simplicity, speed, and results – no design or "
+"marketing experience needed. Unlike most email tools, at the core of Reach "
+"is its AI-powered template creator. Whether it is a product launch, special "
+"offer, or newsletter update, it instantly crafts a professional, mobile-"
+"friendly email. It not only writes the content for you; it also suggests the "
+"best layout for your message and saves your style settings so you're never "
+"starting from scratch.<br><br>Every template is customizable, so your emails "
+"reflect your brand's look, feel, and voice. And because the templates are "
+"built using proven best practices, they're optimized for readability, "
+"accessibility, and reader engagement."
+msgstr ""
+"Hostinger Reach sukurtas paprastumui, greičiui ir rezultatams – nereikia nei "
+"dizaino, nei rinkodaros patirties. Skirtingai nei dauguma el. pašto įrankių, "
+"Reach esmė yra dirbtinio intelekto pagrindu veikiantis šablonų kūrėjas. "
+"Nesvarbu, ar tai produkto pristatymas, specialus pasiūlymas ar "
+"naujienlaiškio atnaujinimas – jis akimirksniu paruošia profesionalų, "
+"mobiliems įrenginiams pritaikytą el. laišką. Jis ne tik parašo turinį už "
+"tave, bet ir pasiūlo geriausią tavo žinutei tinkantį išdėstymą bei išsaugo "
+"stiliaus nustatymus, kad niekada nereikėtų pradėti nuo nulio.<br><br>"
+"Kiekvieną šabloną galima pritaikyti, kad tavo el. laiškai atspindėtų prekės "
+"ženklo išvaizdą, nuotaiką ir toną. Kadangi šablonai kuriami remiantis "
+"patikrinta gerąja praktika, jie optimizuoti skaitomumui, prieinamumui ir "
+"skaitytojų įsitraukimui."
+
+#: frontend/blocks/subscription-block/src/Components/Dialog.js:38
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:83
+#, fuzzy
+#| msgid "Hostinger Reach logo"
+msgid "Hostinger Reach Logo"
+msgstr "Hostinger Reach logotipas"
 
 #. translators: %s: PHP version
-#: hostinger-reach.php:55
+#: hostinger-reach.php:56
 #, php-format
 msgid "Hostinger Reach requires minimum PHP version of <b>%s</b>. "
 msgstr "Hostinger Reach reikalauja minimalios PHP <b>%s</b> versijos."
 
-#: src/Setup/Assets.php:171
+#: src/Setup/Assets.php:210
 #, fuzzy
 msgid "How are segments and tags created?"
 msgstr "Kaip kuriami segmentai ir žymos?"
 
-#: src/Setup/Assets.php:167
+#: src/Setup/Assets.php:206
 #, fuzzy
 msgid "How does contact syncing work?"
 msgstr "Kaip veikia kontaktų sinchronizavimas?"
 
-#: src/Setup/Assets.php:161
+#: src/Setup/Assets.php:200
 msgid "How is Hostinger Reach different from other email marketing apps?"
 msgstr "Kuo Hostinger Reach skiriasi nuo kitų el. pašto rinkodaros programų?"
 
-#: src/Setup/Assets.php:163
+#: src/Setup/Assets.php:202
 msgid "How much does it cost to use Hostinger Reach?"
 msgstr "Kiek kainuoja naudotis Hostinger Reach?"
 
@@ -555,64 +839,81 @@ msgstr "https://hostinger.com"
 msgid "https://www.hostinger.com/email-marketing"
 msgstr "https://www.hostinger.com/email-marketing"
 
-#: src/Setup/Assets.php:174
+#: src/Setup/Assets.php:213
 #, fuzzy
-msgid "If the integration is interrupted, syncing pauses automatically. Once the connection is restored, syncing resumes, so you can continue collecting contacts without losing data."
-msgstr "Jei integracija nutraukiama, sinchronizavimas sustabdomas automatiškai. Atnaujinus ryšį, sinchronizavimas atnaujinamas, todėl galite toliau rinkti kontaktus neprarasdami duomenų."
+msgid ""
+"If the integration is interrupted, syncing pauses automatically. Once the "
+"connection is restored, syncing resumes, so you can continue collecting "
+"contacts without losing data."
+msgstr ""
+"Jei integracija nutraukiama, sinchronizavimas sustabdomas automatiškai. "
+"Atnaujinus ryšį, sinchronizavimas atnaujinamas, todėl galite toliau rinkti "
+"kontaktus neprarasdami duomenų."
 
-#: src/Setup/Assets.php:278
+#: src/Setup/Assets.php:331
 #, fuzzy
-msgid "If your store isn’t ready yet, complete the setup to start selling and collecting contacts"
-msgstr "Jei jūsų parduotuvė dar neparengta, atlikite sąranką, kad galėtumėte pradėti pardavinėti ir rinkti kontaktus"
+msgid ""
+"If your store isn’t ready yet, complete the setup to start selling and "
+"collecting contacts"
+msgstr ""
+"Jei jūsų parduotuvė dar neparengta, atlikite sąranką, kad galėtumėte pradėti "
+"pardavinėti ir rinkti kontaktus"
 
-#: src/Setup/Assets.php:245
+#: src/Setup/Assets.php:284
 #, fuzzy
 msgid "Import"
 msgstr "Importas"
 
-#: src/Setup/Assets.php:241
+#: src/Setup/Assets.php:280
 #, fuzzy
 msgid "Import Contacts"
 msgstr "Importuoti kontaktus"
 
-#: src/Setup/Assets.php:203
+#: src/Setup/Assets.php:242
 #, fuzzy
 msgid "Import contacts"
 msgstr "Importuoti kontaktus"
 
-#: src/Setup/Assets.php:243
+#: src/Setup/Assets.php:282
 #, fuzzy
 msgid "Import your existing contacts to Reach"
 msgstr "Importuokite esamus adresatus į \"Reach"
 
-#: src/Setup/Assets.php:253
+#: src/Setup/Assets.php:292
 #, fuzzy
 msgid "Imported"
 msgstr "Importuota"
 
-#: src/Api/Handlers/IntegrationsApiHandler.php:145
+#: src/Api/Handlers/IntegrationsApiHandler.php:163
 msgid "Importing is not available for this integration"
 msgstr "Šioje integracijoje importavimas negalimas"
 
-#: src/Setup/Assets.php:255
+#: src/Setup/Assets.php:294
 #, fuzzy
 msgid "Importing..."
 msgstr "Importuoti..."
 
-#: src/Setup/Assets.php:214
+#: src/Setup/Assets.php:253
 msgid "Inactive"
 msgstr "Neaktyvus"
 
-#: src/Setup/Assets.php:237
+#: frontend/blocks/subscription-block/src/edit.js:84
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:425
+#, fuzzy
+msgid "Inline"
+msgstr "Inline"
+
+#: src/Setup/Assets.php:276
 #, fuzzy
 msgid "Install"
 msgstr "Įdiekite"
 
-#: src/Setup/Assets.php:238
+#: src/Setup/Assets.php:277
 msgid "Install and connect"
 msgstr "Įdiek ir prijunk"
 
-#: src/Setup/Assets.php:236
+#: src/Setup/Assets.php:275
 msgid "Installed plugins"
 msgstr "Įdiegti įskiepiai"
 
@@ -621,104 +922,165 @@ msgstr "Įdiegti įskiepiai"
 msgid "Integrate your WordPress site with Hostinger Reach."
 msgstr "Integruok savo WordPress svetainę su Hostinger Reach."
 
-#: src/Setup/Assets.php:140
+#: src/Setup/Assets.php:179
 msgid "Integrations"
 msgstr "Integracijos"
 
-#: src/Setup/Assets.php:283
+#: src/Setup/Assets.php:342
 #, fuzzy
 msgid "is connected!"
 msgstr "yra prijungtas!"
 
-#: src/Setup/Assets.php:259
+#: src/Setup/Assets.php:298
 #, fuzzy
-msgid "It may not be supported yet. You can upload contacts as a CSV or use another plugin"
-msgstr "Gali būti, kad jis dar nepalaikomas. Galite įkelti kontaktus kaip CSV arba naudoti kitą įskiepį"
+msgid ""
+"It may not be supported yet. You can upload contacts as a CSV or use another "
+"plugin"
+msgstr ""
+"Gali būti, kad jis dar nepalaikomas. Galite įkelti kontaktus kaip CSV arba "
+"naudoti kitą įskiepį"
 
-#: src/Setup/Assets.php:257
+#: src/Setup/Assets.php:296
 #, fuzzy
+#| msgid "It was an error syncing your contacts to Reach."
 msgid "It was an error importing your contacts to Reach."
 msgstr "Tai buvo kontaktų sinchronizavimo su Reach klaida."
 
+#: src/Setup/Assets.php:134
+#, fuzzy
+msgid "Join our newsletter"
+msgstr "Prenumeruokite mūsų naujienlaiškį"
+
+#: src/Setup/Assets.php:115
+#, fuzzy
+msgid "Land in the inbox"
+msgstr "Gautųjų laiškų dėžutėje"
+
+#: frontend/blocks/subscription-block/src/edit.js:432
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:773
+#, fuzzy
+msgid "Layout"
+msgstr "Maketavimas"
+
+#: frontend/blocks/subscription-block/src/edit.js:430
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:771
+#, fuzzy
+msgid "Layout Settings"
+msgstr "Išdėstymo nustatymai"
+
 #: src/Admin/Notices/ConnectionNotice.php:103
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:68
-#: src/Setup/Assets.php:275
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:77
+#: src/Setup/Assets.php:328
 msgid "Learn more"
 msgstr "Sužinoti daugiau"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:120
+#: src/Integrations/Elementor/ElementorIntegration.php:135
 #: frontend/blocks/subscription-block/src/edit.js:79
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:420
 #, fuzzy
 msgid "Loading…"
 msgstr "Įkeliama…"
 
-#: src/Setup/Assets.php:231
-msgid "Make sure the people you contact expect your emails and are okay with receiving them."
-msgstr "Įsitikink, kad žmonės, kuriems rašai, tikisi tavo el. laiškų ir sutinka juos gauti."
+#: src/Setup/Assets.php:270
+msgid ""
+"Make sure the people you contact expect your emails and are okay with "
+"receiving them."
+msgstr ""
+"Įsitikink, kad žmonės, kuriems rašai, tikisi tavo el. laiškų ir sutinka juos "
+"gauti."
 
-#: src/Setup/Assets.php:101
+#: src/Setup/Assets.php:108
 msgid "Manage"
 msgstr "Tvarkyti"
 
-#: src/Setup/Assets.php:274
+#: src/Setup/Assets.php:327
 #, fuzzy
 msgid "Manage automations"
 msgstr "Tvarkykite automatizacijas"
 
-#: src/Setup/Assets.php:154
-#: src/Setup/Assets.php:276
+#: src/Setup/Assets.php:193 src/Setup/Assets.php:329
 #, fuzzy
 msgid "Manage plugin"
 msgstr "Tvarkyti įskiepį"
 
-#: src/Setup/Assets.php:150
+#: src/Setup/Assets.php:128
+#, fuzzy
+msgid ""
+"Mention any product or discount code when creating emails or forms. Reach "
+"already knows the details, prices and images."
+msgstr ""
+"Kurdami el. laiškus ar formas, nurodykite bet kurį produktą ar nuolaidos "
+"kodą. „Reach“ jau žino visą informaciją, kainas ir paveikslėlius."
+
+#: src/Setup/Assets.php:189
 #, fuzzy
 msgid "More plugins"
 msgstr "Daugiau įskiepių"
 
 #: src/Blocks/SubscriptionFormBlock.php:140
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:207
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:232
 msgid "Name"
 msgstr "Pavadinimas"
 
-#: src/Setup/Assets.php:109
+#: src/Setup/Assets.php:148
 #, fuzzy
 msgid "Name your token, then click <strong>Generate token</strong>"
-msgstr "Pavadinkite savo žetoną, tada spustelėkite <strong>Sukurti žetoną</strong>"
+msgstr ""
+"Pavadinkite savo žetoną, tada spustelėkite <strong>Sukurti žetoną</strong>"
 
-#: src/Setup/Assets.php:261
+#: src/Setup/Assets.php:300
 #, fuzzy
 msgid "New"
 msgstr "Nauja"
 
-#: src/Setup/Assets.php:232
+#: src/Setup/Assets.php:271
 msgid "New contact form"
 msgstr "Nauja kontaktinė forma"
 
-#: src/Setup/Assets.php:155
+#: src/Setup/Assets.php:194
 msgid "New page"
 msgstr "Naujas puslapis"
 
-#: src/Setup/Assets.php:134
+#: src/Setup/Assets.php:137
+#, fuzzy
+msgid "New subscriber"
+msgstr "Naujas abonentas"
+
+#: src/Setup/Assets.php:173
 msgid "New subscribers"
 msgstr "Nauji prenumeratoriai"
+
+#: frontend/blocks/subscription-block/src/edit.js:391
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:732
+#, fuzzy
+msgid "New Tag Name"
+msgstr "Naujas žymos pavadinimas"
 
 #: src/Integrations/NinjaForms/NinjaFormsIntegration.php:45
 msgid "Ninja Forms"
 msgstr "Ninja formos"
 
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:110
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:152
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:165
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:119
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:161
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:174
 msgid "No"
 msgstr "Ne"
 
-#: src/Setup/Assets.php:226
+#: src/Setup/Assets.php:307
+#, fuzzy
+msgid "No campaign ideas yet"
+msgstr "Kol kas nėra jokių kampanijos idėjų"
+
+#: src/Setup/Assets.php:265
 msgid "No forms found for this integration."
 msgstr "Šiai integracijai formų nerasta."
 
-#: src/Integrations/Elementor/ElementorIntegration.php:122
-#: src/Setup/Assets.php:184
+#: src/Integrations/Elementor/ElementorIntegration.php:137
+#: src/Setup/Assets.php:223
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:145
 #: frontend/dist/blocks/subscription.js:1
 #: frontend/dist/blocks/subscription.js:251
@@ -726,8 +1088,8 @@ msgstr "Šiai integracijai formų nerasta."
 msgid "No forms match your search."
 msgstr "Nėra formų, atitinkančių jūsų paiešką."
 
-#: src/Integrations/Elementor/ElementorIntegration.php:123
-#: src/Setup/Assets.php:189
+#: src/Integrations/Elementor/ElementorIntegration.php:138
+#: src/Setup/Assets.php:228
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:62
 #: frontend/dist/blocks/subscription.js:1
 #: frontend/dist/blocks/subscription.js:168
@@ -735,111 +1097,249 @@ msgstr "Nėra formų, atitinkančių jūsų paiešką."
 msgid "No forms yet"
 msgstr "Formų dar nėra"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:119
+#: src/Integrations/Elementor/ElementorIntegration.php:134
 #, fuzzy
 msgid "No forms yet. Create your first form in Hostinger Reach."
 msgstr "Formų dar nėra. Sukurkite savo pirmąją formą „Hostinger Reach“."
 
-#: src/Setup/Assets.php:156
+#: src/Setup/Assets.php:195
 msgid "No pages available. Create a new page to get started."
 msgstr "Puslapių nėra. Norint pradėti, reikia sukurti naują puslapį."
 
-#: src/Setup/Assets.php:254
+#: src/Setup/Assets.php:293
 #, fuzzy
 msgid "Not imported"
 msgstr "Neimportuota"
 
-#: src/Setup/Assets.php:205
+#: src/Setup/Assets.php:244
 #, fuzzy
 msgid "Not needed"
 msgstr "Nereikia"
 
-#: src/Setup/Assets.php:211
+#: src/Setup/Assets.php:250
 msgid "of"
 msgstr "iš"
 
-#: src/Setup/Assets.php:168
+#: src/Setup/Assets.php:207
 #, fuzzy
-msgid "Once you connect a form plugin you use on WordPress (such as Elementor or Contact Form 7), the plugin automatically forwards all the new form submissions and subscriber data to your Reach account, so your contacts are collected and updated without manual exports on each form submission"
-msgstr "Prijungus \"WordPress\" naudojamą formos įskiepį (pvz., \"Elementor\" arba \"Contact Form 7\"), įskiepis automatiškai persiunčia visus naujus formos pateikimus ir prenumeratorių duomenis į \"Reach\" paskyrą, todėl jūsų kontaktai renkami ir atnaujinami be rankinio eksporto po kiekvieno formos pateikimo"
+msgid ""
+"Once you connect a form plugin you use on WordPress (such as Elementor or "
+"Contact Form 7), the plugin automatically forwards all the new form "
+"submissions and subscriber data to your Reach account, so your contacts are "
+"collected and updated without manual exports on each form submission"
+msgstr ""
+"Prijungus \"WordPress\" naudojamą formos įskiepį (pvz., \"Elementor\" arba "
+"\"Contact Form 7\"), įskiepis automatiškai persiunčia visus naujus formos "
+"pateikimus ir prenumeratorių duomenis į \"Reach\" paskyrą, todėl jūsų "
+"kontaktai renkami ir atnaujinami be rankinio eksporto po kiekvieno formos "
+"pateikimo"
 
-#: src/Setup/Assets.php:182
+#: src/Setup/Assets.php:221
 #, fuzzy
-msgid "Only active forms created with Reach are displayed below. Select one or create a new one."
-msgstr "Toliau rodomos tik su „Reach“ sukurtos aktyvios formos. Pasirinkite vieną iš jų arba sukurkite naują."
+msgid ""
+"Only active forms created with Reach are displayed below. Select one or "
+"create a new one."
+msgstr ""
+"Toliau rodomos tik su „Reach“ sukurtos aktyvios formos. Pasirinkite vieną iš "
+"jų arba sukurkite naują."
 
-#: src/Setup/Assets.php:281
+#: src/Setup/Assets.php:340
 #, fuzzy
-msgid "Only subscribed contacts can receive automated emails. Customers must opt in to marketing and be synced to Reach before store automations can email them."
-msgstr "Automatinius el. laiškus gali gauti tik užsiregistravę kontaktai. Kad parduotuvės automatizuotos sistemos galėtų siųsti jiems el. laiškus, klientai turi sutikti gauti rinkodaros pranešimus ir būti sinchronizuoti su „Reach“."
+msgid ""
+"Only subscribed contacts can receive automated emails. Customers must opt in "
+"to marketing and be synced to Reach before store automations can email them."
+msgstr ""
+"Automatinius el. laiškus gali gauti tik užsiregistravę kontaktai. Kad "
+"parduotuvės automatizuotos sistemos galėtų siųsti jiems el. laiškus, "
+"klientai turi sutikti gauti rinkodaros pranešimus ir būti sinchronizuoti su "
+"„Reach“."
 
-#: src/Setup/Assets.php:175
+#: src/Setup/Assets.php:214
 msgid "opens in new tab"
 msgstr "atsidaro naujame skirtuke"
 
-#: src/Integrations/OptInMonster/OptInMonsterIntegration.php:48
+#: src/Integrations/OptInMonster/OptInMonsterIntegration.php:47
 #, fuzzy
 msgid "OptinMonster"
 msgstr "OptinMonster"
 
-#: src/Setup/Assets.php:149
+#: src/Setup/Assets.php:188
 #, fuzzy
 msgid "or connect a form plugin"
 msgstr "arba prijunkite formos įskiepį"
 
-#: src/Setup/Assets.php:252
+#: src/Setup/Assets.php:291
 #, fuzzy
 msgid "Partially imported"
 msgstr "Iš dalies importuota"
 
-#: src/Setup/Assets.php:112
+#: src/Setup/Assets.php:151
 #, fuzzy
 msgid "Paste your API token here"
 msgstr "Įklijuokite savo API raktą čia"
 
-#: src/Setup/Assets.php:123
+#: src/Setup/Assets.php:162
 #, fuzzy
 msgid "Plan & Limits"
 msgstr "Planas ir ribos"
 
-#: src/Setup/Assets.php:207
+#: src/Setup/Assets.php:246
 msgid "Plugin"
 msgstr "Įskiepis"
 
-#: src/Setup/Assets.php:228
+#: src/Setup/Assets.php:267
 msgid "Plugin connected successfully"
 msgstr "Įskiepis prijungtas"
 
-#: src/Setup/Assets.php:229
+#: src/Setup/Assets.php:268
 msgid "Plugin disconnected successfully"
 msgstr "Įskiepis atjungtas"
 
-#: src/Integrations/WooCommerce/WooCommerceIntegration.php:123
-#: src/Setup/Assets.php:269
+#: src/Setup/Assets.php:335
+#, fuzzy
+msgid "Products and coupons aren’t synced to Reach yet"
+msgstr "Produktai ir kuponai dar nėra sinchronizuoti su „Reach“"
+
+#: src/Api/Handlers/StoreSyncApiHandler.php:32
+#, fuzzy
+msgid ""
+"Products can’t be synced right now. Make sure WooCommerce is connected and "
+"try again."
+msgstr ""
+"Šiuo metu produktų sinchronizuoti negalima. Patikrinkite, ar „WooCommerce“ "
+"yra prijungtas, ir pabandykite dar kartą."
+
+#: src/Setup/Assets.php:338
+#, fuzzy
+msgid "Products couldn’t be synced. Please try again."
+msgstr "Produktų nepavyko sinchronizuoti. Prašome bandyti dar kartą."
+
+#: src/Setup/Assets.php:314
+#, fuzzy
+msgid "Promotional"
+msgstr "Reklaminis"
+
+#: src/Integrations/WooCommerce/WooCommerceIntegration.php:133
+#: src/Setup/Assets.php:322
 #, fuzzy
 msgid "Purchases"
 msgstr "Pirkimai"
 
-#: src/Admin/Menus.php:109
+#: src/Admin/Menus.php:113
 #, fuzzy
 msgid "Reach"
 msgstr "Pasiekiamumas"
 
-#: src/Setup/Assets.php:172
+#: src/Setup/Assets.php:211
 #, fuzzy
-msgid "Reach automatically tags synced contacts using the form name and also creates a segment for easier targeting. If the form doesn’t have a title, it uses the form location title. As a final fallback, the tag title will be the plugin name.If you create a form using Hostinger Reach option, you can also assign multiple existing or new tags to subscribers. Each form will automatically generate its own segment in Reach dashboard, making it easy to send campaigns to specific audiences — and you can fully manage or create additional segments anytime in Reach."
-msgstr "\"Reach\" automatiškai pažymi sinchronizuotus kontaktus pagal formos pavadinimą ir taip pat sukuria segmentą, kad būtų lengviau nukreipti. Jei forma neturi pavadinimo, naudojamas formos vietos pavadinimas. Kaip paskutinis atsarginis variantas, žymės pavadinimas bus įskiepio pavadinimas. jei sukursite formą naudodami \"Hostinger Reach\" parinktį, taip pat galite prenumeratoriams priskirti kelias esamas arba naujas žymas. Kiekviena forma automatiškai sukurs savo segmentą \"Reach\" prietaisų skydelyje, todėl bus lengva siųsti kampanijas konkrečioms auditorijoms - be to, bet kada \"Reach\" galite visiškai valdyti arba kurti papildomus segmentus."
+msgid ""
+"Reach automatically tags synced contacts using the form name and also "
+"creates a segment for easier targeting. If the form doesn’t have a title, it "
+"uses the form location title. As a final fallback, the tag title will be the "
+"plugin name.If you create a form using Hostinger Reach option, you can also "
+"assign multiple existing or new tags to subscribers. Each form will "
+"automatically generate its own segment in Reach dashboard, making it easy to "
+"send campaigns to specific audiences — and you can fully manage or create "
+"additional segments anytime in Reach."
+msgstr ""
+"\"Reach\" automatiškai pažymi sinchronizuotus kontaktus pagal formos "
+"pavadinimą ir taip pat sukuria segmentą, kad būtų lengviau nukreipti. Jei "
+"forma neturi pavadinimo, naudojamas formos vietos pavadinimas. Kaip "
+"paskutinis atsarginis variantas, žymės pavadinimas bus įskiepio pavadinimas. "
+"jei sukursite formą naudodami \"Hostinger Reach\" parinktį, taip pat galite "
+"prenumeratoriams priskirti kelias esamas arba naujas žymas. Kiekviena forma "
+"automatiškai sukurs savo segmentą \"Reach\" prietaisų skydelyje, todėl bus "
+"lengva siųsti kampanijas konkrečioms auditorijoms - be to, bet kada "
+"\"Reach\" galite visiškai valdyti arba kurti papildomus segmentus."
 
-#: src/Setup/Assets.php:99
+#: src/Setup/Assets.php:138
+#, fuzzy
+msgid "Reach contacts"
+msgstr "Susisiekti su kontaktais"
+
+#: src/Setup/Assets.php:130
+#, fuzzy
+msgid "Reach form"
+msgstr "Užpildykite formą"
+
+#: frontend/blocks/subscription-block/src/edit.js:444
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:785
+#, fuzzy
+msgid "Reach form preview"
+msgstr "„Reach“ formos peržiūra"
+
+#: src/Setup/Assets.php:116
+#, fuzzy
+msgid "Reach handles the technical setup, so your emails reach inboxes."
+msgstr ""
+"„Reach“ pasirūpina techniniais nustatymais, kad jūsų el. laiškai pasiektų "
+"gavėjų pašto dėžutes."
+
+#: src/Setup/Assets.php:106
 msgid "Reach is already connected to another site."
 msgstr "Reach jau yra prijungtas prie kitos svetainės."
 
-#: src/Setup/Assets.php:164
-msgid "Reach offers a <b>free plan</b> for one year– perfect for getting started. Paid plans are based on how many unique contacts you aim to reach and how many emails you send monthly. As your audience grows, you can upgrade to a plan that fits your needs. Reach does not limit your contact list, so you don't need to worry about lost data and can consistently grow your audience."
-msgstr "Reach siūlo <b>nemokamą planą</b> vieneriems metams – puikiai tinkantį pradžiai. Mokami planai priklauso nuo to, kiek unikalių kontaktų nori pasiekti ir kiek el. laiškų kas mėnesį siunti. Augant auditorijai, galėsi pereiti prie tavo poreikius atitinkančio plano. Reach neriboja tavo kontaktų sąrašo, todėl nereikės nerimauti dėl prarastų duomenų ir galėsi nuosekliai auginti auditoriją."
+#: src/Integrations/Elementor/ElementorIntegration.php:124
+#, fuzzy
+msgid "Reach is not Connected"
+msgstr "„Reach“ nėra prijungtas"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:116
-#: src/Setup/Assets.php:186
+#: src/Setup/Assets.php:203
+#| msgid ""
+#| "Reach offers a free plan for one year– perfect for getting started. Paid "
+#| "plans are based on how many unique contacts you aim to reach and how many "
+#| "emails you send monthly. As your audience grows, you can upgrade to a "
+#| "plan that fits your needs. Reach does not limit your contact list, so you "
+#| "don't need to worry about lost data and can consistently grow your "
+#| "audience."
+msgid ""
+"Reach offers a <b>free plan</b> for one year– perfect for getting started. "
+"Paid plans are based on how many unique contacts you aim to reach and how "
+"many emails you send monthly. As your audience grows, you can upgrade to a "
+"plan that fits your needs. Reach does not limit your contact list, so you "
+"don't need to worry about lost data and can consistently grow your audience."
+msgstr ""
+"Reach siūlo <b>nemokamą planą</b> vieneriems metams – puikiai tinkantį "
+"pradžiai. Mokami planai priklauso nuo to, kiek unikalių kontaktų nori "
+"pasiekti ir kiek el. laiškų kas mėnesį siunti. Augant auditorijai, galėsi "
+"pereiti prie tavo poreikius atitinkančio plano. Reach neriboja tavo kontaktų "
+"sąrašo, todėl nereikės nerimauti dėl prarastų duomenų ir galėsi nuosekliai "
+"auginti auditoriją."
+
+#: src/Setup/Assets.php:132
+#, fuzzy
+msgid "Reach popup"
+msgstr "Iššokantis langas „Reach“"
+
+#: frontend/blocks/subscription-block/src/index.js:9
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:1021
+#, fuzzy
+msgid "Reach Subscription Form"
+msgstr "Pasiekti prenumeratos forma"
+
+#: src/Setup/Assets.php:139
+#, fuzzy
+msgid "Ready to sync"
+msgstr "Pasirengta sinchronizuoti"
+
+#: src/Setup/Assets.php:126
+#, fuzzy
+msgid "Recover abandoned carts and follow up after purchases automatically."
+msgstr ""
+"Automatiškai atgaukite paliktus pirkinių krepšelius ir automatiškai siųskite "
+"priminimus po pirkimo."
+
+#: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:215
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:321
+#, fuzzy
+msgid "Refresh"
+msgstr "Atnaujinti"
+
+#: src/Integrations/Elementor/ElementorIntegration.php:131
+#: src/Setup/Assets.php:225
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:103
 #: frontend/dist/blocks/subscription.js:1
 #: frontend/dist/blocks/subscription.js:209
@@ -847,17 +1347,22 @@ msgstr "Reach siūlo <b>nemokamą planą</b> vieneriems metams – puikiai tinka
 msgid "Refresh forms"
 msgstr "Atnaujinti formas"
 
-#: src/Setup/Assets.php:129
+#: src/Setup/Assets.php:168
 msgid "Remaining"
 msgstr "Likę"
 
-#: src/Setup/Assets.php:117
+#: src/Setup/Assets.php:334
+#, fuzzy
+msgid "Resync"
+msgstr "Pakartotinis sinchronizavimas"
+
+#: src/Setup/Assets.php:156
 #, fuzzy
 msgid "Review domain"
 msgstr "Apžvalgos sritis"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:121
-#: src/Setup/Assets.php:183
+#: src/Integrations/Elementor/ElementorIntegration.php:136
+#: src/Setup/Assets.php:222
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:138
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:139
 #: frontend/dist/blocks/subscription.js:1
@@ -867,13 +1372,18 @@ msgstr "Apžvalgos sritis"
 msgid "Search a template"
 msgstr "Ieškoti šablono"
 
-#: src/Setup/Assets.php:125
+#: src/Setup/Assets.php:317
+#, fuzzy
+msgid "Seasonal"
+msgstr "Sezoninis"
+
+#: src/Setup/Assets.php:164
 #, fuzzy
 msgid "Segments"
 msgstr "Segmentai"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:114
-#: src/Setup/Assets.php:181
+#: src/Integrations/Elementor/ElementorIntegration.php:129
+#: src/Setup/Assets.php:220
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:114
 #: frontend/blocks/subscription-block/src/Components/SelectFormModal.js:185
 #: frontend/dist/blocks/subscription.js:1
@@ -883,71 +1393,111 @@ msgstr "Segmentai"
 msgid "Select a form"
 msgstr "Pasirinkite formą"
 
-#: src/Setup/Assets.php:180
+#: src/Setup/Assets.php:219
 msgid "Select page"
 msgstr "Pasirink puslapį"
 
-#: src/Setup/Assets.php:192
+#: src/Setup/Assets.php:231
 #, fuzzy
 msgid "Select page for your form"
 msgstr "Pasirinkite puslapį, kuriame bus rodoma jūsų forma"
 
+#: src/Setup/Assets.php:122
+#, fuzzy
+msgid "Sell more with WooCommerce"
+msgstr "Parduokite daugiau naudodamiesi „WooCommerce“"
+
 #: src/Admin/Notices/ConnectionNotice.php:96
 #, fuzzy
-msgid "Send newsletters with professionally designed templates, automate campaigns, and build AI-powered segments. With Hostinger Reach, growing your audience is easy."
-msgstr "Siųskite naujienlaiškius naudodami profesionaliai sukurtus šablonus, automatizuokite kampanijas ir kurkite dirbtinio intelekto valdomus segmentus. Su \"Hostinger Reach\" didinti auditoriją paprasta."
+msgid ""
+"Send newsletters with professionally designed templates, automate campaigns, "
+"and build AI-powered segments. With Hostinger Reach, growing your audience "
+"is easy."
+msgstr ""
+"Siųskite naujienlaiškius naudodami profesionaliai sukurtus šablonus, "
+"automatizuokite kampanijas ir kurkite dirbtinio intelekto valdomus segmentus."
+" Su \"Hostinger Reach\" didinti auditoriją paprasta."
 
-#: src/Setup/Assets.php:128
-#: src/Setup/Assets.php:131
+#: src/Setup/Assets.php:167 src/Setup/Assets.php:170
 msgid "Sent"
 msgstr "Išsiųsta"
 
-#: src/Setup/Assets.php:279
+#: src/Setup/Assets.php:332
 #, fuzzy
 msgid "Set up WooCommerce"
 msgstr "Nustatykite \"WooCommerce"
 
-#: src/Setup/Assets.php:139
-#: frontend/blocks/subscription-block/src/edit.js:279
+#: src/Setup/Assets.php:178 frontend/blocks/subscription-block/src/edit.js:279
 #: frontend/dist/blocks/subscription.js:1
-#: frontend/dist/blocks/subscription.js:615
+#: frontend/dist/blocks/subscription.js:620
 msgid "Settings"
 msgstr "Nustatymai"
 
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:149
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:158
 msgid "Show Name"
 msgstr "Rodyti vardą"
 
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:162
+#: frontend/blocks/subscription-block/src/edit.js:411
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:752
+#, fuzzy
+msgid "Show Name Field?"
+msgstr "Rodyti vardo lauką?"
+
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:171
 msgid "Show Surname"
 msgstr "Rodyti pavardę"
 
-#: src/Setup/Assets.php:284
+#: frontend/blocks/subscription-block/src/edit.js:419
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:760
 #, fuzzy
-msgid "So how do you want to collect and sync contacts from your site to Reach?"
-msgstr "Taigi, kaip norite surinkti ir sinchronizuoti kontaktus iš savo svetainės su „Reach“?"
+msgid "Show Surname Field?"
+msgstr "Rodyti pavardės lauką?"
 
-#: src/Setup/Assets.php:96
+#: src/Setup/Assets.php:133
+#, fuzzy
+msgid "Shows on exit"
+msgstr "Rodoma išeinant"
+
+#: src/Setup/Assets.php:131
+#, fuzzy
+msgid "Signup form"
+msgstr "Registracijos forma"
+
+#: src/Setup/Assets.php:343
+#, fuzzy
+msgid ""
+"So how do you want to collect and sync contacts from your site to Reach?"
+msgstr ""
+"Taigi, kaip norite surinkti ir sinchronizuoti kontaktus iš savo svetainės su "
+"„Reach“?"
+
+#: src/Setup/Assets.php:103
 msgid "Something went wrong"
 msgstr "Kažkas ne taip"
 
-#: src/Api/Handlers/ApiHandler.php:36
-#: src/Blocks/SubscriptionFormBlock.php:51
+#: src/Api/Handlers/ApiHandler.php:36 src/Blocks/SubscriptionFormBlock.php:51
 msgid "Something went wrong. Please try again."
 msgstr "Kažkas ne taip. Pabandyk dar kartą."
 
-#: src/Setup/Assets.php:212
-#: src/Setup/Assets.php:266
+#: src/Admin/Menus.php:79
+#, fuzzy
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Atsiprašome, jums neleidžiama patekti į šį puslapį."
+
+#: src/Setup/Assets.php:251 src/Setup/Assets.php:319
 msgid "Status"
 msgstr "Būsena"
 
-#: src/Setup/Assets.php:265
+#: src/Setup/Assets.php:318
 #, fuzzy
 msgid "Store Events"
 msgstr "Parduotuvės įvykiai"
 
 #: src/Blocks/SubscriptionFormBlock.php:156
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:223
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:248
+#: src/Setup/Assets.php:136
 msgid "Subscribe"
 msgstr "Prenumeruoti"
 
@@ -955,11 +1505,11 @@ msgstr "Prenumeruoti"
 msgid "Subscribe to our Newsletter"
 msgstr "Prenumeruok mūsų naujienlaiškį"
 
-#: src/Integrations/WooCommerce/WooCommerceIntegration.php:73
+#: src/Integrations/WooCommerce/WooCommerceIntegration.php:83
 msgid "Subscribe to our newsletter"
 msgstr "Prenumeruok mūsų naujienlaiškį"
 
-#: src/Setup/Assets.php:133
+#: src/Setup/Assets.php:172
 msgid "Subscribers"
 msgstr "Prenumeratoriai"
 
@@ -968,7 +1518,8 @@ msgstr "Prenumeratoriai"
 msgid "Subscription form is not available at the moment"
 msgstr "Prenumeratos forma šiuo metu nepasiekiama"
 
-#: src/Setup/Assets.php:234
+#: src/Setup/Assets.php:273
+#| msgid "View supported plugins"
 msgid "Supported plugins"
 msgstr "Peržiūrėti palaikomus įskiepius"
 
@@ -977,33 +1528,65 @@ msgid "Sure Forms"
 msgstr "Sure Forms"
 
 #: src/Blocks/SubscriptionFormBlock.php:148
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:215
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:240
 msgid "Surname"
 msgstr "Pavardė"
 
-#: src/Setup/Assets.php:206
+#: src/Setup/Assets.php:245
 msgid "Sync"
 msgstr "Sinchronizavimas"
+
+#: src/Setup/Assets.php:333
+#, fuzzy
+msgid "Sync products to Reach"
+msgstr "Sinchronizuoti produktus su „Reach“"
+
+#: src/Setup/Assets.php:337
+#, fuzzy
+msgid "Synced on {date}"
+msgstr "Sinchronizuota {date}"
+
+#: src/Setup/Assets.php:140 src/Setup/Assets.php:336
+#, fuzzy
+msgid "Syncing…"
+msgstr "Sinchronizuojama…"
+
+#: frontend/blocks/subscription-block/src/edit.js:364
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:705
+#, fuzzy
+msgid "Tags"
+msgstr "Žymos"
 
 #: src/Blocks/SubscriptionFormBlock.php:50
 msgid "Thanks for subscribing."
 msgstr "Ačiū už prenumeratą."
 
-#: src/Setup/Assets.php:256
+#: src/Setup/Assets.php:295
 #, fuzzy
+#| msgid "The selected contacts are being synced to Reach."
 msgid "The selected contacts are being imported to Reach."
 msgstr "Pasirinkti kontaktai sinchronizuojami su Reach."
 
 #: src/Integrations/Integration.php:178
-msgid "This form has not an email field. Create an email field in the form to allow it to be synced with Reach"
-msgstr "Šioje formoje nėra el. pašto lauko. Sukurk el. pašto lauką formoje, kad ją būtų galima sinchronizuoti su Reach"
+msgid ""
+"This form has not an email field. Create an email field in the form to allow "
+"it to be synced with Reach"
+msgstr ""
+"Šioje formoje nėra el. pašto lauko. Sukurk el. pašto lauką formoje, kad ją "
+"būtų galima sinchronizuoti su Reach"
 
-#: src/Setup/Assets.php:280
+#: src/Setup/Assets.php:339
 #, fuzzy
-msgid "This form is a Reach native form inserted directly in your page. For disabling it remove the Form directly from the page using the editor."
-msgstr "Ši forma yra \"Reach\" gimtoji forma, įterpta tiesiai į jūsų puslapį. Norėdami ją išjungti, pašalinkite formą tiesiogiai iš puslapio naudodami redaktorių."
+msgid ""
+"This form is a Reach native form inserted directly in your page. For "
+"disabling it remove the Form directly from the page using the editor."
+msgstr ""
+"Ši forma yra \"Reach\" gimtoji forma, įterpta tiesiai į jūsų puslapį. "
+"Norėdami ją išjungti, pašalinkite formą tiesiogiai iš puslapio naudodami "
+"redaktorių."
 
-#: src/Setup/Assets.php:122
+#: src/Setup/Assets.php:161
 msgid "This month"
 msgstr "Šį mėnesį"
 
@@ -1013,116 +1596,170 @@ msgstr "Šį mėnesį"
 msgid "Thrive Leads"
 msgstr "\"Thrive Leads"
 
-#: src/Setup/Assets.php:136
+#: src/Setup/Assets.php:175
 msgid "Total subscribers"
 msgstr "Viso prenumeratorių"
 
-#: src/Setup/Assets.php:272
+#: src/Setup/Assets.php:114
 #, fuzzy
-msgid "Tracks abandoned carts so you can trigger email automations in Reach when enabled."
-msgstr "Stebi apleistus krepšelius, kad galėtumėte įjungti el. pašto automatizavimą \"Reach\", kai tai įjungta."
+msgid "Track opens and clicks and use campaign insights to improve every send."
+msgstr ""
+"Stebėkite atidarymus ir paspaudimus bei naudokitės kampanijos statistika, "
+"kad patobulintumėte kiekvieną išsiuntimą."
 
-#: src/Setup/Assets.php:270
+#: src/Setup/Assets.php:325
 #, fuzzy
-msgid "Tracks purchases so you can trigger email automations in Reach when enabled."
-msgstr "Stebi pirkimus, kad galėtumėte įjungti el. pašto automatizavimo funkciją \"Reach\", kai ji įjungta."
+msgid ""
+"Tracks abandoned carts so you can trigger email automations in Reach when "
+"enabled."
+msgstr ""
+"Stebi apleistus krepšelius, kad galėtumėte įjungti el. pašto automatizavimą "
+"\"Reach\", kai tai įjungta."
 
-#: src/Setup/Assets.php:135
+#: src/Setup/Assets.php:323
+#, fuzzy
+msgid ""
+"Tracks purchases so you can trigger email automations in Reach when enabled."
+msgstr ""
+"Stebi pirkimus, kad galėtumėte įjungti el. pašto automatizavimo funkciją "
+"\"Reach\", kai ji įjungta."
+
+#: src/Setup/Assets.php:129
+#, fuzzy
+msgid "Type / to choose a block"
+msgstr "Įveskite /, kad pasirinkite bloką"
+
+#: src/Setup/Assets.php:113
+#, fuzzy
+msgid "Understand what performs"
+msgstr "Suprasti, kas veikia"
+
+#: src/Setup/Assets.php:174
 msgid "Unsubscribes"
 msgstr "Prenumeratos atsisakymai"
 
-#: src/Setup/Assets.php:126
+#: src/Setup/Assets.php:345
+#, fuzzy
+msgid "Update available"
+msgstr "Galimas atnaujinimas"
+
+#: src/Setup/Assets.php:347
+#, fuzzy
+msgid "Update Plugin"
+msgstr "Atnaujinti įskiepį"
+
+#: src/Setup/Assets.php:165
 msgid "Upgrade"
 msgstr "Pakeisti"
 
-#: src/Setup/Assets.php:260
+#: src/Setup/Assets.php:299
 #, fuzzy
 msgid "Upload as CSV"
 msgstr "Įkelti kaip CSV"
 
-#: src/Setup/Assets.php:178
+#: src/Setup/Assets.php:217
 msgid "usage statistics"
 msgstr "naudojimo statistika"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:111
+#: src/Integrations/Elementor/ElementorIntegration.php:126
 #, fuzzy
 msgid "Use classic Reach block"
 msgstr "Naudokite klasikinį „Reach“ bloką"
 
-#: src/Integrations/Elementor/ElementorIntegration.php:110
-#: frontend/blocks/subscription-block/src/edit.js:323
+#: frontend/blocks/subscription-block/src/edit.js:358
 #: frontend/dist/blocks/subscription.js:1
-#: frontend/dist/blocks/subscription.js:659
+#: frontend/dist/blocks/subscription.js:699
+#, fuzzy
+msgid "Use classic Reach Form"
+msgstr "Naudokite klasikinę „Reach Form“ formą"
+
+#: src/Integrations/Elementor/ElementorIntegration.php:125
+#: frontend/blocks/subscription-block/src/edit.js:338
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:679
 #, fuzzy
 msgid "Use Form builder template"
 msgstr "Naudokite formų kūrimo šabloną"
 
-#: src/Setup/Assets.php:282
+#: src/Setup/Assets.php:341
 #, fuzzy
 msgid "View contacts"
 msgstr "Peržiūrėti kontaktus"
 
-#: src/Setup/Assets.php:215
+#: src/Setup/Assets.php:254
 msgid "View form"
 msgstr "Peržiūrėti formą"
 
-#: src/Setup/Assets.php:235
+#: src/Setup/Assets.php:274
 msgid "View more supported plugins"
 msgstr "Peržiūrėti daugiau palaikomų įskiepių"
 
-#: src/Setup/Assets.php:97
+#: src/Setup/Assets.php:313
+#, fuzzy
+msgid "Welcome"
+msgstr "Sveiki atvykę"
+
+#: src/Setup/Assets.php:104
 msgid "Welcome to Reach"
 msgstr "Prisijungei prie Reach"
 
-#: src/Setup/Assets.php:173
+#: src/Setup/Assets.php:212
 #, fuzzy
 msgid "What happens if the connection breaks?"
 msgstr "Kas nutinka, jei ryšys nutrūksta?"
 
-#: src/Setup/Assets.php:159
+#: src/Setup/Assets.php:198
 msgid "What is Hostinger Reach email marketing service?"
 msgstr "Kas yra Hostinger Reach el. pašto rinkodaros paslauga?"
 
-#: src/Setup/Assets.php:165
+#: src/Setup/Assets.php:204
 #, fuzzy
-msgid "What's the difference between Hostinger Reach and Hostinger Reach WordPress Plugin?"
-msgstr "Kuo skiriasi \"Hostinger Reach\" ir \"Hostinger Reach\" WordPress įskiepis?"
+msgid ""
+"What's the difference between Hostinger Reach and Hostinger Reach WordPress "
+"Plugin?"
+msgstr ""
+"Kuo skiriasi \"Hostinger Reach\" ir \"Hostinger Reach\" WordPress įskiepis?"
 
-#: src/Setup/Assets.php:210
+#: src/Setup/Assets.php:249
 #, fuzzy
 msgid "When syncing is off, collected Contacts will not be sent to Reach."
-msgstr "Kai sinchronizavimas išjungtas, surinkti adresatai nebus siunčiami į \"Reach\"."
+msgstr ""
+"Kai sinchronizavimas išjungtas, surinkti adresatai nebus siunčiami į "
+"\"Reach\"."
 
-#: src/Setup/Assets.php:193
+#: src/Setup/Assets.php:232
 #, fuzzy
 msgid "Will be added to the selected page"
 msgstr "Bus įtraukta į pasirinktą puslapį"
 
-#: src/Setup/Assets.php:169
+#: src/Setup/Assets.php:208
 #, fuzzy
 msgid "Will contacts be added to my email list automatically?"
 msgstr "Ar kontaktai bus automatiškai įtraukti į mano el. pašto sąrašą?"
 
-#: src/Integrations/WooCommerce/WooCommerceIntegration.php:192
+#: src/Integrations/WooCommerce/WooCommerceIntegration.php:204
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: src/Integrations/WooCommerce/WooCommerceIntegration.php:211
+#: src/Integrations/WooCommerce/WooCommerceIntegration.php:223
 msgid "WooCommerce Customers"
 msgstr "WooCommerce klientai"
 
-#: src/Setup/Assets.php:277
+#: src/Setup/Assets.php:330
 #, fuzzy
 msgid "WooCommerce Plugin Connected"
 msgstr "\"WooCommerce\" įskiepis prijungtas"
 
-#: src/Setup/Assets.php:204
+#: src/Setup/Assets.php:243
 #, fuzzy
+#| msgid "Would you like to sync contacts collected while sync was disabled?"
 msgid "Would you like to import contacts collected while sync was disabled?"
-msgstr "Ar norėtumėte sinchronizuoti kontaktus, surinktus, kai sinchronizavimas buvo išjungtas?"
+msgstr ""
+"Ar norėtumėte sinchronizuoti kontaktus, surinktus, kai sinchronizavimas buvo "
+"išjungtas?"
 
 #: src/Integrations/WPFormsLite/WpFormsLiteIntegration.php:29
-#: src/Setup/Assets.php:222
+#: src/Setup/Assets.php:261
 msgid "WP Forms Lite"
 msgstr "WP Forms Lite"
 
@@ -1136,40 +1773,109 @@ msgstr "WP Forms Lite %s"
 msgid "WS Form"
 msgstr "WS forma"
 
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:109
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:151
-#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:164
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:118
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:160
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:173
 msgid "Yes"
 msgstr "Taip"
 
-#: src/Setup/Assets.php:170
+#: src/Setup/Assets.php:209
 #, fuzzy
-msgid "Yes — new subscribers are added automatically based on your setup. Some integrations may also support importing previously collected contacts (historical data), depending on the plugin and connection flow. You’ll be able to review the available options during setup. You can manage subscriber settings like double opt-in, and adjust or organize segments directly in your Reach dashboard."
-msgstr "Taip - nauji abonentai įtraukiami automatiškai pagal jūsų nustatymus. Kai kurios integracijos taip pat gali palaikyti anksčiau surinktų kontaktų (istorinių duomenų) importavimą, priklausomai nuo įskiepio ir ryšio srauto. Galimas parinktis galėsite peržiūrėti sąrankos metu. Galite tvarkyti prenumeratorių nustatymus, pavyzdžiui, dvigubą prisijungimą, ir koreguoti ar tvarkyti segmentus tiesiogiai \"Reach\" prietaisų skydelyje."
+msgid ""
+"Yes — new subscribers are added automatically based on your setup. Some "
+"integrations may also support importing previously collected contacts "
+"(historical data), depending on the plugin and connection flow. You’ll be "
+"able to review the available options during setup. You can manage subscriber "
+"settings like double opt-in, and adjust or organize segments directly in "
+"your Reach dashboard."
+msgstr ""
+"Taip - nauji abonentai įtraukiami automatiškai pagal jūsų nustatymus. Kai "
+"kurios integracijos taip pat gali palaikyti anksčiau surinktų kontaktų "
+"(istorinių duomenų) importavimą, priklausomai nuo įskiepio ir ryšio srauto. "
+"Galimas parinktis galėsite peržiūrėti sąrankos metu. Galite tvarkyti "
+"prenumeratorių nustatymus, pavyzdžiui, dvigubą prisijungimą, ir koreguoti ar "
+"tvarkyti segmentus tiesiogiai \"Reach\" prietaisų skydelyje."
+
+#: src/Api/Handlers/IntegrationsApiHandler.php:121
+#, fuzzy
+msgid "You are not allowed to install or activate plugins"
+msgstr "Jums neleidžiama įdiegti ar aktyvuoti papildinių"
+
+#: src/Integrations/Elementor/ElementorIntegration.php:121
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:275
+#: frontend/blocks/subscription-block/src/Components/Connect.js:7
+#: frontend/blocks/subscription-block/src/edit.js:286
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:30
+#: frontend/dist/blocks/subscription.js:627
+#, fuzzy
+msgid "You are not connected to Hostinger Reach"
+msgstr "Nesate prisijungę prie \"Hostinger Reach"
+
+#: src/Integrations/Elementor/ElementorIntegration.php:122
+#: src/Integrations/Elementor/SubscriptionFormElementorWidget.php:278
+#: frontend/blocks/subscription-block/src/Components/Connect.js:10
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:33
+#, fuzzy
+msgid ""
+"You are not connected to Hostinger Reach. To gain full access to this block, "
+"you need to connect your Hostinger Reach account."
+msgstr ""
+"Nesate prisijungę prie \"Hostinger Reach\". Norėdami gauti visišką prieigą "
+"prie šio bloko, turite prisijungti prie \"Hostinger Reach\" paskyros."
 
 #. translators: %s: PHP version
-#: hostinger-reach.php:59
+#: hostinger-reach.php:60
 #, php-format
 msgid "You are running <b>%s</b> PHP version."
 msgstr "Naudoji PHP <b>%s</b> versiją."
 
-#: src/Setup/Assets.php:244
+#: src/Setup/Assets.php:283
 #, fuzzy
-msgid "You can import existing contacts into Reach now to use them for your email campaigns. New contacts will be synced automatically to Reach."
-msgstr "Dabar galite importuoti esamus kontaktus į \"Reach\" ir naudoti juos el. pašto kampanijoms. Nauji kontaktai bus automatiškai sinchronizuojami su \"Reach\"."
+msgid ""
+"You can import existing contacts into Reach now to use them for your email "
+"campaigns. New contacts will be synced automatically to Reach."
+msgstr ""
+"Dabar galite importuoti esamus kontaktus į \"Reach\" ir naudoti juos el. "
+"pašto kampanijoms. Nauji kontaktai bus automatiškai sinchronizuojami su "
+"\"Reach\"."
 
-#: src/Setup/Assets.php:249
+#: src/Setup/Assets.php:288
 #, fuzzy
-msgid "You have not selected any forms to import. Select which forms you want to import and then click on the Import button below."
-msgstr "Nepasirinkai jokių sinchronizuojamų formų. Pasirink, kurias formas nori sinchronizuoti, ir spustelėk toliau esantį mygtuką Sinchronizuoti."
+#| msgid ""
+#| "You have not selected any forms to sync. Select which forms you want to "
+#| "sync and then click on the Sync button below."
+msgid ""
+"You have not selected any forms to import. Select which forms you want to "
+"import and then click on the Import button below."
+msgstr ""
+"Nepasirinkai jokių sinchronizuojamų formų. Pasirink, kurias formas nori "
+"sinchronizuoti, ir spustelėk toliau esantį mygtuką Sinchronizuoti."
 
-#: src/Setup/Assets.php:111
+#: src/Setup/Assets.php:150
 #, fuzzy
 msgid "Your API token"
 msgstr "Jūsų API raktas"
 
-#: src/Api/Handlers/ReachApiHandler.php:36
+#: src/Setup/Assets.php:135
+#, fuzzy
+msgid "Your email"
+msgstr "Jūsų el. paštas"
+
+#: frontend/blocks/subscription-block/src/Components/Dialog.js:40
+#: frontend/dist/blocks/subscription.js:1
+#: frontend/dist/blocks/subscription.js:85
+#, fuzzy
+msgid "Your form is ready. Go to Reach to complete setup and create templates."
+msgstr ""
+"Jūsų forma paruošta. Eikite į \"Reach\", kad užbaigtumėte nustatymus ir "
+"sukurtumėte šablonus."
+
+#: src/Api/Handlers/ReachApiHandler.php:48
 #: src/Blocks/SubscriptionFormBlock.php:184
 #, fuzzy
 msgid "Your site is not connected to Reach. Connect to Reach and try again."
-msgstr "Jūsų svetainė nėra prijungta prie \"Reach\". Prisijunkite prie \"Reach\" ir bandykite dar kartą."
+msgstr ""
+"Jūsų svetainė nėra prijungta prie \"Reach\". Prisijunkite prie \"Reach\" ir "
+"bandykite dar kartą."

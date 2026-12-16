@@ -1,6 +1,12 @@
 Changelog
 =========
 
+1.8.15 (2026-12-16)
+
+- Fix: Show the minimum PHP version notice on sites running PHP below 8.1.
+- Fix: Load the Reach form script only on pages that contain a Reach form.
+- Tweak: Update translations
+
 1.8.14 (2026-12-08)
 
 - Fix: Read domain details from the Hostinger API so they stay correct after a domain change

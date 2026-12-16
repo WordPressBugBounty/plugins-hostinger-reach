@@ -40,6 +40,9 @@
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true,
             "automattic/jetpack-autoloader": true
+        },
+        "platform": {
+            "php": "8.1"
         }
     },
     "require-dev": {
@@ -59,6 +62,7 @@
         "post-update-cmd": "bash bin/cleanup-hostinger-vendor.sh"
     },
     "require": {
+        "php": ">=8.1",
         "automattic/jetpack-autoloader": "^5.0",
         "hostinger/hostinger-wp-menu-manager": "^1.2",
         "psr/container": "^2.0@dev",
