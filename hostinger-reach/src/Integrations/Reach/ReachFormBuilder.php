@@ -2,8 +2,10 @@
 
 namespace Hostinger\Reach\Integrations\Reach;
 
+use Hostinger\Reach\Api\ApiKeyManager;
 use Hostinger\Reach\Blocks\SubscriptionFormBlock;
 use Hostinger\Reach\Functions;
+use Hostinger\Reach\Repositories\PopupRepository;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -15,9 +17,13 @@ class ReachFormBuilder {
     public const SHORTCODE_NAME = 'hostinger_reach_form';
 
     protected Functions $functions;
+    private ApiKeyManager $api_key_manager;
+    private PopupRepository $popup_repository;
 
-    public function __construct( Functions $functions ) {
-        $this->functions = $functions;
+    public function __construct( Functions $functions, ApiKeyManager $api_key_manager, PopupRepository $popup_repository ) {
+        $this->functions        = $functions;
+        $this->api_key_manager  = $api_key_manager;
+        $this->popup_repository = $popup_repository;
     }
 
     public function init(): void {
@@ -48,8 +54,11 @@ class ReachFormBuilder {
         wp_localize_script(
             self::SCRIPT_HANDLE,
             'hostinger_reach_embed_data',
-            array(
-                'src' => HOSTINGER_REACH_EMBED_SCRIPT_URL,
+            array_merge(
+                array(
+                    'src' => HOSTINGER_REACH_EMBED_SCRIPT_URL,
+                ),
+                $this->get_popup_data()
             )
         );
     }
@@ -73,5 +82,19 @@ class ReachFormBuilder {
         SubscriptionFormBlock::render_block_html( array( 'formBuilderId' => $form_builder_id ) );
 
         return (string) ob_get_clean();
+    }
+
+    private function get_popup_data(): array {
+        $profile_uuid = $this->popup_repository->get_profile_uuid();
+        $popups       = $this->popup_repository->all();
+
+        if ( $profile_uuid === '' || empty( $popups ) || ! $this->api_key_manager->is_connected() ) {
+            return array();
+        }
+
+        return array(
+            'profile' => $profile_uuid,
+            'popups'  => implode( ',', wp_list_pluck( $popups, 'uuid' ) ),
+        );
     }
 }

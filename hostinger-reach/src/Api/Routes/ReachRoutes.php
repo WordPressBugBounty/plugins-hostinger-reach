@@ -193,6 +193,26 @@ class ReachRoutes extends Routes {
 
         register_rest_route(
             HOSTINGER_REACH_PLUGIN_REST_API_BASE,
+            'builder-popups',
+            array(
+                'methods'             => 'GET',
+                'callback'            => array( $this->handler, 'get_builder_popups_handler' ),
+                'permission_callback' => array( $this, 'permission_check' ),
+            )
+        );
+
+        register_rest_route(
+            HOSTINGER_REACH_PLUGIN_REST_API_BASE,
+            'builder-popups/features',
+            array(
+                'methods'             => 'GET',
+                'callback'            => array( $this->handler, 'get_popup_features_handler' ),
+                'permission_callback' => array( $this, 'permission_check' ),
+            )
+        );
+
+        register_rest_route(
+            HOSTINGER_REACH_PLUGIN_REST_API_BASE,
             'campaign-ideas',
             array(
                 'methods'             => 'GET',

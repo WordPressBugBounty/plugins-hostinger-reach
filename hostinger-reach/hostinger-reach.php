@@ -3,7 +3,7 @@
  * Plugin Name:       Hostinger Reach
  * Plugin URI:        https://hostinger.com
  * Description:       Integrate your WordPress site with Hostinger Reach.
- * Version:           1.8.15
+ * Version:           1.8.16
  * Author:            Hostinger
  * Requires PHP:      8.1
  * Requires at least: 6.3
@@ -17,6 +17,7 @@
  * @package HostingerReach
  */
 
+use Hostinger\Amplitude\AmplitudeLoader;
 use Hostinger\Reach\Setup\Activator;
 use Hostinger\WpMenuManager\Manager;
 use Hostinger\Surveys\Loader;
@@ -25,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     die;
 }
 
-define( 'HOSTINGER_REACH_PLUGIN_VERSION', '1.8.15' );
+define( 'HOSTINGER_REACH_PLUGIN_VERSION', '1.8.16' );
 define( 'HOSTINGER_REACH_DB_VERSION', '1.2.1' );
 define( 'HOSTINGER_REACH_MINIMUM_PHP_VERSION', '8.1' );
 define( 'HOSTINGER_REACH_PLUGIN_FILE', __FILE__ );
@@ -39,10 +40,6 @@ define( 'HOSTINGER_REACH_EMBED_SCRIPT_URL', 'https://cdn-reach.hostinger.com/js/
 define( 'HOSTINGER_REACH_DEFAULT_CONTACT_LIST', 'WordPress' );
 define( 'HOSTINGER_INTEGRATIONS_SUPPORTED', true );
 define( 'HOSTINGER_REACH_DEFAULT_ABANDONED_CART_THRESHOLD', 4 * HOUR_IN_SECONDS );
-
-$hostinger_dir_parts        = explode( '/', __DIR__ );
-$hostinger_server_root_path = '/' . $hostinger_dir_parts[1] . '/' . $hostinger_dir_parts[2];
-define( 'HOSTINGER_REACH_WP_TOKEN', $hostinger_server_root_path . '/.api_token' );
 
 if ( ! version_compare( phpversion(), HOSTINGER_REACH_MINIMUM_PHP_VERSION, '>=' ) ) {
     add_action(
@@ -86,6 +83,17 @@ if ( ! function_exists( 'hostinger_load_menus' ) ) {
 
 if ( ! has_action( 'plugins_loaded', 'hostinger_load_menus' ) ) {
     add_action( 'plugins_loaded', 'hostinger_load_menus' );
+}
+
+if ( ! function_exists( 'hostinger_load_amplitude' ) ) {
+    function hostinger_load_amplitude(): void {
+        $amplitude = AmplitudeLoader::getInstance();
+        $amplitude->boot();
+    }
+}
+
+if ( ! has_action( 'plugins_loaded', 'hostinger_load_amplitude' ) ) {
+    add_action( 'plugins_loaded', 'hostinger_load_amplitude' );
 }
 
 if ( ! function_exists( 'hostinger_add_surveys' ) ) {

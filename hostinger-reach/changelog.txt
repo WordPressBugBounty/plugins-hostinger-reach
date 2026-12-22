@@ -1,6 +1,11 @@
 Changelog
 =========
 
+1.8.16 (2026-12-21)
+
+- Feature: Add Reach popups to your site from the Overview screen
+- Fix: Read the hosting order token on Agency (H5G) hosting
+
 1.8.15 (2026-12-16)
 
 - Fix: Show the minimum PHP version notice on sites running PHP below 8.1.

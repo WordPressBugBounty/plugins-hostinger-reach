@@ -2,6 +2,7 @@
 
 namespace Hostinger\Reach\Providers;
 
+use Hostinger\Reach\Api\ApiKeyManager;
 use Hostinger\Reach\Container;
 use Hostinger\WpHelper\Config;
 use Hostinger\WpHelper\Constants;
@@ -27,7 +28,7 @@ class ClientProvider implements ProviderInterface {
                         Constants::HOSTINGER_REST_URI
                     ),
                     array(
-                        Config::TOKEN_HEADER  => apply_filters( 'hostinger_api_token', $container->get( Helper::class )->getApiToken() ),
+                        Config::TOKEN_HEADER  => apply_filters( 'hostinger_api_token', $container->get( ApiKeyManager::class )->get_order_token() ),
                         Config::DOMAIN_HEADER => apply_filters( 'hostinger_domain', $container->get( Helper::class )->getHostInfo() ),
                     )
                 );
@@ -42,7 +43,7 @@ class ClientProvider implements ProviderInterface {
                         HOSTINGER_REACH_PROXY_URI
                     ),
                     array(
-                        Config::TOKEN_HEADER  => apply_filters( 'hostinger_api_token', $container->get( Helper::class )->getApiToken() ),
+                        Config::TOKEN_HEADER  => apply_filters( 'hostinger_api_token', $container->get( ApiKeyManager::class )->get_order_token() ),
                         Config::DOMAIN_HEADER => apply_filters( 'hostinger_domain', $container->get( Helper::class )->getHostInfo() ),
                     )
                 );

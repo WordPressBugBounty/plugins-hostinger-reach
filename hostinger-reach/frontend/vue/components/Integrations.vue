@@ -6,6 +6,7 @@ import PluginEntriesTable from '@/components/PluginEntriesTable.vue';
 import RecommendedPlugins from '@/components/RecommendedPlugins.vue';
 import { TABS_KEYS } from '@/data/tabs';
 import { useIntegrationsStore } from '@/stores/integrationsStore';
+import { usePopupsStore } from '@/stores/popupsStore';
 import type { Form, Integration } from '@/types/models';
 import { translate } from '@/utils/translate';
 
@@ -25,11 +26,14 @@ const emit = defineEmits({
 });
 
 const integrationsStore = useIntegrationsStore();
+const popupsStore = usePopupsStore();
 
 const shouldShowTable = computed(
 	() =>
 		integrationsStore?.activeIntegrations?.filter((integration) => integration.type === TABS_KEYS.OVERVIEW_TAB_FORMS)
-			?.length > 1 || integrationsStore.hasAnyForms(TABS_KEYS.OVERVIEW_TAB_FORMS)
+			?.length > 1 ||
+		integrationsStore.hasAnyForms(TABS_KEYS.OVERVIEW_TAB_FORMS) ||
+		popupsStore.hasAddedPopups
 );
 
 const isBannerVisible = computed(() => !integrationsStore.isLoading && !shouldShowTable.value);

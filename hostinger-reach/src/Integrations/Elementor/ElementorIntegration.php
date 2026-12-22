@@ -133,7 +133,7 @@ class ElementorIntegration extends IntegrationWithForms implements IntegrationIn
                     'continue'          => __( 'Continue', 'hostinger-reach' ),
                     'noForms'           => __( 'No forms yet. Create your first form in Hostinger Reach.', 'hostinger-reach' ),
                     'loading'           => __( 'Loading…', 'hostinger-reach' ),
-                    'searchPlaceholder' => __( 'Search a template', 'hostinger-reach' ),
+                    'searchPlaceholder' => __( 'Search a form', 'hostinger-reach' ),
                     'noResults'         => __( 'No forms match your search.', 'hostinger-reach' ),
                     'emptyTitle'        => __( 'No forms yet', 'hostinger-reach' ),
                     'emptySubtitle'     => __( 'Build your first form in Hostinger Reach and add it to any page on your site.', 'hostinger-reach' ),

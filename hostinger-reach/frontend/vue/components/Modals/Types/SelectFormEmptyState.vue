@@ -1,10 +1,33 @@
 <script lang="ts" setup>
+import type { HIconUnion } from '@hostinger/hcomponents';
 import { HButton, HHyperlink, HIcon, HText } from '@hostinger/hcomponents';
 
 import { useReachUrls } from '@/composables/useReachUrls';
 import { translate } from '@/utils/translate';
 
-const emit = defineEmits<{ refresh: [] }>();
+interface Props {
+	icon?: HIconUnion;
+	title?: string;
+	subtitle?: string;
+	actionText?: string;
+	actionLink?: string;
+	hasAction?: boolean;
+	hasActionIcon?: boolean;
+	hasRefresh?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+	icon: 'ic-file-16',
+	title: undefined,
+	subtitle: undefined,
+	actionText: undefined,
+	actionLink: undefined,
+	hasAction: true,
+	hasActionIcon: true,
+	hasRefresh: true
+});
+
+const emit = defineEmits<{ refresh: []; action: [] }>();
 
 const { reachFormsLink } = useReachUrls();
 </script>
@@ -12,33 +35,36 @@ const { reachFormsLink } = useReachUrls();
 <template>
 	<div class="select-form-modal__empty">
 		<div class="select-form-modal__empty-icon">
-			<HIcon name="ic-file-16" color="neutral--800" />
+			<HIcon :name="props.icon" color="neutral--800" />
 		</div>
 
 		<div class="select-form-modal__empty-body">
 			<div class="select-form-modal__empty-text">
 				<HText as="h3" variant="heading-3" class="select-form-modal__empty-title">
-					{{ translate('hostinger_reach_select_form_modal_empty_title') }}
+					{{ props.title ?? translate('hostinger_reach_select_form_modal_empty_title') }}
 				</HText>
 				<HText as="p" variant="body-2" class="select-form-modal__empty-subtitle">
-					{{ translate('hostinger_reach_select_form_modal_empty_subtitle') }}
+					{{ props.subtitle ?? translate('hostinger_reach_select_form_modal_empty_subtitle') }}
 				</HText>
 			</div>
 
 			<div class="select-form-modal__empty-action">
 				<HHyperlink
-					:href="reachFormsLink"
+					v-if="props.hasAction"
+					:href="props.actionLink ?? reachFormsLink"
 					target="_blank"
 					variant="button-look"
-					icon-prepend="ic-plus-16"
+					:icon-prepend="props.hasActionIcon ? 'ic-plus-16' : undefined"
 					icon-append="ic-arrow-up-right-square-16"
 					icon-size="16px"
 					:button-look-props="{ variant: 'contain', color: 'neutral', size: 'small' }"
+					@click="emit('action')"
 				>
-					{{ translate('hostinger_reach_select_form_modal_empty_create') }}
+					{{ props.actionText ?? translate('hostinger_reach_select_form_modal_empty_create') }}
 				</HHyperlink>
 
 				<HButton
+					v-if="props.hasRefresh"
 					class="select-form-modal__empty-refresh"
 					variant="outline"
 					color="neutral"

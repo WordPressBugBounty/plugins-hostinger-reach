@@ -5,19 +5,24 @@ import { computed, ref } from 'vue';
 import PluginExpansion from '@/components/PluginExpansion.vue';
 import { useModal } from '@/composables';
 import { type PluginStatus } from '@/data/pluginData';
+import { usePopupsStore } from '@/stores/popupsStore';
 import { ModalName } from '@/types';
-import type { Form, Integration } from '@/types/models';
+import type { AddedPopup, Form, Integration } from '@/types/models';
 import { translate } from '@/utils/translate';
 
 interface Props {
 	integration: Integration;
 	pluginStatus: PluginStatus;
 	forms: Form[];
+	popups?: AddedPopup[];
 	initiallyExpanded: boolean;
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), {
+	popups: () => []
+});
 const { openModal } = useModal();
+const popupsStore = usePopupsStore();
 
 const emit = defineEmits<{
 	toggleFormStatus: [form: Form, status: boolean];
@@ -63,6 +68,7 @@ const showPopover = computed(
 );
 
 const activeForms = computed(() => props.forms.filter((form) => form.isActive));
+const activePopups = computed(() => props.popups.filter((popup) => !popupsStore.isPopupInactive(popup.uuid)));
 
 const canSync = computed(
 	() =>
@@ -105,9 +111,9 @@ const expandButtonAriaLabel = computed(() => {
 					{{ translate('hostinger_reach_plugin_entries_table_syncing_header') }}:
 				</span>
 				<span class="plugin-entry-row__entries-count">
-					<span>{{ activeForms.length }}</span>
+					<span>{{ activeForms.length + activePopups.length }}</span>
 					<span>{{ translate('hostinger_reach_plugin_entries_table_of') }}</span>
-					<span>{{ props.integration.forms?.length }}</span>
+					<span>{{ (props.integration.forms?.length ?? 0) + props.popups.length }}</span>
 				</span>
 			</div>
 			<div class="plugin-entry-row__cell plugin-entry-row__cell--actions">
@@ -118,6 +124,7 @@ const expandButtonAriaLabel = computed(() => {
 					background-color="neutral--0"
 					border-radius="12px"
 					:outside-click-enabled="true"
+					:inside-click-enabled="true"
 					:close-other-popovers-on-open="true"
 				>
 					<template #trigger>
@@ -164,6 +171,7 @@ const expandButtonAriaLabel = computed(() => {
 			<PluginExpansion
 				:integration="props.integration"
 				:forms="forms"
+				:popups="props.popups"
 				@toggle-form-status="handleToggleFormStatus"
 				@view-form="handleViewForm"
 				@edit-form="handleEditForm"

@@ -4,11 +4,13 @@ namespace Hostinger\Reach\Providers;
 
 use Hostinger\Reach\Api\ApiKeyManager;
 use Hostinger\Reach\Api\Handlers\IntegrationsApiHandler;
+use Hostinger\Reach\Api\Handlers\PopupsApiHandler;
 use Hostinger\Reach\Api\Handlers\ReachApiHandler;
 use Hostinger\Reach\Api\Handlers\FormsApiHandler;
 use Hostinger\Reach\Api\Handlers\StoreSyncApiHandler;
 use Hostinger\Reach\Api\Routes\FormsRoutes;
 use Hostinger\Reach\Api\Routes\IntegrationsRoutes;
+use Hostinger\Reach\Api\Routes\PopupsRoutes;
 use Hostinger\Reach\Api\Routes\ReachRoutes;
 use Hostinger\Reach\Api\Routes\StoreSyncRoutes;
 use Hostinger\Reach\Container;
@@ -35,6 +37,9 @@ class RoutesProvider implements ProviderInterface {
             ),
             StoreSyncRoutes::class    => array(
                 $container->get( StoreSyncApiHandler::class ),
+            ),
+            PopupsRoutes::class       => array(
+                $container->get( PopupsApiHandler::class ),
             ),
         );
 

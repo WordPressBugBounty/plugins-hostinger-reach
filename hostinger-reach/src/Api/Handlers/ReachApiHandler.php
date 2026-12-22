@@ -24,6 +24,9 @@ class ReachApiHandler extends ApiHandler {
     public const PROFILE_NOT_FOUND_TRANSIENT              = 'hostinger_reach_profile_not_found';
     public const CAMPAIGN_IDEAS_LIMIT                     = 3;
     public const WEBSITE_PLATFORM_TYPE                    = 'wordpress';
+    public const POPUP_TYPE                               = 'popup';
+    public const DEFAULT_POPUP_VARIANT                    = 'classic';
+    public const POPUPS_LIMIT                             = 100;
     private const CONNECTION_SUCCESS_TRANSIENT_EXPIRATION = MINUTE_IN_SECONDS;
 
     protected string $hostinger_auth_url;
@@ -325,7 +328,7 @@ class ReachApiHandler extends ApiHandler {
         $status_code = $this->get_connection_status_code();
 
         if ( $this->is_token_rejected( $status_code ) ) {
-            $this->api_key_manager->clear_token();
+            $this->api_key_manager->clear_connection();
             $this->resource_id_manager->clear_resource_id();
 
             return $this->handle_wp_error( new WP_Error( $this->get_not_connected_error_message(), 'You cannot perform this action', array( 'status' => WP_Http::FORBIDDEN ) ) );
@@ -563,6 +566,53 @@ class ReachApiHandler extends ApiHandler {
         return $this->get_profile_resource( 'settings' );
     }
 
+    public function get_popup_features_handler(): WP_REST_Response {
+        return $this->get_profile_resource( 'features' );
+    }
+
+    public function get_builder_popups_handler(): WP_REST_Response {
+        if ( ! $this->get_connection_status_handler() ) {
+            return $this->handle_wp_error( new WP_Error( $this->get_not_connected_error_message(), 'You cannot perform this action', array( 'status' => 403 ) ) );
+        }
+
+        $popups = $this->get_popups();
+
+        if ( is_wp_error( $popups ) ) {
+            return $this->handle_wp_error( $popups );
+        }
+
+        return new WP_REST_Response( array( 'data' => array( 'resources' => $popups ) ) );
+    }
+
+    public function get_popups(): WP_Error|array {
+        $response = $this->get(
+            'forms',
+            array(
+                'type'    => self::POPUP_TYPE,
+                'perPage' => self::POPUPS_LIMIT,
+            )
+        );
+
+        if ( is_wp_error( $response ) ) {
+            return $response;
+        }
+
+        $status_code = (int) wp_remote_retrieve_response_code( $response );
+
+        if ( ! $this->is_successful_status_code( $status_code ) ) {
+            return new WP_Error( 'popups_not_loaded', 'Reach popups could not be loaded', array( 'status' => $status_code ) );
+        }
+
+        $popups = array();
+        foreach ( $this->get_resources( json_decode( wp_remote_retrieve_body( $response ), true ) ) as $resource ) {
+            if ( is_array( $resource ) && ( $resource['type'] ?? '' ) === self::POPUP_TYPE ) {
+                $popups[] = $this->to_popup( $resource );
+            }
+        }
+
+        return $popups;
+    }
+
     public function get_profile_uuid(): string {
         $cached_profile_uuid = $this->get_cached_profile_uuid();
 
@@ -623,6 +673,19 @@ class ReachApiHandler extends ApiHandler {
         }
 
         return $this->handle_response( $response );
+    }
+
+    private function get_resources( mixed $body ): array {
+        $resources = is_array( $body ) ? ( $body['data']['resources'] ?? array() ) : array();
+
+        return is_array( $resources ) ? $resources : array();
+    }
+
+    private function to_popup( array $popup ): array {
+        $popup['variant']  = $popup['variant'] ?? self::DEFAULT_POPUP_VARIANT;
+        $popup['websites'] = $popup['websites'] ?? array();
+
+        return $popup;
     }
 
     private function get_cached_profile_uuid(): string {

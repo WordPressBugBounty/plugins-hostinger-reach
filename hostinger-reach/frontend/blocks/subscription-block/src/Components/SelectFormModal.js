@@ -135,8 +135,8 @@ const SelectFormModal = ({ forms, isLoading, previewImageUrl, initialSelectedId,
 									__nextHasNoMarginBottom
 									value={search}
 									onChange={setSearch}
-									placeholder={__('Search a template', 'hostinger-reach')}
-									label={__('Search a template', 'hostinger-reach')}
+									placeholder={__('Search a form', 'hostinger-reach')}
+									label={__('Search a form', 'hostinger-reach')}
 								/>
 							</div>
 

@@ -7,7 +7,9 @@ class Utils
     private static string $apiTokenFile = '';
 
     private const HPANEL_DOMAIN_URL = 'https://hpanel.hostinger.com/websites/';
+    private const HPANEL_H5G_WEBSITE_URL = 'https://hpanel.hostinger.com/h5g/website/';
     private const HOSTINGER_SITE = '.hostingersite.com';
+    private const H5G_WEBSITE_UID_PATTERN = '#/websites/([A-Za-z0-9]{9})/public_html(?:/|$)#';
 
     private static function getApiTokenPath(): void
     {
@@ -37,6 +39,26 @@ class Utils
         }
 
         return '';
+    }
+
+    /**
+     * Extract the host from a URL, also accepting URLs without a scheme
+     * (e.g. "example.com/blog"), which parse_url() treats as a path.
+     */
+    private static function extractHost(string $url): string
+    {
+        $url = trim($url);
+        if ($url === '') {
+            return '';
+        }
+
+        if (! preg_match('#^[a-z][a-z0-9+.\-]*://#i', $url) && strpos($url, '//') !== 0) {
+            $url = '//' . $url;
+        }
+
+        $host = parse_url($url, PHP_URL_HOST);
+
+        return is_string($host) ? $host : '';
     }
 
     private static function get_override_api_token(): string
@@ -134,6 +156,15 @@ class Utils
         return '';
     }
 
+    public static function getH5gWebsiteUid(string $packageDirectory = __DIR__): string
+    {
+        if (preg_match(self::H5G_WEBSITE_UID_PATTERN, $packageDirectory, $matches) !== 1) {
+            return '';
+        }
+
+        return $matches[1];
+    }
+
     // Get the host info (domain, subdomain, subdirectory)
     public function getHostInfo(): string
     {
@@ -212,13 +243,24 @@ class Utils
     }
 
     // Get Hostinger dashboard domain URL
-    public function getHpanelDomainUrl(): string
+    public function getHpanelDomainUrl(string $directory = __DIR__): string
     {
+        $h5gWebsiteUid = self::getH5gWebsiteUid($directory);
+        if ($h5gWebsiteUid !== '') {
+            return self::HPANEL_H5G_WEBSITE_URL . $h5gWebsiteUid . '/dashboard';
+        }
+
         $override   = self::get_override_site_url();
         $source_url = ! empty($override) ? $override : get_site_url();
-        $parsed_url = parse_url($source_url);
-        $host       = $parsed_url['host'];
-        $directory  = __DIR__;
+        $host       = self::extractHost($source_url);
+
+        if ($host === '' && ! empty($override)) {
+            $host = self::extractHost((string) get_site_url());
+        }
+
+        if ($host === '') {
+            return self::HPANEL_DOMAIN_URL;
+        }
 
         // Remove 'www.' if it exists in the host
         if (strpos($host, 'www.') === 0) {

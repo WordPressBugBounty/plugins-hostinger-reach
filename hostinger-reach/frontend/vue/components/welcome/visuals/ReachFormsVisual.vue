@@ -170,15 +170,6 @@ useVisualPlayback(stageElement, { play, reset, finish });
 					<span class="visual-medium">{{ translate('hostinger_reach_welcome_visual_reach_form') }}</span>
 					<span class="visual-meta">{{ translate('hostinger_reach_welcome_visual_signup_form') }}</span>
 				</div>
-				<div class="forms-visual__option">
-					<span class="visual-tile">
-						<svg class="forms-visual__logo" viewBox="0 0 16 16" aria-hidden="true">
-							<path fill="currentColor" :d="REACH_LOGO_PATH" />
-						</svg>
-					</span>
-					<span class="visual-medium">{{ translate('hostinger_reach_welcome_visual_reach_popup') }}</span>
-					<span class="visual-meta">{{ translate('hostinger_reach_welcome_visual_shows_on_exit') }}</span>
-				</div>
 			</div>
 
 			<div class="visual-surface visual-enter forms-visual__block" :class="{ 'is-on': isBlockOn }">

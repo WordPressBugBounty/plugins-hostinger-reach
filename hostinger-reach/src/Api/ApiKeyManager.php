@@ -3,7 +3,9 @@
 namespace Hostinger\Reach\Api;
 
 use Hostinger\Reach\Admin\Notices\ConnectionNotice;
+use Hostinger\Reach\Repositories\PopupRepository;
 use Hostinger\Reach\Setup\Encrypt;
+use Hostinger\WpHelper\Utils as Helper;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -14,6 +16,13 @@ class ApiKeyManager {
     public const CSRF_TRANSIENT_EXPIRATION = 500;
     public const API_KEY_NAME              = 'hostinger_reach_api_key';
     public const API_CONNECTION_TIME_NAME  = 'hostinger_reach_api_connection_time';
+    public const H5G_API_TOKEN_PATH        = '/home/.api_token';
+
+    private PopupRepository $popup_repository;
+
+    public function __construct( PopupRepository $popup_repository ) {
+        $this->popup_repository = $popup_repository;
+    }
 
     public function store_token( string $token ): bool {
         add_option( self::API_CONNECTION_TIME_NAME, time() );
@@ -35,7 +44,7 @@ class ApiKeyManager {
 
     public function validate_csrf( string $csrf ): bool {
         $transient_csrf = $this->get_csrf();
-        $order_id       = $this->get_order_id();
+        $order_id       = $this->get_order_token();
         if ( $transient_csrf && $transient_csrf === $csrf ) {
             return true;
         }
@@ -64,31 +73,41 @@ class ApiKeyManager {
         delete_transient( ConnectionNotice::NOTICE_DISMISS_TRANSIENT );
     }
 
+    public function clear_connection(): void {
+        if ( $this->is_connected() ) {
+            $this->popup_repository->clear();
+        }
+
+        $this->clear_token();
+    }
+
     public function is_connected(): bool {
         return ! empty( $this->get_token() );
     }
 
-    protected function get_order_id(): string {
-        $api_token_path = $this->get_api_token_path();
-        if ( file_exists( $api_token_path ) ) {
-            $order_id = trim( file_get_contents( $api_token_path ) );
+    public function get_order_token(): string {
+        $token = trim( $this->get_helper_api_token() );
+
+        if ( $token !== '' ) {
+            return $token;
         }
 
-        if ( ! empty( $order_id ) ) {
-            return $order_id;
-        }
-
-        return '';
+        return $this->read_token_file( $this->get_fallback_token_path() );
     }
 
-    private function get_api_token_path(): string {
-        $hostinger_parts = explode( '/', __DIR__ );
-        if ( count( $hostinger_parts ) >= 3 ) {
-            $hostinger_root = '/' . $hostinger_parts[1] . '/' . $hostinger_parts[2];
+    protected function get_helper_api_token(): string {
+        return Helper::getApiToken();
+    }
 
-            return $hostinger_root . '/.api_token';
+    protected function get_fallback_token_path(): string {
+        return self::H5G_API_TOKEN_PATH;
+    }
+
+    private function read_token_file( string $path ): string {
+        if ( ! @is_readable( $path ) ) {
+            return '';
         }
 
-        return '';
+        return trim( (string) file_get_contents( $path ) );
     }
 }

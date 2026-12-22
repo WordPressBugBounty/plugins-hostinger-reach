@@ -22,6 +22,7 @@ import { reachRepo } from '@/data/repositories/reachRepo';
 import { TABS_KEYS } from '@/data/tabs';
 import { useBuilderFormsStore } from '@/stores/builderFormsStore';
 import { useIntegrationsStore } from '@/stores/integrationsStore';
+import { usePopupsStore } from '@/stores/popupsStore';
 import type { Integration } from '@/types';
 import { ModalName } from '@/types';
 import type { Form } from '@/types/models';
@@ -41,6 +42,7 @@ const { showError } = useToast();
 const { openModal } = useModal();
 const integrationsStore = useIntegrationsStore();
 const builderFormsStore = useBuilderFormsStore();
+const popupsStore = usePopupsStore();
 
 const actionButtons = computed(() => [
 	{
@@ -241,7 +243,8 @@ const handleEditForm = (form: Form) => {
 const hasFormsOrActiveIntegrations = computed(
 	() =>
 		integrationsStore?.activeIntegrations?.filter((integration) => integration.type === 'forms')?.length > 1 ||
-		integrationsStore?.hasAnyForms('forms')
+		integrationsStore?.hasAnyForms('forms') ||
+		popupsStore.hasAddedPopups
 );
 
 const maybeOpenAddFormModal = () => {
@@ -259,10 +262,19 @@ const maybeShowConnectionSuccessModal = async () => {
 	}
 };
 
+const loadPopups = async () => {
+	await popupsStore.loadAddedPopups();
+
+	if (popupsStore.hasAddedPopups) {
+		popupsStore.loadPopupStatuses();
+	}
+};
+
 onMounted(() => {
 	loadOverviewData();
 	integrationsStore.loadIntegrations();
 	builderFormsStore.loadForms();
+	loadPopups();
 	maybeOpenAddFormModal();
 	maybeShowConnectionSuccessModal();
 });
@@ -294,7 +306,9 @@ const isAutomation = (form: Form): boolean => form?.formId?.includes('.') ?? fal
 const shouldShowConnect = computed(
 	() =>
 		integrationsStore?.activeIntegrations?.filter((integration) => integration.type === TABS_KEYS.OVERVIEW_TAB_FORMS)
-			?.length > 1 || integrationsStore.hasAnyForms(TABS_KEYS.OVERVIEW_TAB_FORMS)
+			?.length > 1 ||
+		integrationsStore.hasAnyForms(TABS_KEYS.OVERVIEW_TAB_FORMS) ||
+		popupsStore.hasAddedPopups
 );
 </script>
 

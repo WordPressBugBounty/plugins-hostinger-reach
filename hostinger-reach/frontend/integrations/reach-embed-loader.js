@@ -1,5 +1,6 @@
 (function () {
 	const selector = '[data-reach-form]';
+	const { src, profile, popups } = window.hostinger_reach_embed_data;
 
 	function containsForm(node) {
 		return (
@@ -9,17 +10,23 @@
 	}
 
 	function loadEmbed() {
-		if (window.__reachEmbed) {
+		if (window.__reachEmbed && !profile) {
 			return;
 		}
 
 		const script = document.createElement('script');
-		script.src = window.hostinger_reach_embed_data.src;
+		script.src = src;
+
+		if (profile) {
+			script.dataset.reachProfile = profile;
+			script.dataset.reachPopups = popups;
+		}
+
 		document.body.appendChild(script);
 	}
 
 	function start() {
-		if (document.querySelector(selector)) {
+		if (profile || document.querySelector(selector)) {
 			loadEmbed();
 			return;
 		}

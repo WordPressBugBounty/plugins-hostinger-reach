@@ -3,14 +3,16 @@ import { computed } from 'vue';
 
 import PluginEntry from '@/components/PluginEntry.vue';
 import PluginEntrySkeleton from '@/components/skeletons/PluginEntrySkeleton.vue';
-import { PLUGIN_STATUSES, type PluginStatus } from '@/data/pluginData';
-import type { Form, Integration } from '@/types/models';
+import { HOSTINGER_REACH_ID, PLUGIN_STATUSES, type PluginStatus } from '@/data/pluginData';
+import { usePopupsStore } from '@/stores/popupsStore';
+import type { AddedPopup, Form, Integration } from '@/types/models';
 import { translate } from '@/utils/translate';
 
 interface PluginEntryData {
 	integration: Integration;
 	status: PluginStatus;
 	forms: Form[];
+	popups: AddedPopup[];
 }
 
 interface Props {
@@ -34,6 +36,8 @@ const emit = defineEmits<{
 
 const SKELETON_COUNT = 3;
 
+const popupsStore = usePopupsStore();
+
 const pluginEntries = computed((): PluginEntryData[] => {
 	if (props.isLoading) return [];
 
@@ -45,7 +49,8 @@ const pluginEntries = computed((): PluginEntryData[] => {
 			return {
 				integration,
 				status: integration.isActive ? PLUGIN_STATUSES.ACTIVE : PLUGIN_STATUSES.INACTIVE,
-				forms
+				forms,
+				popups: integration.id === HOSTINGER_REACH_ID ? popupsStore.addedPopups : []
 			} as PluginEntryData;
 		})
 		.filter((pluginEntry) => pluginEntry.status === PLUGIN_STATUSES.ACTIVE);
@@ -84,6 +89,7 @@ const pluginEntries = computed((): PluginEntryData[] => {
 					:integration="pluginEntry.integration"
 					:plugin-status="pluginEntry.status"
 					:forms="pluginEntry.forms"
+					:popups="pluginEntry.popups"
 					:class="{
 						'plugin-entries-table__entry-row--with-spacing':
 							pluginEntries.length > 1 && index !== pluginEntries.length - 1

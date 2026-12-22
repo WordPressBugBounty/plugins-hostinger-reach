@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'hostinger/hostinger-reach',
-        'pretty_version' => 'dev-29e8f4dae5bc7e8c75c2f8ad5afa7b8443169722',
-        'version' => 'dev-29e8f4dae5bc7e8c75c2f8ad5afa7b8443169722',
-        'reference' => '29e8f4dae5bc7e8c75c2f8ad5afa7b8443169722',
+        'pretty_version' => 'dev-1e0e006fe0ca424f36e7d65e28983b8ce475b1fa',
+        'version' => 'dev-1e0e006fe0ca424f36e7d65e28983b8ce475b1fa',
+        'reference' => '1e0e006fe0ca424f36e7d65e28983b8ce475b1fa',
         'type' => 'plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'hostinger/hostinger-reach' => array(
-            'pretty_version' => 'dev-29e8f4dae5bc7e8c75c2f8ad5afa7b8443169722',
-            'version' => 'dev-29e8f4dae5bc7e8c75c2f8ad5afa7b8443169722',
-            'reference' => '29e8f4dae5bc7e8c75c2f8ad5afa7b8443169722',
+            'pretty_version' => 'dev-1e0e006fe0ca424f36e7d65e28983b8ce475b1fa',
+            'version' => 'dev-1e0e006fe0ca424f36e7d65e28983b8ce475b1fa',
+            'reference' => '1e0e006fe0ca424f36e7d65e28983b8ce475b1fa',
             'type' => 'plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -38,9 +38,9 @@
             'dev_requirement' => false,
         ),
         'hostinger/hostinger-wp-helper' => array(
-            'pretty_version' => '1.0.25',
-            'version' => '1.0.25.0',
-            'reference' => '5ec8689d2047034ae823716950d39caa28ceffbe',
+            'pretty_version' => '1.0.29',
+            'version' => '1.0.29.0',
+            'reference' => '624a09927cd3637dd0cf016b08b4949ac83bc90f',
             'type' => 'library',
             'install_path' => __DIR__ . '/../hostinger/hostinger-wp-helper',
             'aliases' => array(),

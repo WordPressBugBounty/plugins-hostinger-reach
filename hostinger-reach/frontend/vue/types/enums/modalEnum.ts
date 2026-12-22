@@ -7,4 +7,5 @@ export enum ModalName {
 	SYNC_CONTACTS_MODAL = "SyncContactsModal",
 	REACH_API_KEY_MODAL = "ReachApiKeyModal",
 	CONNECTION_SUCCESS_MODAL = "ConnectionSuccessModal",
+	POPUP_ADDED_MODAL = "PopupAddedModal",
 }

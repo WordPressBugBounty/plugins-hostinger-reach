@@ -1,9 +1,13 @@
 import { computed } from 'vue';
 
 import { useGeneralDataStore } from '@/stores/generalDataStore';
+import { usePopupsStore } from '@/stores/popupsStore';
+
+const REACH_POPUPS_MIN_PLAN = 1000;
 
 export const useReachUrls = () => {
 	const generalStore = useGeneralDataStore();
+	const popupsStore = usePopupsStore();
 
 	const reachBaseDomain = computed(() => (generalStore.isStaging ? 'reach.hostinger.dev' : 'reach.hostinger.com'));
 	const hpanelBaseDomain = computed(() => (generalStore.isStaging ? 'hpanel.hostinger.dev' : 'hpanel.hostinger.com'));
@@ -25,12 +29,24 @@ export const useReachUrls = () => {
 	};
 
 	const getReachCampaignIdeaLink = (ideaUuid: string) => buildReachRouteLink('campaign-ideas', { ideaUuid });
+	const getReachPopupLink = (popupUuid: string) => {
+		const profileUuid = popupsStore.addedPopups.find((popup) => popup.uuid === popupUuid)?.profileUuid;
+
+		return buildReachRouteLink('form-publish', { routeId: popupUuid, ...(profileUuid && { profileId: profileUuid }) });
+	};
+
+	const reachUpgradeLink = computed(() =>
+		resourceId.value
+			? `https://${hpanelBaseDomain.value}/reach?resourceId=${resourceId.value}&domain=${generalStore.domain}`
+			: `https://${hpanelBaseDomain.value}/reach`
+	);
 
 	return {
-		reachUpgradeLink: computed(() =>
+		reachUpgradeLink,
+		reachPlanUpgradeLink: computed(() =>
 			resourceId.value
-				? `https://${hpanelBaseDomain.value}/reach?resourceId=${resourceId.value}&domain=${generalStore.domain}`
-				: `https://${hpanelBaseDomain.value}/reach`
+				? `${reachUpgradeLink.value}&minPlan=${REACH_POPUPS_MIN_PLAN}`
+				: buildReachRouteLink('settings-your-plan')
 		),
 		reachYourPlanLink: computed(() =>
 			resourceId.value
@@ -91,6 +107,7 @@ export const useReachUrls = () => {
 		reachCampaignHubLink: computed(() => buildReachRouteLink('campaign-hub')),
 		reachBrandSettingsLink: computed(() => buildReachRouteLink('settings-brand')),
 		getReachCampaignIdeaLink,
+		getReachPopupLink,
 		reachBaseDomain,
 		hpanelBaseDomain
 	};

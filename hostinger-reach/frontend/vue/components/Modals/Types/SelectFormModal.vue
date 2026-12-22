@@ -1,10 +1,20 @@
 <script lang="ts" setup>
-import { HButton, HHyperlink, HIcon, HIconButton, HInput, HSkeletonLoader, HText } from '@hostinger/hcomponents';
+import {
+	HButton,
+	HHyperlink,
+	HIcon,
+	HIconButton,
+	HInput,
+	HSegmentedControl,
+	HSkeletonLoader,
+	HText
+} from '@hostinger/hcomponents';
 import { storeToRefs } from 'pinia';
 import { computed, onMounted, ref, watch } from 'vue';
 
 import BaseModal from '@/components/Modals/Base/BaseModal.vue';
 import SelectFormEmptyState from '@/components/Modals/Types/SelectFormEmptyState.vue';
+import SelectPopupPanel from '@/components/Modals/Types/SelectPopupPanel.vue';
 import { useModal } from '@/composables';
 import { useReachUrls } from '@/composables/useReachUrls';
 import { useBuilderFormsStore } from '@/stores';
@@ -25,6 +35,22 @@ const EMBED_SCRIPT_URL = hostinger_reach_reach_data.embed_script_url;
 const builderFormsStore = useBuilderFormsStore();
 const { forms, isLoading, isLoaded } = storeToRefs(builderFormsStore);
 const { previewImageUrl } = builderFormsStore;
+
+const FormTab = {
+	EMBEDDED: 'embedded',
+	POPUP: 'popup'
+} as const;
+
+const tabs = [
+	{ id: FormTab.EMBEDDED, label: translate('hostinger_reach_select_form_modal_tab_embedded') },
+	{ id: FormTab.POPUP, label: translate('hostinger_reach_select_form_modal_tab_popup') }
+];
+
+const activeTab = ref<string>(FormTab.EMBEDDED);
+const isPopupTab = computed(() => activeTab.value === FormTab.POPUP);
+const subtitle = computed(() =>
+	translate(isPopupTab.value ? 'hostinger_reach_select_popup_subtitle' : 'hostinger_reach_select_form_modal_subtitle')
+);
 
 const selectedFormId = ref('');
 const searchQuery = ref('');
@@ -115,13 +141,21 @@ onMounted(loadForms);
 </script>
 
 <template>
-	<BaseModal
-		title-alignment="left"
-		:title="translate('hostinger_reach_select_form_modal_title')"
-		:subtitle="translate('hostinger_reach_select_form_modal_subtitle')"
-	>
+	<BaseModal title-alignment="left" :title="translate('hostinger_reach_select_form_modal_title')" :subtitle="subtitle">
 		<div class="select-form-modal">
+			<div class="select-form-modal__tabs">
+				<HSegmentedControl
+					v-model="activeTab"
+					:segments="tabs"
+					:aria-label="translate('hostinger_reach_select_form_modal_title')"
+					:remove-bottom-padding="true"
+				/>
+			</div>
+
+			<SelectPopupPanel v-if="isPopupTab" />
+
 			<div
+				v-else
 				class="select-form-modal__content"
 				:class="{
 					'select-form-modal__content--empty': isEmpty,
@@ -203,7 +237,7 @@ onMounted(loadForms);
 				<SelectFormEmptyState v-else @refresh="handleRefresh" />
 			</div>
 
-			<div v-if="showFooter" class="select-form-modal__footer">
+			<div v-if="!isPopupTab && showFooter" class="select-form-modal__footer">
 				<div class="select-form-modal__footer-start">
 					<HHyperlink
 						class="select-form-modal__footer-create"
@@ -254,6 +288,12 @@ onMounted(loadForms);
 
 .select-form-modal {
 	border-top: 1px solid var(--neutral--200);
+
+	&__tabs {
+		box-sizing: border-box;
+		width: 50%;
+		padding: 16px 24px 0;
+	}
 
 	&__content {
 		padding: 24px;
@@ -404,7 +444,15 @@ onMounted(loadForms);
 		border: 1px solid var(--neutral--300) !important;
 	}
 
+	&__footer-refresh {
+		--h-circle-loader-size-small: 16px;
+	}
+
 	@media (max-width: 768px) {
+		&__tabs {
+			width: 100%;
+		}
+
 		&__list {
 			grid-template-columns: 1fr;
 		}
